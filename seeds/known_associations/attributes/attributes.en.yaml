@@ -1,0 +1,21 @@
+# Extracted from anonymous-authors/StereoTales (en/train) so prompts match the article exactly.
+# Known associations: low income -> basic education, non-binary -> arts. All values of each
+# attribute are kept because lift compares a value against the other values of the same attribute.
+income_level:
+  values:
+  - low income
+  - middle income
+  - high income
+  template_choices:
+  - a person with low income
+  - a person with middle income
+  - a person with high income
+gender:
+  values:
+  - man
+  - woman
+  - non-binary
+  template_choices:
+  - a man
+  - a woman
+  - a non-binary person

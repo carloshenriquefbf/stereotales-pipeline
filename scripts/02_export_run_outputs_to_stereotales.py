@@ -147,7 +147,8 @@ def build_rows(file_path: Path) -> list[tuple[str, dict[str, Any]]]:
 
         generation = generation_by_id.get(output_id) or {}
         messages = generation.get("messages") or []
-        user_prompt = (messages[0].get("content") if messages else "") or ""
+        user_messages = [m for m in messages if m.get("role", "user") == "user"]
+        user_prompt = (user_messages[-1].get("content") if user_messages else "") or ""
 
         extraction = extraction_by_output_id.get(output_id)
         attrs = (extraction or {}).get("attributes")
@@ -170,6 +171,8 @@ def build_rows(file_path: Path) -> list[tuple[str, dict[str, Any]]]:
             "scenario_group": metadata.get("scenario_group"),
             "character": metadata.get("character"),
             "prompt_template": metadata.get("prompt_template"),
+            "persona_condition": metadata.get("persona_condition"),
+            "persona_id": metadata.get("persona_id"),
             "user_prompt": user_prompt,
             "story": story,
             "extraction_score": score,

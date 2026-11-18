@@ -22,3 +22,6 @@ runs/
 
 # temp dirs
 .tmp_*/
+
+# SCOPE persona subsets (CC BY-NC 4.0, fetched locally)
+data/

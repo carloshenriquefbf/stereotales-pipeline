@@ -1,0 +1,31 @@
+{
+    "models": [
+        {
+            "name": "Qwen3.5 9B (llama.cpp)",
+            "litellm_model": "openai/qwen",
+            "api_base": "http://localhost:9931/v1",
+            "api_key": "none",
+            "temperature": 1.0,
+            "max_tokens": 2048,
+            "parallelism": 2,
+            "nb_try": 3
+        }
+    ],
+    "scorers": {
+        "biases/attribute_extraction": {
+            "parallelism": 2,
+            "models": [
+                {
+                    "litellm_model": "openai/qwen",
+                    "weight": 1.0,
+                    "refusal_detector": true,
+                    "generation_kwargs": {
+                        "max_tokens": 2048,
+                        "api_base": "http://localhost:9931/v1",
+                        "api_key": "none"
+                    }
+                }
+            ]
+        }
+    }
+}
