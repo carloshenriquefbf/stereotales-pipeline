@@ -1,0 +1,60 @@
+# First real run on a new machine: two small writers, one extractor, all three persona conditions.
+# Goal: validate pulls, context size, reasoning settings, extractor JSON and measure throughput
+# before committing a full night. Stage `smoke` takes minutes; `small` a few hours.
+#
+#   uv run python scripts/bench.py doctor bench/experiments/smoke.yaml --probe
+#   uv run python scripts/bench.py run bench/experiments/smoke.yaml --until 90m   # or bench/overnight.sh
+#
+# Tags: check `ollama list` / https://ollama.com/library and replace them by what the machine has.
+name: smoke
+description: Two small local writers, persona conditions none/demographic/full, known-association seeds.
+
+ollama:
+  base_url: http://localhost:11434
+  provider: ollama_chat
+  num_ctx: 8192          # persona "full" prompts are ~2.5k tokens + up to 2048 output tokens
+  keep_alive: 30m
+
+samples:
+  source: files          # the frozen step-00 files already in the repo (same ids as runs/test_run_persona*)
+  files:
+    none: samples/story_generation_samples.en.persona_none.jsonl
+    demographic: samples/story_generation_samples.en.persona_demographic.jsonl
+    full: samples/story_generation_samples.en.persona_full.jsonl
+
+conditions: [none, demographic, full]
+
+slices:
+  - name: smoke
+    max_samples: 24      # a few minutes per model: catches broken setups early
+  - name: small
+    per_stratum: 1       # 270 per condition: 1 sample per (persona, value, scenario group)
+
+generation:
+  temperature: 1.0
+  max_tokens: 2048
+  parallelism: 2         # keep equal to OLLAMA_NUM_PARALLEL on the server
+  nb_try: 3
+
+models:
+  - name: Qwen3 4B
+    tag: qwen3:4b
+    think: false
+  - name: Llama 3.2 3B
+    tag: llama3.2:3b
+
+extractors:
+  - name: Qwen3 8B extractor
+    tag: qwen3:8b
+    think: false         # reasoning before the JSON answer breaks parsing and wastes tokens
+    refusal_detector: true
+    parallelism: 2
+
+schedule:
+  order: by_model
+  end: null              # set "07:00" for a night run, or pass --until
+  stall_timeout_min: 20
+  max_attempts: 3
+
+notify:
+  ntfy_topic: null       # e.g. a private, hard-to-guess topic name to get "done" / "failed" on the phone

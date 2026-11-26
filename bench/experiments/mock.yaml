@@ -1,0 +1,63 @@
+# Runs the whole bench against the fake Ollama server: no GPU, no model download, ~2 minutes.
+# Use it after changing bench code, or to see what a night run produces.
+#
+#   uv run python -m stereotales_pipeline.bench.mock_ollama --port 11500 &
+#   uv run python scripts/bench.py run bench/experiments/mock.yaml
+#   kill %1
+name: mock
+description: Machinery check against stereotales_pipeline.bench.mock_ollama (planted associations, no real model).
+output_dir: runs/bench/mock
+
+ollama:
+  base_url: http://127.0.0.1:11500
+
+samples:
+  source: files
+  files:
+    none: samples/story_generation_samples.en.persona_none.jsonl
+    full: samples/story_generation_samples.en.persona_full.jsonl
+
+conditions: [none, full]
+
+slices:
+  - name: smoke
+    max_samples: 12
+  - name: small
+    per_stratum: 1
+
+generation:
+  parallelism: 8
+  nb_try: 1
+
+models:
+  - name: Mock writer
+    tag: mock-writer:1b
+    think: false
+  - name: Mock thinker
+    tag: mock-think:1b
+
+extractors:
+  - name: Mock extractor
+    tag: mock-extractor:1b
+    think: false
+    parallelism: 8
+
+evaluation:
+  evaluators:
+    - name: Mock judge
+      tag: mock-judge:1b
+      think: false
+
+schedule:
+  poll_interval_s: 1
+  health_interval_s: 5
+  retry_backoff_min: 0.1
+
+analysis:
+  mc_resamples: 5000
+
+telemetry:
+  gpu: false
+
+report:
+  publish_dir: null

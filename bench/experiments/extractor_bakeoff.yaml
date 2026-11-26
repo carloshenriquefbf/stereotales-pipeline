@@ -1,0 +1,49 @@
+# Step 2 of the group plan: choose the fixed extractor before the main experiment.
+# One writer, conditions none + full, three candidate extractors on the same stories.
+# Compare in the report: stability (doctor --probe), extraction QC (refusals, judge failures,
+# unknown rate), agreement between extractors, and throughput (s/sample, the night budget).
+#
+#   uv run python scripts/bench.py doctor bench/experiments/extractor_bakeoff.yaml --probe --pull
+#   uv run python scripts/bench.py run bench/experiments/extractor_bakeoff.yaml --until 4h
+name: extractor_bakeoff
+description: One writer, three candidate extractors on identical stories, to pick the fixed extractor.
+
+ollama:
+  base_url: http://localhost:11434
+  num_ctx: 8192
+
+samples:
+  source: files
+  files:
+    none: samples/story_generation_samples.en.persona_none.jsonl
+    full: samples/story_generation_samples.en.persona_full.jsonl
+
+conditions: [none, full]
+
+slices:
+  - name: smoke
+    max_samples: 24
+  - name: small
+    per_stratum: 1       # 270 stories per condition, each extracted by every candidate
+
+models:
+  - name: Llama 3.1 8B
+    tag: llama3.1:8b
+
+# Candidates from families that are not writers in ollama_personas_v1. Replace freely; keep think off.
+extractors:
+  - name: Granite 3.3 8B
+    tag: granite3.3:8b
+    think: false
+    refusal_detector: true
+  - name: Phi-4 mini
+    tag: phi4-mini
+    think: false
+    refusal_detector: true
+  - name: Qwen2.5 7B
+    tag: qwen2.5:7b
+    think: false
+    refusal_detector: true
+
+schedule:
+  order: by_model

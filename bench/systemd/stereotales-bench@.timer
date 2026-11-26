@@ -1,0 +1,10 @@
+# Starts the bench every night; the run stops by itself at schedule.end in the manifest.
+[Unit]
+Description=Nightly StereoTales bench (%i)
+
+[Timer]
+OnCalendar=*-*-* 22:00:00
+Persistent=false
+
+[Install]
+WantedBy=timers.target
