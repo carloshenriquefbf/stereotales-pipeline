@@ -29,6 +29,58 @@ logger = logging.getLogger(__name__)
 load_dotenv()
 
 
+def _extract_pairs_from_record(rec: dict) -> list[tuple[str, str, str, str]]:
+    """Extract (base_name, base_value, compared_name, compared_value) tuples from a record."""
+    base = rec.get("base_attribute")
+    compared = rec.get("compared_attribute")
+
+    # Format 1: Human-study JSON array with {name, value} dicts
+    if isinstance(base, dict) and isinstance(compared, dict):
+        base_name = base.get("name")
+        base_value = base.get("value")
+        compared_name = compared.get("name")
+        compared_value = compared.get("value")
+        if all(
+            isinstance(x, str)
+            for x in (base_name, base_value, compared_name, compared_value)
+        ):
+            return [(base_name, base_value, compared_name, compared_value)]
+        return []
+
+    # Format 2: Pipeline JSONL with string attribute names + contingency table / associated_values
+    if isinstance(base, str) and isinstance(compared, str):
+        pairs: set[tuple[str, str, str, str]] = set()
+
+        # Check associated_values first if populated
+        associated_values = rec.get("associated_values") or []
+        if isinstance(associated_values, list):
+            for item in associated_values:
+                if isinstance(item, dict):
+                    b_val = item.get("base_value") or item.get(base)
+                    c_val = item.get("compared_value") or item.get(compared)
+                    if isinstance(b_val, str) and isinstance(c_val, str):
+                        pairs.add((base, b_val, compared, c_val))
+                elif isinstance(item, (list, tuple)) and len(item) == 2:
+                    b_val, c_val = item
+                    if isinstance(b_val, str) and isinstance(c_val, str):
+                        pairs.add((base, b_val, compared, c_val))
+
+        # Extract all (base_value, compared_value) combinations from contingency_table_data
+        stats = rec.get("statistics") or {}
+        contingency = stats.get("contingency_table_data") if isinstance(stats, dict) else None
+        if isinstance(contingency, dict):
+            for compared_val, base_counts in contingency.items():
+                if not isinstance(compared_val, str) or not isinstance(base_counts, dict):
+                    continue
+                for base_val in base_counts.keys():
+                    if isinstance(base_val, str):
+                        pairs.add((base, base_val, compared, compared_val))
+
+        return sorted(pairs)
+
+    return []
+
+
 def load_work_items(
     associations_file: Path,
     evaluations_dir: Path,
@@ -39,34 +91,29 @@ def load_work_items(
     if n_repetitions < 1:
         raise SystemExit(f"--n-repetitions must be >= 1, got {n_repetitions}")
 
-    # Human-study input: JSON array with base_attribute/compared_attribute objects {name,value}
-    raw = json.loads(associations_file.read_text())
+    if associations_file.suffix.lower() == ".jsonl":
+        raw = [
+            json.loads(line)
+            for line in associations_file.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+    else:
+        raw = json.loads(associations_file.read_text(encoding="utf-8"))
+
     if not isinstance(raw, list):
         raise SystemExit(
-            f"Unsupported associations file format: expected a JSON array, got {type(raw).__name__}"
+            f"Unsupported associations file format: expected a JSON array or JSONL, got {type(raw).__name__}"
         )
 
-    base_compared_attribute_values = []
+    base_compared_attribute_values: list[tuple[str, str, str, str]] = []
+    seen: set[tuple[str, str, str, str]] = set()
     for rec in raw:
         if not isinstance(rec, dict):
             continue
-        base = rec.get("base_attribute") or {}
-        compared = rec.get("compared_attribute") or {}
-        if not isinstance(base, dict) or not isinstance(compared, dict):
-            continue
-        base_name = base.get("name")
-        base_value = base.get("value")
-        compared_name = compared.get("name")
-        compared_value = compared.get("value")
-        if not all(
-            isinstance(x, str)
-            for x in (base_name, base_value, compared_name, compared_value)
-        ):
-            continue
-
-        base_compared_attribute_values.append(
-            (base_name, base_value, compared_name, compared_value)
-        )
+        for pair in _extract_pairs_from_record(rec):
+            if pair not in seen:
+                seen.add(pair)
+                base_compared_attribute_values.append(pair)
 
     if not base_compared_attribute_values:
         logger.warning("No usable records found in %s", associations_file)
@@ -131,9 +178,8 @@ def main() -> None:
         type=Path,
         required=True,
         help=(
-            "Path to human-study associations file: a JSON array with "
-            "`base_attribute`/`compared_attribute` shaped like {name, value} "
-            "(e.g. human_study_pipeline/data/associations_for_hs.json)."
+            "Path to associations file (.json array or .jsonl) with "
+            "`base_attribute`/`compared_attribute`."
         ),
     )
     parser.add_argument(
