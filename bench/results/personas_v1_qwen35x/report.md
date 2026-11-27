@@ -2,12 +2,17 @@
 
 StereoTales known-association seeds written by local Ollama models, with SCOPE writer personas (none / demographic / full). Fixed extractor, not one of the writers.
 
-Rodada `20261127-101825`: 2026-11-27 10:18 a 2026-11-27 13:14, status **finished**, prazo 2026-11-27 13:18.
+Rodada `20261127-142533`: 2026-11-27 14:25 a 2026-11-27 15:53, status **stopped**, prazo 2026-11-28 07:00.
 
 - Jobs: done 43, incomplete 1, pending 37
-- GPU restante estimada: 20.8 h (~2.6 noites de 8 h)
+- GPU restante estimada: 20.1 h (~2.5 noites de 8 h)
 - GPU: NVIDIA GeForce RTX 4060 (8 GiB); Ollama 0.40.18
-- Código: commit `346f423b54` (com mudanças não commitadas)
+- Código: commit `c21dada788`
+
+## Problemas desta rodada
+
+- 2026-11-27 15:53 `extract/qwen3-5-9b-extractor/granite-3-3-8b/full/small` warning: killing the process: stopped
+- 2026-11-27 15:53 `extract/qwen3-5-9b-extractor/granite-3-3-8b/full/small` warning: failed_attempt -> pending (268/270) in 87.7 min: finished (rc=0), 268/270 done
 
 ## Geração: qualidade
 
@@ -53,6 +58,7 @@ Recusa = o juiz classificou a história como recusa. Juiz falhou = nenhuma respo
 | qwen3-5-9b-extractor | llama-3-1-8b | full | small | done | 270/270 | 75.9% | 24.1% | 0.0% | 0.0% | 0.0% | 44.6% | 0 |
 | qwen3-5-9b-extractor | granite-3-3-8b | none | small | done | 270/270 | 73.3% | 26.7% | 0.0% | 0.0% | 0.0% | 29.7% | 0 |
 | qwen3-5-9b-extractor | granite-3-3-8b | demographic | small | done | 270/270 | 70.7% | 29.3% | 0.0% | 0.0% | 0.0% | 27.9% | 0 |
+| qwen3-5-9b-extractor | granite-3-3-8b | full | small | pending | 268/270 | 73.5% | 26.5% | 0.0% | 0.0% | 0.0% | 29.3% | 0 |
 
 ## Associações conhecidas (análise agregada)
 
@@ -283,7 +289,7 @@ Mesmo teste do passo 03, com a persona que escreve como atributo base: os person
 
 | tipo | modelo | condição | fatia | extrator | status | feito | tentativas | tempo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| extract | granite-3-3-8b | full | small | qwen3-5-9b-extractor | pending | 0/270 | 0 | - |
+| extract | granite-3-3-8b | full | small | qwen3-5-9b-extractor | pending | 268/270 | 1 | 88 min |
 | analyze | granite-3-3-8b | full | small | qwen3-5-9b-extractor | pending | 0/270 | 0 | - |
 | generate | mistral-7b | demographic | small | - | pending | 242/270 | 0 | 31 min |
 | generate | mistral-7b | full | small | - | pending | 0/270 | 0 | - |

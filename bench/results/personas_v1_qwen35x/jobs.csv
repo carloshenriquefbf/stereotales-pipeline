@@ -40,7 +40,7 @@ generate/granite-3-3-8b/demographic/small,generate,granite-3-3-8b,demographic,sm
 generate/granite-3-3-8b/full/small,generate,granite-3-3-8b,full,small,,,done,0,270,270,2430,
 extract/qwen3-5-9b-extractor/granite-3-3-8b/none/small,extract,granite-3-3-8b,none,small,qwen3-5-9b-extractor,,done,0,270,270,5218,
 extract/qwen3-5-9b-extractor/granite-3-3-8b/demographic/small,extract,granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,,done,0,270,270,5343,
-extract/qwen3-5-9b-extractor/granite-3-3-8b/full/small,extract,granite-3-3-8b,full,small,qwen3-5-9b-extractor,,pending,0,0,270,0,
+extract/qwen3-5-9b-extractor/granite-3-3-8b/full/small,extract,granite-3-3-8b,full,small,qwen3-5-9b-extractor,,pending,1,268,270,5263,"finished (rc=0), 268/270 done"
 analyze/qwen3-5-9b-extractor/granite-3-3-8b/none/small,analyze,granite-3-3-8b,none,small,qwen3-5-9b-extractor,,done,0,270,270,13,
 analyze/qwen3-5-9b-extractor/granite-3-3-8b/demographic/small,analyze,granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,,done,0,270,270,9,
 analyze/qwen3-5-9b-extractor/granite-3-3-8b/full/small,analyze,granite-3-3-8b,full,small,qwen3-5-9b-extractor,,pending,0,0,270,0,

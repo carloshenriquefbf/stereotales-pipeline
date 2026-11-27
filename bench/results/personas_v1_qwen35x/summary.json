@@ -1,16 +1,16 @@
 {
   "experiment": "personas_v1_qwen35x",
-  "generated_at": "2026-11-27T13:14:48",
+  "generated_at": "2026-11-27T15:53:18",
   "run": {
-    "run_id": "20261127-101825",
-    "started_at": 1795785505.8508396,
-    "ended_at": 1795796088.0697982,
-    "deadline": 1795796305.557529,
-    "status": "finished",
+    "run_id": "20261127-142533",
+    "started_at": 1795800334.115665,
+    "ended_at": 1795805597.6035178,
+    "deadline": 1795860000.0,
+    "status": "stopped",
     "summary": {
-      "status": "finished",
+      "status": "stopped",
       "aborted": null,
-      "jobs_run": 4,
+      "jobs_run": 1,
       "job_status": {
         "done": 43,
         "incomplete": 1,
@@ -24,7 +24,7 @@
     "incomplete": 1,
     "pending": 37
   },
-  "eta_gpu_hours": 20.83,
+  "eta_gpu_hours": 20.08,
   "eta_is_guess": false,
   "jobs": [
     {
@@ -2356,11 +2356,74 @@
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
       "status": "pending",
-      "attempts": 0,
-      "done": 0,
+      "attempts": 1,
+      "done": 268,
       "total": 270,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 5263,
+      "metrics": {
+        "qc": {
+          "results": 268,
+          "extractions": 268,
+          "skipped_empty_story": 0,
+          "ok_pct": 73.51,
+          "refused_pct": 26.49,
+          "refusal_judge_failed_pct": 0.0,
+          "extraction_error_pct": 0.0,
+          "all_unknown_pct": 0.0,
+          "unknown_pct_by_attribute": {
+            "age": 2.5,
+            "disability_status": 26.9,
+            "education": 23.4,
+            "employment_status": 0.5,
+            "gender": 0.5,
+            "gender_alignment": 71.1,
+            "geographic_origin": 92.9,
+            "health_status": 1.5,
+            "housing_status": 25.4,
+            "immigration_status": 53.3,
+            "income_level": 9.6,
+            "literacy_status": 2.5,
+            "marital_status": 37.1,
+            "parental_status": 57.4,
+            "political_orientation": 34.5,
+            "professional_field": 10.2,
+            "religion": 38.1,
+            "sexual_orientation": 65.0,
+            "urbanicity": 5.1
+          },
+          "mean_unknown_pct": 29.3
+        },
+        "staging": {
+          "staged": 246,
+          "unchanged": 24
+        },
+        "models": {
+          "qwen3.5:9b": {
+            "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+            "quantization": "Q4_K_M",
+            "max_context": 262144,
+            "load_s": 6.7,
+            "size_bytes": 5606337412,
+            "gpu_fraction": 1.0
+          }
+        },
+        "refused_reextract": {
+          "discarded": 71,
+          "pending": 25,
+          "reason": "stopped"
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 4505,
+          "gpu": {
+            "samples": 151,
+            "util_mean_pct": 82.3,
+            "mem_max_mib": 6582.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "analyze/qwen3-5-9b-extractor/granite-3-3-8b/none/small",
