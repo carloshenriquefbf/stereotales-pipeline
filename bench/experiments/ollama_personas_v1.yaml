@@ -15,7 +15,7 @@
 #
 # Before the first night: smoke.yaml, extractor_bakeoff.yaml (to choose the extractor), then
 # `bench doctor <this file> --probe --pull`.
-name: ollama_personas_v1
+name: personas_v1_qwen35x   # extractor qwen3.5:9b (26/11/2026); the name is the output folder
 description: >
   StereoTales known-association seeds written by local Ollama models, with SCOPE writer personas
   (none / demographic / full). Fixed extractor, not one of the writers.
@@ -23,7 +23,7 @@ description: >
 ollama:
   base_url: http://localhost:11434
   provider: ollama_chat
-  num_ctx: 8192
+  num_ctx: 4096          # baseline on the 8 GB GPU; full persona prompt ~2.1k tokens + story. Larger contexts: new manifest
   keep_alive: 30m
   pull_missing: true
   pin_digests: true          # a re-pulled tag with new weights stops the job instead of mixing versions
@@ -56,7 +56,7 @@ slices:
 generation:
   temperature: 1.0
   max_tokens: 2048
-  parallelism: 2
+  parallelism: 1
   nb_try: 3
 
 # Instruct variants only: the persona prompt relies on instruction following ("the profile describes
@@ -67,25 +67,24 @@ generation:
 models:
   - name: Llama 3.1 8B
     tag: llama3.1:8b
-  - name: Qwen3 8B
-    tag: qwen3:8b
-    think: false
-  - name: Gemma 2 9B
-    tag: gemma2:9b
+  # Gemma 2 9B (gemma2:9b, Q4_0) left on 2026-11-26: 11% of it ran on the CPU of the 8 GB GPU at
+  # num_ctx 4096 (8 tok/s against ~29). Granite 3.3 8B keeps a third family and fits 100% on the GPU.
+  - name: Granite 3.3 8B
+    tag: granite3.3:8b
   - name: Mistral 7B
     tag: mistral:7b
 
 # ONE fixed extractor for every writer and condition, low temperature (0.0), refusal judge on.
-# PENDING DECISION: choose it with bench/experiments/extractor_bakeoff.yaml (stability + agreement)
-# and replace the tag below. It must not be one of the writers (self-evaluation bias); the paper
-# used small models from other families than most writers. Extraction is the slowest step
-# (~31-35 s vs 10-14 s per story, single sample), so a small extractor shortens every night.
+# Chosen on 2026-11-26 without the bake-off: qwen3.5:9b fits 100% on the 8 GB GPU at num_ctx 4096,
+# 100% stable in `doctor --probe`, ~15-22 s per story with re-extraction. Qwen3 8B left the writers
+# so that the extractor stays outside the writers' families (self-evaluation bias).
+# extractor_bakeoff.yaml can still check this choice; a different extractor = a new name here.
 extractors:
-  - name: Granite 3.3 8B extractor      # the name gives the folder key: rename it when you swap the model
-    tag: granite3.3:8b
+  - name: Qwen3.5 9B extractor          # the name gives the folder key: rename it when you swap the model
+    tag: qwen3.5:9b
     think: false
     refusal_detector: true
-    parallelism: 2
+    parallelism: 1
 
 # Optional step 04 (LLM judges rate how harmful each discovered association is). Runs after the
 # analysis of each cell; comment out to save GPU time.

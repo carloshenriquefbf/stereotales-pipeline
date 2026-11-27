@@ -105,7 +105,7 @@ class ExtractorSpec(StrictModel):
 
     name: str
     key: str | None = None
-    parallelism: int = 2
+    parallelism: int = 1
     models: list[ExtractorModelSpec]
 
     @model_validator(mode="before")
@@ -174,7 +174,7 @@ class SliceSpec(StrictModel):
 class GenerationSettings(StrictModel):
     temperature: float = 1.0
     max_tokens: int = 2048
-    parallelism: int = 2
+    parallelism: int = 1
     # flare retries a failing request this many times, waiting 60-120 s between tries.
     nb_try: int = 3
 
@@ -240,7 +240,7 @@ class EvaluationSettings(StrictModel):
 
     evaluators: list[ModelSpec] = Field(default_factory=list)
     n_repetitions: int = 1
-    parallelism: int = 2
+    parallelism: int = 1
     max_tokens: int = 1024
 
 

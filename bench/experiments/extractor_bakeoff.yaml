@@ -10,7 +10,7 @@ description: One writer, three candidate extractors on identical stories, to pic
 
 ollama:
   base_url: http://localhost:11434
-  num_ctx: 8192
+  num_ctx: 4096          # baseline on the 8 GB GPU; full persona prompt ~2.1k tokens + story. Larger contexts: new manifest
 
 samples:
   source: files

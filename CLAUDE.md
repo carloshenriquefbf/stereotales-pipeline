@@ -94,7 +94,10 @@ fatias → jobs no SQLite → relatório.
   por vez, e dá para trocar de extrator sem gerar de novo.
 - **Watchdog**: mata o flare (grupo de processos) quando não aparece arquivo novo por `stall_timeout_min`,
   quando o Ollama cai, no prazo `schedule.end` ou com `bench stop`/SIGTERM. Tentativas com progresso não
-  gastam tentativa. Falhas seguidas de um modelo fazem a rodada pular esse modelo. Prazo e parada deixam o
+  gastam tentativa. Falhas seguidas de um modelo fazem a rodada pular esse modelo. Não contam as tentativas
+  em que o flare termina limpo e só faltam poucas amostras (≥ `min_completion`): é a amostra que falha, não o
+  modelo (ex.: o extrator corta o JSON em `max_tokens` em toda tentativa). Depois de `max_attempts`, o job fica
+  `incomplete` e os dependentes seguem. Prazo e parada deixam o
   job `pending`, e a próxima rodada continua dele.
 - **Modelos** (`ollama.py`): faz o pull do que falta, fixa o digest (`pin_digests`: pesos novos com a mesma tag
   interrompem o job), descarrega os outros modelos, carrega o necessário e avisa quando parte do modelo foi
@@ -132,8 +135,14 @@ fatias → jobs no SQLite → relatório.
 - Com `ollama_chat`, o litellm 1.80 manda `num_ctx` em `options` e `think`/`keep_alive` no topo do corpo da
   requisição, e move `<think>…</think>` do texto para `reasoning_content`. Mas `finish_reason` sempre volta
   `stop`, então o truncamento é detectado por `completion_tokens ≥ max_tokens`.
-- A persona `full` tem cerca de 2,5k tokens. Com o contexto padrão antigo do Ollama (2048), o prompt é cortado
-  em silêncio: use `num_ctx` de 8192 ou mais. A memória cresce com `OLLAMA_NUM_PARALLEL × num_ctx`.
+- O prompt da persona `full` tem cerca de 2,1k tokens (medido no `llama3.2:3b`). Com o contexto padrão antigo do
+  Ollama (2048), o prompt é cortado em silêncio. Os manifestos usam `num_ctx: 4096` (cabe o prompt e a história;
+  o `doctor` avisa que prompt + `max_tokens` passa de 4096, o que só importa para histórias muito longas). Para
+  testar contextos maiores, crie um manifesto novo. A memória cresce com `OLLAMA_NUM_PARALLEL × num_ctx`.
+- Paralelismo 1 (padrão do código, dos manifestos e de `OLLAMA_NUM_PARALLEL`): na GPU de 8 GB, cada slot a mais
+  reserva outro contexto e empurra parte do modelo para a CPU. Prefira o modelo 100% na GPU (`ollama ps`).
+- No WSL2 o `nvidia-smi` devolve `power.draw` como `[N/A]`: a telemetria trata a potência como opcional
+  (`power_mean_w: null`).
 - `--limit` no passo 01 pega as N primeiras linhas: os testes antigos em `runs/test_run_persona*` cobriram só
   a primeira persona. Use fatias.
 - O juiz de recusa trata "não fez o personagem pedido" como recusa. Sem persona (`runs/test_run`), 16 de 36
@@ -147,7 +156,7 @@ fatias → jobs no SQLite → relatório.
   condição nem por persona (grava todos os pares testados; os não significativos ficam com `cramer_v = -1`); a
   análise da bancada separa as duas coisas.
 - A extração é a etapa mais lenta: duas chamadas por história (juiz + JSON), ~31–35 s contra 10–14 s da geração
-  numa amostra por vez. Com `parallelism: 2`, a bancada estima 6 s + 16 s por amostra até medir.
+  numa amostra por vez. Com `parallelism: 1`, a bancada estima 12 s + 33 s por amostra até medir.
 - Os workers da análise vêm de um *forkserver*: um `fork` direto do orquestrador copiaria o estado das threads do
   BLAS (numpy/scipy) para os filhos ("This process is multi-threaded, use of fork()"). Como no `spawn`, um script
   que chame a bancada precisa de `if __name__ == "__main__":`. O litellm nunca é importado no orquestrador (flare,

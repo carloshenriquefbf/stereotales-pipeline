@@ -76,7 +76,11 @@ def cmd_plan(args: argparse.Namespace) -> int:
     jobs = state.jobs([s.id for s in specs])
     print(status_table(state, jobs))
     hours, guessed = eta_hours(state, jobs)
-    print(f"Estimated GPU time left: {hours:.1f} h" + (" (includes default rates for unmeasured models: 6 s/sample to generate, 16 s to extract)" if guessed else ""))
+    from stereotales_pipeline.bench.runner import DEFAULT_SECONDS_PER_SAMPLE as rates
+
+    note = (f" (includes default rates for unmeasured models: {rates['generate']:g} s/sample to generate,"
+            f" {rates['extract']:g} s to extract)")
+    print(f"Estimated GPU time left: {hours:.1f} h" + (note if guessed else ""))
     return 0
 
 

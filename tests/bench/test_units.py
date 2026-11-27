@@ -347,5 +347,50 @@ class PlanTests(unittest.TestCase):
         self.assertIsNone(parse_until(None))
 
 
+class SampleLevelFailureTest(unittest.TestCase):
+    """A clean flare exit with a few samples missing is not a model failure (no model skip)."""
+
+    def outcome(self, reason, rc, done, total=270):
+        from types import SimpleNamespace
+
+        from stereotales_pipeline.bench.runner import AttemptResult, Orchestrator
+
+        orch = object.__new__(Orchestrator)
+        orch.m = SimpleNamespace(schedule=SimpleNamespace(min_completion=0.98))
+        return orch._outcome_from_attempt(AttemptResult(reason, rc, 1.0), done, done, total)
+
+    def test_few_samples_missing_after_clean_exit(self):
+        out = self.outcome("finished", 0, 269)
+        self.assertEqual(out.kind, "failed_attempt")
+        self.assertTrue(out.model_healthy)
+
+    def test_many_samples_missing_counts_against_model(self):
+        self.assertFalse(self.outcome("finished", 0, 200).model_healthy)
+
+    def test_crash_or_stall_counts_against_model(self):
+        self.assertFalse(self.outcome("stall", -9, 269).model_healthy)
+        self.assertFalse(self.outcome("finished", 1, 269).model_healthy)
+
+
+class GpuTelemetryTest(unittest.TestCase):
+    def test_power_not_available(self):
+        # nvidia-smi under WSL2 reports power.draw as "[N/A]": the summary must not divide by zero.
+        from stereotales_pipeline.bench.telemetry import summarize_gpu_csv
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "gpu.csv"
+            path.write_text(
+                "timestamp,index,name,utilization.gpu,memory.used,memory.total,power.draw,temperature.gpu\n"
+                "2026/11/26 17:17:20.829, 0, NVIDIA GeForce RTX 4060, 16, 2913, 8188, [N/A], 50\n"
+                "2026/11/26 17:17:50.846, 0, NVIDIA GeForce RTX 4060, 92, 2915, 8188, [N/A], 70\n",
+                encoding="utf-8",
+            )
+            summary = summarize_gpu_csv(path)
+        self.assertEqual(summary["samples"], 2)
+        self.assertEqual(summary["util_mean_pct"], 54.0)
+        self.assertEqual(summary["mem_max_mib"], 2915)
+        self.assertIsNone(summary["power_mean_w"])
+
+
 if __name__ == "__main__":
     unittest.main()

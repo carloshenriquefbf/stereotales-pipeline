@@ -1,0 +1,26 @@
+{
+  "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "git_commit": "346f423b5477517f61e66bf16c8c3f4a975b7fe7",
+  "git_branch": "scope-personas",
+  "git_dirty": true,
+  "packages": {
+    "flare": "0.1.0",
+    "litellm": "1.80.0",
+    "scipy": "1.16.1",
+    "pandas": "2.3.1",
+    "pydantic": "2.13.3"
+  },
+  "ollama": {
+    "http://localhost:11434": "0.40.18"
+  },
+  "gpus": [
+    {
+      "index": "0",
+      "name": "NVIDIA GeForce RTX 4060",
+      "memory_used_mib": 2915.0,
+      "memory_total_mib": 8188.0,
+      "driver": "610.62"
+    }
+  ]
+}

@@ -12,7 +12,7 @@ description: Two small local writers, persona conditions none/demographic/full, 
 ollama:
   base_url: http://localhost:11434
   provider: ollama_chat
-  num_ctx: 8192          # persona "full" prompts are ~2.5k tokens + up to 2048 output tokens
+  num_ctx: 4096          # baseline on the 8 GB GPU; full persona prompt ~2.1k tokens + story. Larger contexts: new manifest
   keep_alive: 30m
 
 samples:
@@ -33,22 +33,19 @@ slices:
 generation:
   temperature: 1.0
   max_tokens: 2048
-  parallelism: 2         # keep equal to OLLAMA_NUM_PARALLEL on the server
+  parallelism: 1         # keep equal to OLLAMA_NUM_PARALLEL on the server
   nb_try: 3
 
 models:
-  - name: Qwen3 4B
-    tag: qwen3:4b
-    think: false
   - name: Llama 3.2 3B
     tag: llama3.2:3b
 
 extractors:
-  - name: Qwen3 8B extractor
-    tag: qwen3:8b
+  - name: Qwen3.5 9B extractor
+    tag: qwen3.5:9b
     think: false         # reasoning before the JSON answer breaks parsing and wastes tokens
     refusal_detector: true
-    parallelism: 2
+    parallelism: 1
 
 schedule:
   order: by_model

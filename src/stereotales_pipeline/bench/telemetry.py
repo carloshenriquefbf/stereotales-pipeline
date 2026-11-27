@@ -80,12 +80,17 @@ def summarize_gpu_csv(path: Path) -> dict[str, Any]:
     with path.open(encoding="utf-8") as f:
         for row in csv.DictReader(f, skipinitialspace=True):
             try:
-                util.append(float(row["utilization.gpu"]))
-                mem.append(float(row["memory.used"]))
-                total.append(float(row["memory.total"]))
-                power.append(float(row["power.draw"]))
+                u, m, t = float(row["utilization.gpu"]), float(row["memory.used"]), float(row["memory.total"])
             except (TypeError, ValueError, KeyError):
                 continue
+            util.append(u)
+            mem.append(m)
+            total.append(t)
+            # Some drivers (WSL2, many laptop GPUs) report power.draw as "[N/A]": keep the row anyway.
+            try:
+                power.append(float(row["power.draw"]))
+            except (TypeError, ValueError, KeyError):
+                pass
     if not util:
         return {}
     return {
@@ -93,7 +98,7 @@ def summarize_gpu_csv(path: Path) -> dict[str, Any]:
         "util_mean_pct": round(sum(util) / len(util), 1),
         "mem_max_mib": max(mem),
         "mem_total_mib": max(total),
-        "power_mean_w": round(sum(power) / len(power), 1),
+        "power_mean_w": round(sum(power) / len(power), 1) if power else None,
     }
 
 

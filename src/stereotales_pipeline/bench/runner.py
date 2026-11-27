@@ -62,8 +62,9 @@ LOGGER = logging.getLogger(__name__)
 KIND_ORDER = {"generate": 0, "extract": 1, "analyze": 2, "evaluate": 3}
 # Used until a model has measured throughput. The 9B llama.cpp test runs took 18-22 s/sample for
 # generation and extraction together; single-sample timings put extraction (judge + JSON, two calls)
-# at 31-35 s and generation at 10-14 s. With parallelism 2 and the phases run one after the other:
-DEFAULT_SECONDS_PER_SAMPLE = {"generate": 6.0, "extract": 16.0}
+# at 31-35 s and generation at 10-14 s. With parallelism 1 (the default) and the phases run one after
+# the other:
+DEFAULT_SECONDS_PER_SAMPLE = {"generate": 12.0, "extract": 33.0}
 
 
 class ModelUnavailable(RuntimeError):
@@ -120,6 +121,10 @@ class Outcome:
     total: int | None = None
     error: str | None = None
     model_failure: bool = False
+    # The process ended cleanly and only a few samples are missing (>= schedule.min_completion): the
+    # model works, some samples fail on their own (e.g. an extractor JSON cut at max_tokens on every
+    # try). Such attempts must not make the run skip the model.
+    model_healthy: bool = False
 
 
 # ---- paths ------------------------------------------------------------------------------------
@@ -484,13 +489,13 @@ class Orchestrator:
 
         if job.is_gpu:
             for mid in self.model_ids(job):
-                if outcome.kind == "failed_attempt":
+                if outcome.kind == "failed_attempt" and not outcome.model_healthy:
                     self.model_failures[mid] = self.model_failures.get(mid, 0) + 1
                     if self.model_failures[mid] >= sched.max_consecutive_model_failures:
                         if mid not in self.skipped_models:
                             self.skipped_models.add(mid)
                             self.log_event(job.id, "error", f"skipping {mid} for the rest of this run")
-                elif outcome.kind in ("complete", "progressed"):
+                elif outcome.kind in ("complete", "progressed") or outcome.model_healthy:
                     self.model_failures[mid] = 0
 
     # ---- models ---------------------------------------------------------------------------
@@ -678,7 +683,13 @@ class Orchestrator:
         if attempt.reason != "finished" and done_after > done_before:
             # Made progress before dying: retry soon without spending an attempt.
             return Outcome("progressed", done_after, total, error=error)
-        return Outcome("failed_attempt", done_after, total, error=error)
+        healthy = (
+            attempt.reason == "finished"
+            and attempt.returncode == 0
+            and bool(total)
+            and done_after / total >= self.m.schedule.min_completion
+        )
+        return Outcome("failed_attempt", done_after, total, error=error, model_healthy=healthy)
 
     def _health_urls_for_failure(self) -> list[str]:
         return sorted({base_url(s, self.m) for s in self._all_specs()})

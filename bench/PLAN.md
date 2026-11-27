@@ -34,7 +34,7 @@ ainda está em aberto. Última revisão: 26/11/2026, depois da resposta do grupo
 | --- | --- | --- |
 | O flare aceita `scorers: {}` para só gerar? | **Não**: as amostras sem scorer configurado são descartadas. A bancada usa um scorer com lista de modelos vazia, que não chama nenhum LLM | Código do flare (`main.py`) e testes de ponta a ponta com o flare real |
 | Como desligar o raciocínio no Ollama via litellm? | `think: false` no manifesto. O litellm 1.80 (`ollama_chat/`) manda `"think": false` no corpo de `/api/chat`; `reasoning_effort` também é mapeado | Código do litellm e o corpo da requisição capturado pelo mock nos testes. **Falta confirmar** o comportamento num Ollama real (`doctor --probe` mostra se aparece raciocínio) |
-| Contexto padrão do Ollama atual | Não importa para a bancada: `ollama_chat` manda `num_ctx` (8192) em toda requisição. O `doctor --probe` acusa prompt cortado | Mock simulando corte em 2048; falta rodar num Ollama real |
+| Contexto padrão do Ollama atual | Não importa para a bancada: `ollama_chat` manda `num_ctx` (4096) em toda requisição. O `doctor --probe` acusa prompt cortado | Mock simulando corte em 2048; falta rodar num Ollama real |
 | Por que 12 campos no prompt e 13 no registro? | `_clean_answer` descarta respostas "N/A": ocupação da persona 1, nacionalidade das personas 2 e 5 | Leitura das 5 personas |
 | Por que não apareceu nenhuma linha de não-binário? | O juiz marcou como recusa 10 de 16 histórias não-binárias (9 de 16 na `full`): o modelo escreveu um homem ou uma mulher. Restaram 5–7 linhas com o atributo conhecido, abaixo do mínimo de 10 do passo 03 | Dados de `runs/test_run_persona*`; sem persona, 16 de 36 |
 
@@ -58,16 +58,18 @@ números de vazamento do piloto são reais, mas de uma persona só.
 
 ## Orçamento de GPU
 
-Medido: 18–22 s por amostra (geração + extração, `parallelism: 2`), cerca de 1.300 amostras por 8 h.
+Medido no piloto: 18–22 s por amostra (geração + extração, `parallelism: 2`). Com `parallelism: 1` a estimativa
+sobe para ~45 s por amostra (12 s + 33 s, tempos de uma amostra por vez), cerca de 640 amostras por 8 h, até a
+bancada medir na máquina nova.
 A extração custa ~3× a geração. A bancada mede a vazão real de cada modelo e reestima em `bench plan` e no relatório.
 
-| Fatia | Amostras por condição | Por escritor (3 condições) | Horas por escritor a ~21 s | Acumulado |
+| Fatia | Amostras por condição | Por escritor (3 condições) | Horas por escritor a ~45 s | Acumulado |
 | --- | --- | --- | --- | --- |
-| smoke | 24 | 72 | 0,4 | 0,4 |
-| small | 270 | 810 | 4,7 | 4,7 |
-| half | 540 | 1.620 | +4,7 | 9,5 (~1,2 noite) |
+| smoke | 24 | 72 | 0,9 | 0,9 |
+| small | 270 | 810 | 10,1 | 10,1 |
+| half | 540 | 1.620 | +10,1 | 20,3 (~2,5 noites) |
 
-Com 4 escritores: ~38 h, cerca de 5 noites; com 3, cerca de 4. A primeira noite já entrega `small` com as três
+Com 4 escritores: ~81 h, cerca de 10 noites; com 3, cerca de 8. (Com `parallelism: 2` eram ~5 e ~4 noites.) A primeira noite já entrega `small` com as três
 condições para 1–2 modelos, porque `none` roda em todos os estágios.
 
 A revisão sugere rodar `demographic` e `full` primeiro e deixar `none` para depois. **Proposta: manter `none` em
@@ -79,12 +81,13 @@ comparação entre condições. A ordem das condições dentro do estágio segue
 | Decisão | Estado | Onde muda |
 | --- | --- | --- |
 | Idioma | **Decidido: só inglês** | `samples` |
-| Escritores | **Decidido: 3–5 instruct, famílias diferentes, 7–9B Q4.** Lista em `ollama_personas_v1.yaml` (Llama 3.1 8B, Qwen3 8B sem raciocínio, Gemma 2 9B, Mistral 7B); ajustar à VRAM | `models` |
-| Extrator | **Pendente.** Um só, fixo, temperatura 0, `refusal_detector: true`, fora das famílias dos escritores. Candidatos em `extractor_bakeoff.yaml` | `extractors` |
-| VRAM da máquina | **Pendente** (decide quantos e quais escritores) | — |
+| Escritores | **Decidido: 3–5 instruct, famílias diferentes, 7–9B Q4.** Em 26/11/2026, na RTX 4060 de 8 GB: Llama 3.1 8B, Mistral 7B e Granite 3.3 8B, todos 100% na GPU com `num_ctx` 4096. Saíram o Qwen3 8B (mesma família do extrator) e o Gemma 2 9B (11% na CPU, 8 tok/s) | `models` |
+| Extrator | **Decidido (26/11/2026): `qwen3.5:9b`**, sem o bake-off: 100% na GPU, estabilidade de 100% no `doctor --probe`, ~15–22 s por história com a reextração. Experimento `personas_v1_qwen35x`. O `extractor_bakeoff.yaml` ainda pode conferir a escolha | `extractors` |
+| VRAM da máquina | **Levantada:** RTX 4060, 8 GB (máquina ESE-05, WSL2) | — |
 | Juízes por persona (passo 04) | **Pendente.** A bancada deixa o passo 04 desligado; dá para ligar com `evaluation.evaluators` | `evaluation` |
 | Raciocínio | `think: false` nos escritores que têm raciocínio e no extrator | `think` |
-| Contexto | `num_ctx: 8192`; subir para 16384 se as personas novas crescerem (o `doctor` avisa) | `ollama.num_ctx` |
+| Contexto | **Decidido (26/11/2026): `num_ctx: 4096`** como linha de base na GPU de 8 GB (o prompt `full` tem ~2,1k tokens). Contextos maiores serão testados depois, em manifestos novos | `ollama.num_ctx` |
+| Paralelismo | **Decidido (26/11/2026): 1.** Modelo inteiro na GPU vale mais que duas requisições ao mesmo tempo | `parallelism`, `OLLAMA_NUM_PARALLEL` |
 | Atributos impostos pela persona | **Proposta:** não excluir das tabelas oficiais; relatar à parte (pares sem atributos da persona) e medir o vazamento | relatório |
 | Histórias descartadas pelo juiz | **Proposta:** manter fora das tabelas oficiais (como no artigo); reextrair e relatar a fidelidade | `analysis.reextract_refused` |
 

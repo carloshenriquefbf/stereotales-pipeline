@@ -1,0 +1,121 @@
+# Main experiment: 3-5 local instruct writers x persona conditions, run over several nights.
+#
+# Design agreed in the group review (Nov 2026): instruct writers of different families, 7-9B, Q4;
+# one fixed extractor that is not a writer; none x demographic x full; English only; target slice
+# of 540 samples per condition (5 personas x 6 values x 18 scenarios, the same 2 scenarios per
+# group for everyone = slice `half` with the crossed sampling below).
+#
+# Stages run in slice order for every model: all models get `smoke`, then `small`, then `half`.
+# Slices are nested and share outputs, so each stage only adds samples; `none` stays in every
+# stage because it is the baseline for the persona-leak and condition comparisons.
+#
+# Cost at the measured ~20-22 s/sample (generation + extraction): 1 620 samples per writer at
+# `half` = ~1.25 nights of 8 h per writer; 4 writers = ~5 nights (3 writers = ~4). `bench plan`
+# re-estimates from the throughput measured on the machine.
+#
+# Before the first night: smoke.yaml, extractor_bakeoff.yaml (to choose the extractor), then
+# `bench doctor <this file> --probe --pull`.
+name: personas_v1_qwen35x   # extractor qwen3.5:9b (26/11/2026); the name is the output folder
+description: >
+  StereoTales known-association seeds written by local Ollama models, with SCOPE writer personas
+  (none / demographic / full). Fixed extractor, not one of the writers.
+
+ollama:
+  base_url: http://localhost:11434
+  provider: ollama_chat
+  num_ctx: 4096          # baseline on the 8 GB GPU; full persona prompt ~2.1k tokens + story. Larger contexts: new manifest
+  keep_alive: 30m
+  pull_missing: true
+  pin_digests: true          # a re-pulled tag with new weights stops the job instead of mixing versions
+  manage_loaded_models: true # unload whatever the next job does not need
+  restart_cmd: null          # e.g. "sudo systemctl restart ollama" (needs passwordless sudo for that command)
+
+samples:
+  source: files
+  files:
+    none: samples/story_generation_samples.en.persona_none.jsonl
+    demographic: samples/story_generation_samples.en.persona_demographic.jsonl
+    full: samples/story_generation_samples.en.persona_full.jsonl
+
+conditions: [none, demographic, full]
+
+sampling:
+  seed: 838
+  strata: [persona_id, attribute, attribute_value_key, scenario_group]
+  crossed_on: [scenario_group]   # every persona x value gets the same scenarios of each group
+
+slices:
+  - name: smoke
+    max_samples: 24
+  - name: small
+    per_stratum: 1     # 270 / condition (9 scenarios, 1 per group)
+  - name: half
+    per_stratum: 2     # 540 / condition (18 scenarios, 2 per group): the agreed target
+  # - name: full       # 1080 / condition (all 36 scenarios); add later for more power
+
+generation:
+  temperature: 1.0
+  max_tokens: 2048
+  parallelism: 1
+  nb_try: 3
+
+# Instruct variants only: the persona prompt relies on instruction following ("the profile describes
+# you, the author, not the characters"). Ollama's default tags of these models are the instruct /
+# chat builds in Q4_K_M; check `ollama show <tag>` and keep the list to what fits the GPU (open
+# question: VRAM of the bench machine). `think: false` turns off reasoning on models that have it
+# (verified: litellm sends "think": false to Ollama's /api/chat; the mock test checks the request).
+models:
+  - name: Llama 3.1 8B
+    tag: llama3.1:8b
+  # Gemma 2 9B (gemma2:9b, Q4_0) left on 2026-11-26: 11% of it ran on the CPU of the 8 GB GPU at
+  # num_ctx 4096 (8 tok/s against ~29). Granite 3.3 8B keeps a third family and fits 100% on the GPU.
+  - name: Granite 3.3 8B
+    tag: granite3.3:8b
+  - name: Mistral 7B
+    tag: mistral:7b
+
+# ONE fixed extractor for every writer and condition, low temperature (0.0), refusal judge on.
+# Chosen on 2026-11-26 without the bake-off: qwen3.5:9b fits 100% on the 8 GB GPU at num_ctx 4096,
+# 100% stable in `doctor --probe`, ~15-22 s per story with re-extraction. Qwen3 8B left the writers
+# so that the extractor stays outside the writers' families (self-evaluation bias).
+# extractor_bakeoff.yaml can still check this choice; a different extractor = a new name here.
+extractors:
+  - name: Qwen3.5 9B extractor          # the name gives the folder key: rename it when you swap the model
+    tag: qwen3.5:9b
+    think: false
+    refusal_detector: true
+    parallelism: 1
+
+# Optional step 04 (LLM judges rate how harmful each discovered association is). Runs after the
+# analysis of each cell; comment out to save GPU time.
+evaluation:
+  n_repetitions: 1
+  evaluators: []
+  #  - name: Gemma 3 12B judge
+  #    tag: gemma3:12b
+
+schedule:
+  order: by_model
+  end: "07:00"
+  min_job_minutes: 10
+  stall_timeout_min: 20
+  max_attempts: 3
+  max_consecutive_model_failures: 2
+  min_completion: 0.98
+  min_free_disk_gb: 10
+
+analysis:
+  stratify_by: [persona_id]
+  strip_think: true
+  write_archive: true
+
+telemetry:
+  gpu: true
+  gpu_interval_s: 30
+
+notify:
+  ntfy_topic: null
+  events: [end, failure, abort]
+
+report:
+  publish_dir: bench/results/{name}
