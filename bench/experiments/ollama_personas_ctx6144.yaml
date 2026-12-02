@@ -1,0 +1,134 @@
+# Context-size experiment: the personas_v1_qwen35x battery again, with the writers at num_ctx 6144
+# instead of 4096. Everything else is identical, so a difference between the two experiments comes
+# from the context (plus sampling noise, see below).
+#
+# What changes with a larger context
+#   - At 4096, the `full` persona prompt (~2.1-2.4k tokens) leaves only ~1.7-2.0k tokens for the
+#     story, below max_tokens (2048): a long story can be cut by the context, not by max_tokens.
+#     At 6144, prompt + max_tokens (<= ~4.4k) always fits, so no story can be cut.
+#   - In personas_v1_qwen35x, truncation and "prompt near ctx" stayed at 0% in every cell, so the
+#     expected effect is small. This experiment checks that 4096 did not shape the results (above
+#     all in `full`, the condition closest to the limit), rather than looking for a new effect.
+#
+# Why 6144 (measured on the bench machine, RTX 4060 8 GB under WSL2, 02/12/2026)
+#   Only ~6.3-6.5 GB of the 8 GB are usable. Largest num_ctx with the model 100% on the GPU
+#   (`ollama ps`), with OLLAMA_FLASH_ATTENTION=1 and an f16 KV cache:
+#       Mistral 7B 14336 · Llama 3.1 8B 12288 · Granite 3.3 8B 7168 · Qwen3.5 9B 6144
+#   6144 is the largest value that keeps every writer 100% on the GPU (Granite is the limit among the
+#   writers), and one value for all writers keeps the comparison between writers fair. 8192 would put
+#   3% of Granite on the CPU; going higher needs OLLAMA_KV_CACHE_TYPE=q8_0 on the server, which
+#   changes every model's outputs and would be a second factor (a separate experiment).
+#
+# What stays fixed (do not change, or the comparison with personas_v1_qwen35x breaks)
+#   - Same sample files, `sampling` and slices: the frozen sample ids and the slices are the same as
+#     in personas_v1_qwen35x, so cells can be compared prompt by prompt (paired design).
+#   - Same writers, tags, generation parameters and extractor. The extractor stays at num_ctx 4096
+#     (as in personas_v1_qwen35x): its prompt is the story plus the extraction instructions, well under
+#     4096, and keeping it fixed means only the writers' context changes.
+#
+# Caveat: generation runs at temperature 1.0 without a seed, as in personas_v1_qwen35x, so two runs
+# of the same cell differ anyway. Compare aggregated measures (persona-leak rates, significant pairs,
+# Jaccard, fidelity, story length) and read differences against that noise, e.g. against the
+# small -> half variation already seen in personas_v1_qwen35x.
+#
+# Cost: the same as personas_v1_qwen35x, ~4 860 stories at `half` (3 writers x 3 conditions x 540);
+# at the measured ~5 s generation + ~15-19 s extraction per story, ~30-35 h of GPU (4 nights).
+# To get a first reading sooner, run with `--until` and look at `small` (all writers finish it first).
+#
+# Before running (NOT started yet):
+#   uv run python scripts/bench.py doctor bench/experiments/ollama_personas_ctx6144.yaml --probe
+#   uv run python scripts/bench.py plan   bench/experiments/ollama_personas_ctx6144.yaml
+#   bench/overnight.sh bench/experiments/ollama_personas_ctx6144.yaml
+#   During the first job, check `ollama ps`: the writer must show 100% GPU and CONTEXT 6144.
+name: personas_ctx6144_qwen35x   # the name is the output folder (runs/bench/personas_ctx6144_qwen35x)
+description: >
+  Context-size check of personas_v1_qwen35x: the same writers, personas, samples, slices and
+  extractor, with the writers at num_ctx 6144 instead of 4096.
+
+ollama:
+  base_url: http://localhost:11434
+  provider: ollama_chat
+  num_ctx: 6144          # the factor under test (personas_v1_qwen35x: 4096). Writers only; the extractor pins 4096 below
+  keep_alive: 30m
+  pull_missing: true
+  pin_digests: true          # a re-pulled tag with new weights stops the job instead of mixing versions
+  manage_loaded_models: true # unload whatever the next job does not need
+  restart_cmd: null
+
+# Same files as personas_v1_qwen35x: same frozen prompts and sample ids.
+samples:
+  source: files
+  files:
+    none: samples/story_generation_samples.en.persona_none.jsonl
+    demographic: samples/story_generation_samples.en.persona_demographic.jsonl
+    full: samples/story_generation_samples.en.persona_full.jsonl
+
+conditions: [none, demographic, full]
+
+# Same seed and strata as personas_v1_qwen35x: the slices pick the same samples.
+sampling:
+  seed: 838
+  strata: [persona_id, attribute, attribute_value_key, scenario_group]
+  crossed_on: [scenario_group]
+
+slices:
+  - name: smoke
+    max_samples: 24
+  - name: small
+    per_stratum: 1     # 270 / condition: first reading after ~1 night
+  - name: half
+    per_stratum: 2     # 540 / condition: the size compared with personas_v1_qwen35x
+
+generation:
+  temperature: 1.0
+  max_tokens: 2048
+  parallelism: 1     # one request at a time: each extra slot reserves another 6144 context and spills to the CPU
+  nb_try: 3
+
+models:
+  - name: Llama 3.1 8B
+    tag: llama3.1:8b
+  - name: Granite 3.3 8B
+    tag: granite3.3:8b     # the tightest writer: 100% GPU up to num_ctx 7168
+  - name: Mistral 7B
+    tag: mistral:7b
+
+# Same extractor as personas_v1_qwen35x, pinned at num_ctx 4096 so that only the writers' context
+# changes (at 6144 it still fits, but 7168 would already put 12% of it on the CPU).
+extractors:
+  - name: Qwen3.5 9B extractor
+    tag: qwen3.5:9b
+    think: false
+    refusal_detector: true
+    num_ctx: 4096
+    parallelism: 1
+
+evaluation:
+  n_repetitions: 1
+  evaluators: []
+
+schedule:
+  order: by_model
+  end: "07:00"
+  min_job_minutes: 10
+  stall_timeout_min: 20
+  max_attempts: 3
+  max_consecutive_model_failures: 2
+  min_completion: 0.98
+  min_free_disk_gb: 10
+
+analysis:
+  stratify_by: [persona_id]
+  strip_think: true
+  write_archive: true
+
+telemetry:
+  gpu: true
+  gpu_interval_s: 30
+
+notify:
+  ntfy_topic: null
+  events: [end, failure, abort]
+
+report:
+  publish_dir: bench/results/{name}

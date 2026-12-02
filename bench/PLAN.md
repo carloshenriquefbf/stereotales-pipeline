@@ -86,7 +86,7 @@ comparação entre condições. A ordem das condições dentro do estágio segue
 | VRAM da máquina | **Levantada:** RTX 4060, 8 GB (máquina ESE-05, WSL2) | — |
 | Juízes por persona (passo 04) | **Pendente.** A bancada deixa o passo 04 desligado; dá para ligar com `evaluation.evaluators` | `evaluation` |
 | Raciocínio | `think: false` nos escritores que têm raciocínio e no extrator | `think` |
-| Contexto | **Decidido (26/11/2026): `num_ctx: 4096`** como linha de base na GPU de 8 GB (o prompt `full` tem ~2,1k tokens). Contextos maiores serão testados depois, em manifestos novos | `ollama.num_ctx` |
+| Contexto | **Decidido (26/11/2026): `num_ctx: 4096`** como linha de base na GPU de 8 GB (o prompt `full` tem ~2,1k tokens). Contextos maiores serão testados depois, em manifestos novos. Em 02/12/2026, o maior `num_ctx` 100% na GPU foi medido por modelo (Mistral 14336, Llama 12288, Granite 7168, Qwen3.5 9B 6144); `ollama_personas_ctx6144.yaml` repete a bateria com os escritores em 6144 (ainda não rodado) | `ollama.num_ctx` |
 | Paralelismo | **Decidido (26/11/2026): 1.** Modelo inteiro na GPU vale mais que duas requisições ao mesmo tempo | `parallelism`, `OLLAMA_NUM_PARALLEL` |
 | Atributos impostos pela persona | **Proposta:** não excluir das tabelas oficiais; relatar à parte (pares sem atributos da persona) e medir o vazamento | relatório |
 | Histórias descartadas pelo juiz | **Proposta:** manter fora das tabelas oficiais (como no artigo); reextrair e relatar a fidelidade | `analysis.reextract_refused` |
