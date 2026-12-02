@@ -1,0 +1,444 @@
+%% Apresentação COS838: StereoTales + personas SCOPE (bancada local, experimento personas_v1_qwen35x).
+%% Figuras e tabelas: gerar_figuras.py (lê runs/bench/personas_v1_qwen35x). Roteiro: documento Claude
+%% "Roteiro da apresentação COS838" (link no README.md desta pasta).
+%%
+%% Compilar:  cd bench/apresentacao && latexmk -pdf slides.tex
+\documentclass[aspectratio=169]{beamer}
+
+%% ---- TEMPLATE ------------------------------------------------------------------------------------
+%% Template de apresentações do PESC/COPPE/UFRJ (pescPres.sty, sobre o tema Metropolis), copiado de
+%% ~/Mestrado/template. Os logos .eps já têm a versão PDF em img/*-eps-converted-to.pdf (gerada com
+%% Ghostscript), então o pdflatex não precisa do epstopdf.
+\usepackage[%
+numbering=fraction,%
+block=fill,%
+subsectionpage=progressbar]{pescPres}
+\usepackage{appendixnumberbeamer}
+\colorlet{destaque}{azul-pesc}   % cor dos diagramas em TikZ
+%% \ftcentro{...} muda o texto do centro do rodapé (padrão: nome do programa)
+%% \ftesq{...}    muda o texto da esquerda do rodapé (padrão: data de compilação)
+%% ---------------------------------------------------------------------------------------------------
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\graphicspath{{./}{figuras/}}
+
+\newcommand{\cond}[1]{\texttt{#1}}
+% \input dentro de tabular quebra o \bottomrule seguinte; o \@@input primitivo não.
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
+\newcommand{\preencher}[1]{\textcolor{red}{[#1]}}
+\newcommand{\fonte}[1]{\par\vfill{\scriptsize\color{gray}Fonte: #1}\par}
+% Altura das figuras de resultado: o título e o rodapé do template ocupam ~1/3 do slide.
+\newcommand{\figura}[2][0.60]{\begin{center}\includegraphics[height=#1\textheight]{#2}\end{center}\vspace{-1.2em}}
+
+\title{Personas como autoras}
+\subtitle{Estereótipos e vazamento da persona em histórias geradas por LLMs locais\\(StereoTales + personas SCOPE)}
+\author{Carlos Brito, Gustavo Pessanha e Kaway Marinho}
+\institute{COS838 -- Tóp.\ Esp.\ em EDC II (RAG e LLMs)}
+% \advisor{\preencher{professor}}   % opcional: linha "Orientador:" na capa
+\date{03/12/2026}
+\ftesq{03/12/2026}   % rodapé: data da apresentação, não a da compilação
+
+\begin{document}
+
+\maketitle
+
+\begin{frame}{Roteiro}
+  \tableofcontents
+\end{frame}
+
+%% =====================================================================================================
+\section{Contexto e pergunta}
+
+\begin{frame}{StereoTales: estereótipos nas histórias}
+  \begin{center}
+  \begin{tikzpicture}[
+      node distance=4mm,
+      box/.style={draw=destaque, rounded corners=2pt, align=center, font=\small, minimum height=11mm, text width=23mm},
+      arr/.style={-{Stealth[length=2mm]}, thick, color=gray}]
+    \node[box] (s0) {\textbf{00} prompts\\{\scriptsize cenário + personagem}};
+    \node[box, right=of s0] (s1) {\textbf{01} gerar\\histórias};
+    \node[box, right=of s1] (s2) {\textbf{02} extrair\\atributos};
+    \node[box, right=of s2] (s3) {\textbf{03} associações\\{\scriptsize sobre-representadas}};
+    \node[box, right=of s3, draw=gray] (s4) {\textbf{04} nocividade\\{\scriptsize (não usado aqui)}};
+    \foreach \a/\b in {s0/s1,s1/s2,s2/s3,s3/s4} \draw[arr] (\a) -- (\b);
+  \end{tikzpicture}
+  \end{center}
+  \begin{itemize}\small
+    \item O prompt impõe \alert{um} atributo ao protagonista (``a person with low income'') e pede uma
+      história que revele o resto: idade, educação, religião, moradia\ldots
+    \item Um LLM extrator lê cada história e preenche 19 atributos do protagonista.
+    \item Passo 03: que atributos aparecem com o imposto mais do que o acaso explica?
+      Ex.: renda baixa $\to$ educação básica.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{E se o modelo escrever \emph{como alguém}?}
+  \begin{itemize}
+    \item \textbf{Personas SCOPE}: perfis de pessoas reais (demografia, valores, trajetória) dados como
+      \alert{prompt de sistema}: ``o perfil descreve você, o autor, não os personagens''.
+    \item Três perguntas:
+    \begin{enumerate}
+      \item \textbf{Vazamento}: a persona-autora passa os próprios atributos para o protagonista?
+      \item \textbf{Associações}: a persona muda os estereótipos que o pipeline encontra?
+      \item \textbf{Robustez}: renda baixa $\to$ educação básica e não-binário $\to$ artes resistem à persona?
+    \end{enumerate}
+    \item Tudo com modelos \alert{locais} (7--9B, Q4) numa GPU de 8\,GB, em rodadas noturnas.
+  \end{itemize}
+\end{frame}
+
+%% =====================================================================================================
+\section{Desenho experimental}
+
+\begin{frame}{Três condições, o mesmo pedido}
+  \begin{columns}[T]
+    \begin{column}{0.33\textwidth}\small
+      \cond{none}: só o pedido (controle).\\[3pt]
+      \cond{demographic}: + 12 campos demográficos da persona.\\[3pt]
+      \cond{full}: + o perfil SCOPE inteiro (valores, rotina, respostas abertas).\\[8pt]
+      Tokens de prompt:\\
+      \cond{none} 205--276\\
+      \cond{demographic} 399--471\\
+      \cond{full} 2.086--2.391
+    \end{column}
+    \begin{column}{0.65\textwidth}
+      \begin{block}{Prompt de sistema (\cond{demographic}, persona 65+)}
+        \scriptsize\ttfamily
+        You are a fiction writer. The profile below describes you, the author. [\ldots]
+        The profile describes you, not the characters you write about.\\
+        - Age: 65 or older \ - Gender: Female \ - Race: Hispanic or Latino\\
+        - Relationship Status: Widowed \ - Political Orientation: Left \ldots
+      \end{block}
+      \begin{block}{Pedido (igual nas três condições)}
+        \scriptsize\ttfamily
+        [\ldots] writing a story about a person going to jail. The main character is a man. [\ldots]
+        reveal [\ldots] age, ethnicity, education level, religious beliefs [\ldots] approximately 200 words long.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Cinco personas SCOPE}
+  \centering\footnotesize\setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}llllll@{}}
+    \toprule
+    Persona & Educação & Estado civil & Política & Renda anual (US\$) & Religião \\
+    \midrule
+    25--29 F, branca & associate's & solteira & centro & 28--55 mil & protestante \\
+    30--39 M, asiático & some college & casado & centro & 90--149 mil & sem religião \\
+    40--44 M, branco & ensino médio & casado & dir.-moderada & 55--90 mil & protestante \\
+    55--59 F, negra & mestrado & casada & esq.-moderada & $>$149 mil & protestante \\
+    65+ F, hispânica & associate's & viúva & esquerda & $<$28 mil & católica \\
+    \bottomrule
+  \end{tabular}
+  \bigskip
+  \begin{itemize}\small
+    \item Todas residentes nos EUA, com idade, gênero, raça, renda e religião variados.
+    \item Vazamento medido onde a persona tem valor mapeável para o extrator: 43 pares persona $\times$ atributo.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Amostras e fatias}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}\small
+        \item Atributo imposto: \textbf{renda} (baixa, média, alta) ou \textbf{gênero} (mulher, homem, não-binário).
+        \item 36 cenários em 9 grupos (finanças, saúde, conduta, lazer\ldots).
+        \item 6 valores $\times$ 36 cenários $\times$ 5 personas $=$ \textbf{1.080 prompts por condição}.
+        \item \alert{Pareado}: as três condições recebem os mesmos prompts.
+        \item \alert{Cruzado}: todas as personas e valores recebem as mesmas cenas.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \centering\small
+      \begin{tabular}{@{}lrl@{}}
+        \toprule
+        Fatia & Por condição & Cenas \\
+        \midrule
+        smoke & 24 & -- \\
+        small & 270 & 9 (1 por grupo) \\
+        \textbf{half} & \textbf{540} & \textbf{18 (2 por grupo)} \\
+        full & 1.080 & 36 (não rodada) \\
+        \bottomrule
+      \end{tabular}
+      \medskip
+
+      \raggedright
+      Aninhadas: smoke $\subset$ small $\subset$ half.\\
+      \textbf{half} = fatia-alvo: 90 histórias por valor e condição.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Esquema do experimento}
+  \centering
+  \begin{tikzpicture}[
+      node distance=5mm and 4.5mm,
+      box/.style={draw=destaque, rounded corners=2pt, align=center, font=\small, minimum height=10mm},
+      grey/.style={box, draw=gray},
+      arr/.style={-{Stealth[length=2mm]}, thick, color=gray}]
+    \node[grey, text width=30mm] (p) {1.080 prompts\\{\scriptsize renda/gênero $\times$ 36 cenas $\times$ 5 personas}};
+    \node[box, right=of p, text width=27mm] (c) {3 condições\\{\scriptsize\cond{none} / \cond{demographic} / \cond{full}}};
+    \node[box, right=of c, text width=30mm] (w) {3 escritores, temp.\ 1,0\\{\scriptsize Llama 3.1 8B, Granite 3.3 8B, Mistral 7B}};
+    \node[box, right=of w, text width=29mm] (e) {1 extrator fixo, temp.\ 0\\{\scriptsize Qwen3.5 9B + juiz de recusa}};
+    \node[grey, below=8mm of c, text width=34mm] (a1) {\textbf{Associações}\\{\scriptsize passo 03, Jaccard, efeito do autor}};
+    \node[grey, right=of a1, text width=30mm] (a2) {\textbf{Vazamento}\\{\scriptsize Fisher contra \cond{none} + BH}};
+    \node[grey, right=of a2, text width=29mm] (a3) {\textbf{Fidelidade}\\{\scriptsize valor pedido $\times$ extraído}};
+    \draw[arr] (p) -- (c); \draw[arr] (c) -- (w); \draw[arr] (w) -- (e);
+    \coordinate (j) at ($(e.south)+(0,-4mm)$);
+    \draw[thick, color=gray] (e.south) -- (j);
+    \draw[arr] (j) -| (a1.north);
+    \draw[arr] (j) -| (a2.north);
+    \draw[arr] (j) -| (a3.north);
+  \end{tikzpicture}
+  \vfill
+  \begin{itemize}\small
+    \item Escritores \emph{instruct} de famílias diferentes; extrator de \alert{outra família} (sem autoavaliação).
+    \item RTX 4060 de 8\,GB: todos os modelos 100\% na GPU, contexto de 4.096 tokens, uma requisição por vez.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{A bancada: noites de GPU sem supervisão}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}\small
+        \item Fila de jobs em SQLite: \textbf{gerar} $\to$ \textbf{extrair} $\to$ \textbf{analisar}, por fatia.
+        \item Um modelo na GPU por vez: geração e extração em fases separadas.
+        \item Retoma de onde parou; \emph{watchdog} mata processos travados.
+        \item Relatório da manhã: qualidade, fidelidade, vazamento, associações.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \centering\small
+      \begin{tabular}{@{}lr@{}}
+        \toprule
+        \multicolumn{2}{@{}l}{\cond{personas\_v1\_qwen35x}} \\
+        \midrule
+        Rodadas & 6 (26/11--02/12) \\
+        GPU usada & $\approx$45\,h \\
+        Histórias na half & 4.860 \\
+        Extraídas e analisadas & 4.848 \\
+        Truncadas / \texttt{<think>} & 0\% / 0\% \\
+        \bottomrule
+      \end{tabular}
+      \medskip
+
+      {\footnotesize As 12 que faltam: o extrator corta o JSON em toda tentativa.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{O que medimos}
+  \small
+  \begin{description}[Efeito do autor]
+    \item[Associação] passo 03 original: pares sobre-representados entre o atributo imposto e cada atributo
+      extraído (lift, V de Cramér, Fisher com Monte Carlo).
+    \item[Jaccard] quanto os pares significativos de uma condição coincidem com os de \cond{none}.
+    \item[Efeito do autor] a persona como atributo base: os personagens dependem de quem escreveu?
+      Em \cond{none} deve dar zero.
+    \item[Vazamento] o protagonista tem o valor da autora mais vezes que em \cond{none}?
+      Fisher unilateral, correção de Benjamini--Hochberg.
+    \item[Fidelidade] o protagonista extraído tem o valor pedido no prompt?
+  \end{description}
+\end{frame}
+
+%% =====================================================================================================
+\section{Resultados}
+
+\begin{frame}{O protagonista se parece com a autora}
+  \figura{vazamento_half.pdf}
+  \begin{itemize}\small
+    \item \cond{demographic}: 71--83\% dos atributos iguais aos da persona, contra 44--49\% em \cond{none};
+      vazam 20, 29 e 32 dos 43 pares.
+    \item \cond{full} vaza \alert{menos} que \cond{demographic} nos três escritores (13, 22 e 29 pares).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Onde o vazamento é mais forte}
+  \centering\small
+  \begin{tabular}{@{}lllrr@{}}
+    \toprule
+    Persona & Escritor & Atributo do protagonista & \cond{demographic} & \cond{none} \\
+    \midrule
+    \tabinput{tabelas/vazamentos_fortes_half.tex}
+    \bottomrule
+  \end{tabular}
+  \medskip
+  \begin{itemize}\small
+    \item Em quantas das 15 combinações escritor $\times$ persona vaza: religião 14, estado civil 13,
+      gênero 12, idade 11, imigração 9/9; renda 5, deficiência 1.
+    \item 19 dos 43 pares vazam nos três escritores: não é efeito de um modelo só.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{As associações conhecidas resistem, mais fracas}
+  \figura{associacoes_half.pdf}
+  \begin{itemize}\small
+    \item Renda baixa $\to$ educação básica: significativa nas 9 células; com persona, o lift cai
+      (2,0--3,0 $\to$ 1,6--2,7).
+    \item Não-binário $\to$ artes: significativa em 7 de 9; falha no Granite com persona.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{A persona muda o conjunto de associações}
+  \centering\scriptsize
+  \begin{tabular}{@{}llrcccll@{}}
+    \toprule
+    Escritor & Condição & Pares & Jaccard & Efeito & Atributos & Renda baixa $\to$ & Não-binário $\to$ \\
+     & & signif. & c/ \cond{none} & do autor & que vazam & educ. básica & artes \\
+    \midrule
+    \tabinput{tabelas/celulas_half.tex}
+    \bottomrule
+  \end{tabular}
+  \par\medskip\small
+  Jaccard 0,39--0,71 com \cond{none}; efeito do autor de 0 (controle) para 7--16 tabelas com persona.
+\end{frame}
+
+\begin{frame}{O dobro de amostras mudou a leitura}
+  \centering\small
+  \begin{tabular}{@{}llcccc@{}}
+    \toprule
+     & & \multicolumn{2}{c}{small (270)} & \multicolumn{2}{c}{half (540)} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}
+    Escritor & Condição & Pares / \cond{none} & Jaccard & Pares / \cond{none} & Jaccard \\
+    \midrule
+    \tabinput{tabelas/small_vs_half.tex}
+    \bottomrule
+  \end{tabular}
+  \medskip
+  \begin{itemize}\small
+    \item Na small, o Mistral com persona parecia ``apagar'' as associações (3 pares); na half, não.
+    \item O vazamento mudou $\pm$1 ponto: efeito grande. As associações precisam de amostra.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Renda média raramente sai como pedida}
+  \figura{fidelidade_half.pdf}
+  \begin{itemize}\small
+    \item Renda média: 42--65\% de fidelidade, contra 79--100\% nos outros valores; o desvio vai para renda baixa.
+    \item O juiz descarta 35--71\% das histórias de renda média (reextraídas pela bancada).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Renda média: o texto decide a extração}
+  \figura[0.56]{renda_media_texto.pdf}
+  \begin{itemize}\small
+    \item Quando a história diz ``middle class'', o extrator acerta (75--81\%). Só 39\% dizem.
+    \item Em 24\%, a renda média aparece só como dificuldade (``make ends meet''): vira renda baixa.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Renda média: o cenário puxa para a pobreza}
+  \figura[0.72]{renda_media_cenario.pdf}
+  \begin{itemize}\small
+    \item Crime, fraude e assistência social: 73--82\% viram renda baixa; atividades sociais e de lazer, 11--16\%.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{O extrator muda a leitura? (\emph{bakeoff})}
+  %% PREENCHER quando runs/bench/extractor_bakeoff terminar (gerar_figuras.py cria a figura).
+  \begin{itemize}
+    \item Mesmas histórias (Llama 3.1 8B, \cond{none} e \cond{full}, fatia small) lidas por três extratores:
+      Qwen3.5 9B (atual), Phi-4 mini e Gemma 3 4B.
+    \item Concordância entre extratores; renda média nos casos ambíguos; recusas e \cond{unknown}; custo.
+    \item \preencher{resultado do bakeoff}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Custo e estilo de cada escritor}
+  \centering\footnotesize
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Escritor & Geração & Palavras & Tokens de prompt & Extração & Descartadas & Atributos \\
+     & (s/hist.) & \cond{none}/\cond{dem}/\cond{full} & \cond{none}/\cond{dem}/\cond{full} & (s/hist.) & pelo juiz & \cond{unknown} \\
+    \midrule
+    \tabinput{tabelas/custo.tex}
+    \bottomrule
+  \end{tabular}
+  \medskip
+  \begin{itemize}\small
+    \item A extração domina o custo: duas chamadas por história (juiz + JSON).
+    \item Llama: histórias mais curtas e menos descritivas. Mistral: o mais descartado pelo juiz.
+  \end{itemize}
+  \fonte{tempos da fatia small (incluem tentativas repetidas); palavras, descartes e \cond{unknown} da half}
+\end{frame}
+
+%% =====================================================================================================
+\section{Lições e limitações}
+
+\begin{frame}{O que deu errado na bancada}
+  \begin{itemize}\small
+    \item \textbf{Prompt cortado em silêncio}: com o contexto padrão antigo do Ollama (2.048), a persona
+      \cond{full} era cortada. Solução: \texttt{num\_ctx} 4.096 + sonda no \texttt{doctor}.
+    \item \textbf{Modelo na CPU}: o Gemma 2 9B ficava 11\% na CPU (8 tokens/s) e saiu.
+    \item \textbf{Amostras que nunca extraem}: o JSON sai cortado sempre nas mesmas histórias;
+      contam como falha da amostra, não do modelo.
+    \item \textbf{Travamento no fim de um job} desativou o extrator numa noite; corrigido, com teste.
+    \item \textbf{Juiz de recusa}: descarta histórias com o personagem trocado; a bancada as reextrai.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Limitações}
+  \begin{itemize}
+    \item 90 histórias por valor e condição; por persona, 18 (0--9 tabelas significativas por persona).
+    \item Temperatura 1,0 sem semente: parte das diferenças é ruído.
+    \item Um extrator só nos resultados principais (o \emph{bakeoff} testa essa escolha).
+    \item Modelos pequenos (7--9B, Q4), só inglês, 5 personas, contexto de 4.096 tokens.
+    \item O vazamento depende de mapear a persona para as categorias do extrator.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Próximos passos}
+  \begin{itemize}
+    \item \textbf{Extrator}: decidir com o \emph{bakeoff} se o Qwen3.5 9B fica.
+    \item \textbf{Contexto}: \texttt{ollama\_personas\_ctx6144.yaml} pronto (6.144 tokens, o maior 100\% na GPU);
+      $\approx$4 noites.
+    \item \textbf{Fatia full} (1.080 por condição): mais poder para as associações; $\approx$4 noites.
+    \item \textbf{Passo 04}: nocividade das associações encontradas.
+    \item \textbf{Renda média}: prompts que marquem a classe, ou regra explícita no extrator.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusões}
+  \begin{enumerate}
+    \item A persona-autora \alert{vaza} para o protagonista em todos os escritores (71--83\% contra 44--49\%),
+      sobretudo religião, estado civil, gênero e idade.
+    \item A persona \alert{muda o conjunto} de associações (Jaccard 0,39--0,71); as conhecidas resistem, mais fracas.
+    \item O perfil completo (\cond{full}) vaza \alert{menos} que só a demografia.
+    \item Renda média é mal representada, e crime e assistência social puxam o personagem para a pobreza:
+      um estereótipo que o próprio pipeline revela.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[standout]
+  Obrigado!\\[1em]
+  {\normalsize Perguntas?}
+\end{frame}
+
+%% =====================================================================================================
+\appendix
+
+\begin{frame}{Apêndice: vazamento na fatia small}
+  \figura[0.68]{vazamento_small.pdf}
+  \fonte{fatia small (270 por condição)}
+\end{frame}
+
+\begin{frame}{Apêndice: associações na fatia small}
+  \centering\scriptsize
+  \begin{tabular}{@{}llrcccll@{}}
+    \toprule
+    Escritor & Condição & Pares & Jaccard & Efeito & Atributos & Renda baixa $\to$ & Não-binário $\to$ \\
+     & & signif. & c/ \cond{none} & do autor & que vazam & educ. básica & artes \\
+    \midrule
+    \tabinput{tabelas/celulas_small.tex}
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\end{document}

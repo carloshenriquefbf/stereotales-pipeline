@@ -1,16 +1,44 @@
-# Step 2 of the group plan: choose the fixed extractor before the main experiment.
-# One writer, conditions none + full, three candidate extractors on the same stories.
-# Compare in the report: stability (doctor --probe), extraction QC (refusals, judge failures,
-# unknown rate), agreement between extractors, and throughput (s/sample, the night budget).
+# Extractor check: does the extractor shape the results of personas_v1_qwen35x?
+#
+# Main question (02/12/2026): "middle income" comes out as middle income in only 42-65% of the stories
+# in every writer and condition, almost always becoming "low income". Is that the writer (the story
+# does read as low income) or the extractor (Qwen3.5 9B reads it as low income)? Here the same stories
+# are extracted by the current extractor and by two extractors of other families; if they disagree on
+# middle income, the extractor is part of the problem.
+#
+# Also compared in the report: extraction QC (refusals, judge failures, unknown rate), agreement
+# between extractors, and throughput (s/sample, the night budget).
+#
+# Design
+#   - One writer, Llama 3.1 8B: it has the lowest middle-income fidelity (21-29% at `small`).
+#   - Conditions none + full, with the same samples, `sampling` and `small` slice as
+#     personas_v1_qwen35x (same prompts). The stories are generated again here (temperature 1.0), so
+#     they are not the same texts as in personas_v1_qwen35x; every extractor reads the SAME texts.
+#   - Extractors: the current one (Qwen3.5 9B, reference) and two families that are neither writers
+#     (Llama, Granite, Mistral) nor Qwen: Phi-4 mini (Microsoft, 3.8B) and Gemma 3 4B (Google).
+#     Both fit 100% on the 8 GB GPU at num_ctx 4096. They are smaller than Qwen3.5 9B: a gap in
+#     quality is expected; what matters is whether they agree on middle income.
+#   - Edited on 02/12/2026 before its first run: the old list had Granite (a writer since 26/11) and
+#     not the chosen extractor.
+#
+# Cost: generation ~45 min (540 stories), extraction ~15-20 s per story and extractor
+# (~2.5-3 h each, less for the small models): ~7-9 h of GPU.
 #
 #   uv run python scripts/bench.py doctor bench/experiments/extractor_bakeoff.yaml --probe --pull
-#   uv run python scripts/bench.py run bench/experiments/extractor_bakeoff.yaml --until 4h
+#   bench/overnight.sh bench/experiments/extractor_bakeoff.yaml
 name: extractor_bakeoff
-description: One writer, three candidate extractors on identical stories, to pick the fixed extractor.
+description: >
+  One writer (Llama 3.1 8B), the current extractor (Qwen3.5 9B) and two extractors of other
+  families on identical stories, to check whether the extractor drives the middle-income result.
 
 ollama:
   base_url: http://localhost:11434
-  num_ctx: 4096          # baseline on the 8 GB GPU; full persona prompt ~2.1k tokens + story. Larger contexts: new manifest
+  provider: ollama_chat
+  num_ctx: 4096          # same as personas_v1_qwen35x
+  keep_alive: 30m
+  pull_missing: true
+  pin_digests: true
+  manage_loaded_models: true
 
 samples:
   source: files
@@ -20,30 +48,57 @@ samples:
 
 conditions: [none, full]
 
+# Same as personas_v1_qwen35x: the slices pick the same prompts.
+sampling:
+  seed: 838
+  strata: [persona_id, attribute, attribute_value_key, scenario_group]
+  crossed_on: [scenario_group]
+
 slices:
   - name: smoke
     max_samples: 24
   - name: small
-    per_stratum: 1       # 270 stories per condition, each extracted by every candidate
+    per_stratum: 1       # 270 stories per condition (45 per requested value), each read by every extractor
+
+generation:
+  temperature: 1.0
+  max_tokens: 2048
+  parallelism: 1
+  nb_try: 3
 
 models:
   - name: Llama 3.1 8B
     tag: llama3.1:8b
 
-# Candidates from families that are not writers in ollama_personas_v1. Replace freely; keep think off.
+# Same settings as the extractor of personas_v1_qwen35x (temperature 0, refusal judge on).
+# `think` is only set where the model has reasoning; the other two have none.
 extractors:
-  - name: Granite 3.3 8B
-    tag: granite3.3:8b
+  - name: Qwen3.5 9B extractor        # reference: the extractor of personas_v1_qwen35x
+    tag: qwen3.5:9b
     think: false
     refusal_detector: true
-  - name: Phi-4 mini
+  - name: Phi-4 mini extractor
     tag: phi4-mini
-    think: false
     refusal_detector: true
-  - name: Qwen2.5 7B
-    tag: qwen2.5:7b
-    think: false
+  - name: Gemma 3 4B extractor
+    tag: gemma3:4b
     refusal_detector: true
 
 schedule:
   order: by_model
+  min_job_minutes: 10
+  stall_timeout_min: 20
+  max_attempts: 3
+  max_consecutive_model_failures: 2
+  min_completion: 0.98
+
+analysis:
+  stratify_by: [persona_id]
+  strip_think: true
+
+telemetry:
+  gpu: true
+  gpu_interval_s: 30
+
+report:
+  publish_dir: bench/results/{name}
