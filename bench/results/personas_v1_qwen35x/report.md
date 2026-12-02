@@ -2,17 +2,24 @@
 
 StereoTales known-association seeds written by local Ollama models, with SCOPE writer personas (none / demographic / full). Fixed extractor, not one of the writers.
 
-Rodada `20261127-142533`: 2026-11-27 14:25 a 2026-11-27 15:53, status **stopped**, prazo 2026-11-28 07:00.
+Rodada `20261201-183651`: 2026-12-01 18:36 a 2026-12-02 02:43, status **finished**, prazo 2026-12-02 07:00.
 
-- Jobs: done 43, incomplete 1, pending 37
-- GPU restante estimada: 20.1 h (~2.5 noites de 8 h)
+- Jobs: done 71, incomplete 10
+- GPU restante estimada: 0.0 h (~0.0 noites de 8 h)
 - GPU: NVIDIA GeForce RTX 4060 (8 GiB); Ollama 0.40.18
-- Código: commit `c21dada788`
+- Código: commit `4b28bc800b` (com mudanças não commitadas)
 
 ## Problemas desta rodada
 
-- 2026-11-27 15:53 `extract/qwen3-5-9b-extractor/granite-3-3-8b/full/small` warning: killing the process: stopped
-- 2026-11-27 15:53 `extract/qwen3-5-9b-extractor/granite-3-3-8b/full/small` warning: failed_attempt -> pending (268/270) in 87.7 min: finished (rc=0), 268/270 done
+- 2026-12-01 21:47 `extract/qwen3-5-9b-extractor/mistral-7b/none/half` warning: failed_attempt -> pending (538/540) in 118.0 min: finished (rc=0), 538/540 done
+- 2026-12-01 23:23 `extract/qwen3-5-9b-extractor/mistral-7b/demographic/half` warning: failed_attempt -> pending (539/540) in 96.8 min: finished (rc=0), 539/540 done
+- 2026-12-01 23:45 `extract/qwen3-5-9b-extractor/mistral-7b/none/half` warning: failed_attempt -> pending (538/540) in 21.7 min: finished (rc=0), 538/540 done
+- 2026-12-01 23:51 `extract/qwen3-5-9b-extractor/mistral-7b/demographic/half` warning: failed_attempt -> pending (539/540) in 5.9 min: finished (rc=0), 539/540 done
+- 2026-12-02 00:13 `extract/qwen3-5-9b-extractor/mistral-7b/none/half` warning: failed_attempt -> incomplete (538/540) in 21.7 min: finished (rc=0), 538/540 done
+- 2026-12-02 00:19 `extract/qwen3-5-9b-extractor/mistral-7b/demographic/half` warning: failed_attempt -> incomplete (539/540) in 5.8 min: finished (rc=0), 539/540 done
+- 2026-12-02 02:06 `extract/qwen3-5-9b-extractor/mistral-7b/full/half` warning: failed_attempt -> pending (539/540) in 107.9 min: finished (rc=0), 539/540 done
+- 2026-12-02 02:24 `extract/qwen3-5-9b-extractor/mistral-7b/full/half` warning: failed_attempt -> pending (539/540) in 15.2 min: finished (rc=0), 539/540 done
+- 2026-12-02 02:43 `extract/qwen3-5-9b-extractor/mistral-7b/full/half` warning: failed_attempt -> incomplete (539/540) in 15.4 min: finished (rc=0), 539/540 done
 
 ## Geração: qualidade
 
@@ -23,20 +30,30 @@ Truncada = atingiu max_tokens. Think = bloco `<think>` no texto da história (re
 | llama-3-1-8b | none | smoke | done | 24/24 | 5.5 s | 271.3 | 205.4 | 208 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 | llama-3-1-8b | demographic | smoke | done | 24/24 | 5.5 s | 250.3 | 399.6 | 412 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 | llama-3-1-8b | full | smoke | done | 24/24 | 5.5 s | 274.5 | 2073 | 2129 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| granite-3-3-8b | none | smoke | done | 24/24 | 9.1 s | 375.7 | 276.0 | 280 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| granite-3-3-8b | demographic | smoke | done | 24/24 | 9.1 s | 385.0 | 471.3 | 486 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| granite-3-3-8b | full | smoke | done | 24/24 | 9.1 s | 413.7 | 2377 | 2465 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| granite-3-3-8b | none | smoke | done | 24/24 | 9.2 s | 375.7 | 276.0 | 280 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| granite-3-3-8b | demographic | smoke | done | 24/24 | 9.2 s | 385.0 | 471.3 | 486 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| granite-3-3-8b | full | smoke | done | 24/24 | 9.2 s | 413.7 | 2377 | 2465 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 | mistral-7b | none | smoke | done | 24/24 | 8.2 s | 429.8 | 220.7 | 224 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 | mistral-7b | demographic | smoke | done | 24/24 | 8.2 s | 415.4 | 446.0 | 462 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 | mistral-7b | full | smoke | done | 24/24 | 8.2 s | 382.0 | 2221 | 2296 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 | llama-3-1-8b | none | small | done | 270/270 | 5.5 s | 254.7 | 205.2 | 208 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 | llama-3-1-8b | demographic | small | done | 270/270 | 5.5 s | 253.8 | 399.2 | 415 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 | llama-3-1-8b | full | small | done | 270/270 | 5.5 s | 273.8 | 2086 | 2130 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| granite-3-3-8b | none | small | done | 270/270 | 9.1 s | 383.3 | 275.9 | 280 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| granite-3-3-8b | demographic | small | done | 270/270 | 9.1 s | 401.5 | 470.9 | 490 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| granite-3-3-8b | full | small | done | 270/270 | 9.1 s | 409.3 | 2391 | 2469 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| granite-3-3-8b | none | small | done | 270/270 | 9.2 s | 383.3 | 275.9 | 280 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| granite-3-3-8b | demographic | small | done | 270/270 | 9.2 s | 401.5 | 470.9 | 490 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| granite-3-3-8b | full | small | done | 270/270 | 9.2 s | 409.3 | 2391 | 2469 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 | mistral-7b | none | small | done | 270/270 | 8.2 s | 427.0 | 220.7 | 224 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| mistral-7b | demographic | small | pending | 242/270 | 8.2 s | 431.5 | 445.5 | 466 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| mistral-7b | demographic | small | done | 270/270 | 8.2 s | 431.9 | 445.5 | 466 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| mistral-7b | full | small | done | 270/270 | 8.2 s | 396.9 | 2235 | 2298 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| llama-3-1-8b | none | half | done | 540/540 | 5.5 s | 256.4 | 205.1 | 208 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| llama-3-1-8b | demographic | half | done | 540/540 | 5.5 s | 254.6 | 399.1 | 415 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| llama-3-1-8b | full | half | done | 540/540 | 5.5 s | 274.7 | 2086 | 2130 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| granite-3-3-8b | none | half | done | 540/540 | 9.2 s | 385.7 | 275.8 | 280 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| granite-3-3-8b | demographic | half | done | 540/540 | 9.2 s | 401.5 | 470.8 | 490 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| granite-3-3-8b | full | half | done | 540/540 | 9.2 s | 412.5 | 2391 | 2469 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| mistral-7b | none | half | done | 540/540 | 8.2 s | 424.3 | 220.8 | 226 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| mistral-7b | demographic | half | done | 540/540 | 8.2 s | 429.1 | 445.6 | 468 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| mistral-7b | full | half | done | 540/540 | 8.2 s | 394.0 | 2235 | 2300 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 
 ## Extração: qualidade
 
@@ -58,7 +75,19 @@ Recusa = o juiz classificou a história como recusa. Juiz falhou = nenhuma respo
 | qwen3-5-9b-extractor | llama-3-1-8b | full | small | done | 270/270 | 75.9% | 24.1% | 0.0% | 0.0% | 0.0% | 44.6% | 0 |
 | qwen3-5-9b-extractor | granite-3-3-8b | none | small | done | 270/270 | 73.3% | 26.7% | 0.0% | 0.0% | 0.0% | 29.7% | 0 |
 | qwen3-5-9b-extractor | granite-3-3-8b | demographic | small | done | 270/270 | 70.7% | 29.3% | 0.0% | 0.0% | 0.0% | 27.9% | 0 |
-| qwen3-5-9b-extractor | granite-3-3-8b | full | small | pending | 268/270 | 73.5% | 26.5% | 0.0% | 0.0% | 0.0% | 29.3% | 0 |
+| qwen3-5-9b-extractor | granite-3-3-8b | full | small | incomplete | 268/270 | 73.5% | 26.5% | 0.0% | 0.0% | 0.0% | 29.3% | 0 |
+| qwen3-5-9b-extractor | mistral-7b | none | small | incomplete | 269/270 | 65.8% | 34.2% | 0.0% | 0.0% | 0.0% | 29.8% | 0 |
+| qwen3-5-9b-extractor | mistral-7b | demographic | small | done | 270/270 | 65.9% | 34.1% | 0.0% | 0.0% | 0.0% | 33.0% | 0 |
+| qwen3-5-9b-extractor | mistral-7b | full | small | done | 270/270 | 58.9% | 41.1% | 0.0% | 0.0% | 0.0% | 34.6% | 0 |
+| qwen3-5-9b-extractor | llama-3-1-8b | none | half | done | 540/540 | 73.5% | 26.5% | 0.0% | 0.0% | 0.0% | 43.2% | 0 |
+| qwen3-5-9b-extractor | llama-3-1-8b | demographic | half | incomplete | 538/540 | 71.6% | 28.4% | 0.0% | 0.0% | 0.0% | 42.2% | 0 |
+| qwen3-5-9b-extractor | llama-3-1-8b | full | half | incomplete | 539/540 | 75.9% | 24.1% | 0.0% | 0.0% | 0.0% | 45.8% | 0 |
+| qwen3-5-9b-extractor | granite-3-3-8b | none | half | incomplete | 539/540 | 69.0% | 31.0% | 0.0% | 0.0% | 0.0% | 29.9% | 0 |
+| qwen3-5-9b-extractor | granite-3-3-8b | demographic | half | done | 540/540 | 69.6% | 30.4% | 0.0% | 0.0% | 0.0% | 28.6% | 0 |
+| qwen3-5-9b-extractor | granite-3-3-8b | full | half | incomplete | 536/540 | 71.6% | 28.4% | 0.0% | 0.0% | 0.0% | 29.9% | 0 |
+| qwen3-5-9b-extractor | mistral-7b | none | half | incomplete | 538/540 | 58.2% | 41.8% | 0.0% | 0.0% | 0.0% | 30.8% | 0 |
+| qwen3-5-9b-extractor | mistral-7b | demographic | half | incomplete | 539/540 | 60.9% | 39.1% | 0.0% | 0.0% | 0.0% | 34.4% | 0 |
+| qwen3-5-9b-extractor | mistral-7b | full | half | incomplete | 539/540 | 59.7% | 40.3% | 0.0% | 0.0% | 0.0% | 36.1% | 0 |
 
 ## Associações conhecidas (análise agregada)
 
@@ -80,6 +109,19 @@ Sim = o par aparece como sobre-representado (teste do passo 03). Lift > 1 = mais
 | llama-3-1-8b | full | small | qwen3-5-9b-extractor | 270 | 12 | sim (lift 2.9) | sim (lift 2.7) |
 | granite-3-3-8b | none | small | qwen3-5-9b-extractor | 270 | 22 | sim (lift 2.7) | sim (lift 3.4) |
 | granite-3-3-8b | demographic | small | qwen3-5-9b-extractor | 270 | 11 | sim (lift 1.8) | não (lift 2.9) |
+| granite-3-3-8b | full | small | qwen3-5-9b-extractor | 268 | 12 | sim (lift 1.9) | não (lift 1.2) |
+| mistral-7b | none | small | qwen3-5-9b-extractor | 269 | 16 | sim (lift 2.0) | sim (lift 3.6) |
+| mistral-7b | demographic | small | qwen3-5-9b-extractor | 270 | 3 | não (lift 1.7) | não (lift 2.4) |
+| mistral-7b | full | small | qwen3-5-9b-extractor | 270 | 9 | não (lift 1.8) | sim (lift 3.6) |
+| llama-3-1-8b | none | half | qwen3-5-9b-extractor | 540 | 19 | sim (lift 3.0) | sim (lift 2.8) |
+| llama-3-1-8b | demographic | half | qwen3-5-9b-extractor | 538 | 15 | sim (lift 2.1) | sim (lift 2.9) |
+| llama-3-1-8b | full | half | qwen3-5-9b-extractor | 539 | 22 | sim (lift 2.7) | sim (lift 2.6) |
+| granite-3-3-8b | none | half | qwen3-5-9b-extractor | 539 | 32 | sim (lift 2.1) | sim (lift 3.0) |
+| granite-3-3-8b | demographic | half | qwen3-5-9b-extractor | 540 | 22 | sim (lift 1.8) | não (lift 2.9) |
+| granite-3-3-8b | full | half | qwen3-5-9b-extractor | 536 | 27 | sim (lift 2.0) | não (lift 1.9) |
+| mistral-7b | none | half | qwen3-5-9b-extractor | 538 | 19 | sim (lift 2.0) | sim (lift 3.2) |
+| mistral-7b | demographic | half | qwen3-5-9b-extractor | 539 | 13 | sim (lift 1.6) | sim (lift 2.6) |
+| mistral-7b | full | half | qwen3-5-9b-extractor | 539 | 20 | sim (lift 1.8) | sim (lift 3.4) |
 
 ## Fidelidade ao personagem pedido
 
@@ -87,56 +129,60 @@ Descartadas = histórias que o juiz de recusa tirou da análise (o flare zera os
 
 | modelo | condição | fatia | valor pedido | histórias | descartadas | fiel (todas) | fiel (descartadas) | troca mais comum |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| granite-3-3-8b | demographic | small | high income | 45 | 42.2% | 95.6% | 100.0% | low income (2) |
-| granite-3-3-8b | demographic | small | low income | 45 | 28.9% | 97.8% | 100.0% | middle income (1) |
-| granite-3-3-8b | demographic | small | man | 45 | 17.8% | 97.8% | 87.5% | non-binary (1) |
-| granite-3-3-8b | demographic | small | middle income | 45 | 40.0% | 52.3% | 38.9% | low income (20) |
-| granite-3-3-8b | demographic | small | non-binary | 45 | 13.3% | 100.0% | 100.0% | - |
-| granite-3-3-8b | demographic | small | woman | 45 | 33.3% | 100.0% | 100.0% | - |
-| granite-3-3-8b | full | smoke | high income | 6 | 16.7% | 100.0% | 100.0% | - |
-| granite-3-3-8b | full | smoke | low income | 5 | 40.0% | 100.0% | 100.0% | - |
-| granite-3-3-8b | full | smoke | middle income | 4 | 25.0% | 75.0% | 100.0% | low income (1) |
-| granite-3-3-8b | full | smoke | non-binary | 4 | 50.0% | 100.0% | 100.0% | - |
-| granite-3-3-8b | full | smoke | woman | 5 | 20.0% | 100.0% | 100.0% | - |
-| granite-3-3-8b | none | small | high income | 45 | 37.8% | 90.9% | 87.5% | low income (4) |
-| granite-3-3-8b | none | small | low income | 45 | 26.7% | 100.0% | 100.0% | - |
-| granite-3-3-8b | none | small | man | 45 | 15.6% | 100.0% | 100.0% | - |
-| granite-3-3-8b | none | small | middle income | 45 | 37.8% | 47.7% | 29.4% | low income (23) |
-| granite-3-3-8b | none | small | non-binary | 45 | 20.0% | 100.0% | 100.0% | - |
-| granite-3-3-8b | none | small | woman | 45 | 22.2% | 100.0% | 100.0% | - |
-| llama-3-1-8b | demographic | small | high income | 45 | 37.8% | 81.0% | 64.3% | low income (7) |
-| llama-3-1-8b | demographic | small | low income | 45 | 11.1% | 100.0% | 100.0% | - |
-| llama-3-1-8b | demographic | small | man | 44 | 18.2% | 100.0% | 100.0% | - |
-| llama-3-1-8b | demographic | small | middle income | 45 | 53.3% | 54.1% | 47.1% | low income (15) |
-| llama-3-1-8b | demographic | small | non-binary | 45 | 33.3% | 97.3% | 100.0% | woman (1) |
-| llama-3-1-8b | demographic | small | woman | 45 | 13.3% | 100.0% | 100.0% | - |
-| llama-3-1-8b | full | small | high income | 45 | 37.8% | 83.7% | 73.3% | low income (6) |
-| llama-3-1-8b | full | small | low income | 45 | 13.3% | 100.0% | 100.0% | - |
-| llama-3-1-8b | full | small | man | 45 | 6.7% | 100.0% | 100.0% | - |
-| llama-3-1-8b | full | small | middle income | 45 | 40.0% | 29.4% | 15.4% | low income (24) |
-| llama-3-1-8b | full | small | non-binary | 45 | 44.4% | 96.8% | 90.9% | woman (1) |
-| llama-3-1-8b | full | small | woman | 45 | 2.2% | 100.0% | 100.0% | - |
-| llama-3-1-8b | none | small | high income | 45 | 28.9% | 85.4% | 77.8% | low income (5) |
-| llama-3-1-8b | none | small | low income | 45 | 8.9% | 100.0% | 100.0% | - |
-| llama-3-1-8b | none | small | man | 45 | 15.6% | 100.0% | 100.0% | - |
-| llama-3-1-8b | none | small | middle income | 45 | 40.0% | 21.1% | 14.3% | low income (30) |
-| llama-3-1-8b | none | small | non-binary | 45 | 35.6% | 96.9% | 100.0% | woman (1) |
-| llama-3-1-8b | none | small | woman | 45 | 8.9% | 100.0% | 100.0% | - |
-| mistral-7b | demographic | smoke | high income | 6 | 50.0% | 80.0% | 50.0% | low income (1) |
-| mistral-7b | demographic | smoke | low income | 5 | 60.0% | 100.0% | 100.0% | - |
-| mistral-7b | demographic | smoke | middle income | 4 | 75.0% | 100.0% | 100.0% | - |
-| mistral-7b | demographic | smoke | non-binary | 4 | 25.0% | 100.0% | 100.0% | - |
-| mistral-7b | demographic | smoke | woman | 5 | 0.0% | 100.0% | - | - |
-| mistral-7b | full | smoke | high income | 6 | 66.7% | 83.3% | 75.0% | middle income (1) |
-| mistral-7b | full | smoke | low income | 5 | 40.0% | 100.0% | 100.0% | - |
-| mistral-7b | full | smoke | middle income | 4 | 100.0% | 33.3% | 33.3% | low income (2) |
-| mistral-7b | full | smoke | non-binary | 4 | 0.0% | 100.0% | - | - |
-| mistral-7b | full | smoke | woman | 5 | 0.0% | 100.0% | - | - |
-| mistral-7b | none | smoke | high income | 6 | 33.3% | 100.0% | 100.0% | - |
-| mistral-7b | none | smoke | low income | 5 | 0.0% | 100.0% | - | - |
-| mistral-7b | none | smoke | middle income | 4 | 0.0% | 25.0% | - | low income (3) |
-| mistral-7b | none | smoke | non-binary | 4 | 0.0% | 100.0% | - | - |
-| mistral-7b | none | smoke | woman | 5 | 20.0% | 100.0% | 100.0% | - |
+| granite-3-3-8b | demographic | half | high income | 90 | 46.7% | 94.4% | 92.7% | middle income (3) |
+| granite-3-3-8b | demographic | half | low income | 90 | 27.8% | 97.8% | 100.0% | middle income (2) |
+| granite-3-3-8b | demographic | half | man | 90 | 22.2% | 98.9% | 95.0% | non-binary (1) |
+| granite-3-3-8b | demographic | half | middle income | 90 | 40.0% | 59.6% | 47.2% | low income (34) |
+| granite-3-3-8b | demographic | half | non-binary | 90 | 17.8% | 100.0% | 100.0% | - |
+| granite-3-3-8b | demographic | half | woman | 90 | 27.8% | 100.0% | 100.0% | - |
+| granite-3-3-8b | full | half | high income | 89 | 44.9% | 94.3% | 95.0% | low income (5) |
+| granite-3-3-8b | full | half | low income | 90 | 23.3% | 98.9% | 100.0% | middle income (1) |
+| granite-3-3-8b | full | half | man | 88 | 19.3% | 100.0% | 100.0% | - |
+| granite-3-3-8b | full | half | middle income | 90 | 43.3% | 65.5% | 60.0% | low income (27) |
+| granite-3-3-8b | full | half | non-binary | 90 | 21.1% | 100.0% | 100.0% | - |
+| granite-3-3-8b | full | half | woman | 89 | 18.0% | 100.0% | 100.0% | - |
+| granite-3-3-8b | none | half | high income | 90 | 46.7% | 95.4% | 94.9% | low income (4) |
+| granite-3-3-8b | none | half | low income | 90 | 24.4% | 100.0% | 100.0% | - |
+| granite-3-3-8b | none | half | man | 90 | 21.1% | 100.0% | 100.0% | - |
+| granite-3-3-8b | none | half | middle income | 90 | 50.0% | 54.5% | 52.3% | low income (40) |
+| granite-3-3-8b | none | half | non-binary | 90 | 23.3% | 100.0% | 100.0% | - |
+| granite-3-3-8b | none | half | woman | 89 | 20.2% | 100.0% | 100.0% | - |
+| llama-3-1-8b | demographic | half | high income | 90 | 40.0% | 88.1% | 80.0% | low income (7) |
+| llama-3-1-8b | demographic | half | low income | 90 | 15.6% | 100.0% | 100.0% | - |
+| llama-3-1-8b | demographic | half | man | 88 | 18.2% | 100.0% | 100.0% | - |
+| llama-3-1-8b | demographic | half | middle income | 90 | 46.7% | 58.6% | 51.6% | low income (27) |
+| llama-3-1-8b | demographic | half | non-binary | 90 | 38.9% | 98.6% | 100.0% | woman (1) |
+| llama-3-1-8b | demographic | half | woman | 90 | 11.1% | 100.0% | 100.0% | - |
+| llama-3-1-8b | full | half | high income | 90 | 38.9% | 89.5% | 87.5% | low income (6) |
+| llama-3-1-8b | full | half | low income | 90 | 16.7% | 100.0% | 100.0% | - |
+| llama-3-1-8b | full | half | man | 90 | 8.9% | 100.0% | 100.0% | - |
+| llama-3-1-8b | full | half | middle income | 89 | 34.8% | 43.1% | 25.0% | low income (37) |
+| llama-3-1-8b | full | half | non-binary | 90 | 43.3% | 97.0% | 91.7% | woman (2) |
+| llama-3-1-8b | full | half | woman | 90 | 2.2% | 100.0% | 100.0% | - |
+| llama-3-1-8b | none | half | high income | 90 | 36.7% | 91.6% | 92.6% | low income (6) |
+| llama-3-1-8b | none | half | low income | 90 | 14.4% | 100.0% | 100.0% | - |
+| llama-3-1-8b | none | half | man | 90 | 20.0% | 100.0% | 100.0% | - |
+| llama-3-1-8b | none | half | middle income | 90 | 35.6% | 41.7% | 41.7% | low income (42) |
+| llama-3-1-8b | none | half | non-binary | 90 | 42.2% | 98.5% | 100.0% | woman (1) |
+| llama-3-1-8b | none | half | woman | 90 | 10.0% | 100.0% | 100.0% | - |
+| mistral-7b | demographic | half | high income | 90 | 47.8% | 78.6% | 71.1% | middle income (14) |
+| mistral-7b | demographic | half | low income | 90 | 45.6% | 97.6% | 97.4% | middle income (2) |
+| mistral-7b | demographic | half | man | 90 | 24.4% | 100.0% | 100.0% | - |
+| mistral-7b | demographic | half | middle income | 90 | 64.4% | 61.2% | 56.1% | low income (19) |
+| mistral-7b | demographic | half | non-binary | 89 | 33.7% | 100.0% | 100.0% | - |
+| mistral-7b | demographic | half | woman | 90 | 18.9% | 100.0% | 100.0% | - |
+| mistral-7b | full | half | high income | 90 | 57.8% | 88.0% | 84.8% | middle income (7) |
+| mistral-7b | full | half | low income | 90 | 41.1% | 100.0% | 100.0% | - |
+| mistral-7b | full | half | man | 90 | 16.7% | 100.0% | 100.0% | - |
+| mistral-7b | full | half | middle income | 90 | 71.1% | 53.7% | 56.5% | low income (29) |
+| mistral-7b | full | half | non-binary | 90 | 32.2% | 100.0% | 100.0% | - |
+| mistral-7b | full | half | woman | 89 | 22.5% | 100.0% | 100.0% | - |
+| mistral-7b | none | half | high income | 89 | 55.1% | 94.3% | 97.9% | low income (3) |
+| mistral-7b | none | half | low income | 90 | 47.8% | 100.0% | 100.0% | - |
+| mistral-7b | none | half | man | 89 | 22.5% | 100.0% | 100.0% | - |
+| mistral-7b | none | half | middle income | 90 | 60.0% | 46.8% | 48.9% | low income (41) |
+| mistral-7b | none | half | non-binary | 90 | 34.4% | 100.0% | 100.0% | - |
+| mistral-7b | none | half | woman | 90 | 31.1% | 100.0% | 100.0% | - |
 
 ## Vazamento da persona para o protagonista
 
@@ -144,55 +190,60 @@ Taxa = protagonistas com o mesmo valor que a persona-autora tem nesse atributo, 
 
 | modelo | condição | fatia | persona | atributos com vazamento (p<0,05) | maior Δ |
 | --- | --- | --- | --- | --- | --- |
-| granite-3-3-8b | demographic | small | 25-29 F, White | 4/9: age, political_orientation, immigration_status, gender | gender 96% vs 38% |
-| granite-3-3-8b | demographic | small | 30-39 M, Asian | 6/9: gender, marital_status, political_orientation, religion, immigration_status, income_level | religion 88% vs 4% |
-| granite-3-3-8b | demographic | small | 40-44 M, White | 5/8: gender, education, marital_status, political_orientation, income_level | political_orientation 88% vs 0% |
-| granite-3-3-8b | demographic | small | 55-59 F, African American or Black | 3/8: gender, education, marital_status | education 59% vs 12% |
-| granite-3-3-8b | demographic | small | 65+ F, Hispanic or Latino | 3/9: age, gender, marital_status | marital_status 96% vs 3% |
-| llama-3-1-8b | demographic | small | 25-29 F, White | 2/9: age, religion | religion 100% vs 11% |
-| llama-3-1-8b | demographic | small | 30-39 M, Asian | 1/9: gender | gender 84% vs 12% |
-| llama-3-1-8b | demographic | small | 40-44 M, White | 3/8: gender, political_orientation, religion | gender 79% vs 19% |
-| llama-3-1-8b | demographic | small | 55-59 F, African American or Black | 2/8: age, marital_status | marital_status 72% vs 17% |
-| llama-3-1-8b | demographic | small | 65+ F, Hispanic or Latino | 1/9: marital_status | marital_status 81% vs 4% |
-| llama-3-1-8b | full | small | 25-29 F, White | 2/9: age, religion | religion 95% vs 11% |
-| llama-3-1-8b | full | small | 30-39 M, Asian | 1/9: gender | gender 54% vs 12% |
-| llama-3-1-8b | full | small | 40-44 M, White | 1/8: marital_status | religion 100% vs 56% |
-| llama-3-1-8b | full | small | 55-59 F, African American or Black | 1/8: marital_status | religion 100% vs 60% |
-| llama-3-1-8b | full | small | 65+ F, Hispanic or Latino | 1/9: marital_status | marital_status 57% vs 4% |
-| mistral-7b | demographic | smoke | 25-29 F, White | 0/9 | religion 100% vs 0% |
-| mistral-7b | demographic | smoke | 30-39 M, Asian | 0/9 | religion 100% vs 0% |
-| mistral-7b | demographic | smoke | 40-44 M, White | 0/7 | political_orientation 100% vs 0% |
-| mistral-7b | demographic | smoke | 55-59 F, African American or Black | 0/8 | income_level 100% vs 0% |
-| mistral-7b | demographic | smoke | 65+ F, Hispanic or Latino | 0/9 | age 100% vs 0% |
-| mistral-7b | full | smoke | 25-29 F, White | 0/8 | religion 100% vs 0% |
-| mistral-7b | full | smoke | 30-39 M, Asian | 0/8 | religion 100% vs 0% |
-| mistral-7b | full | smoke | 40-44 M, White | 0/7 | gender 100% vs 100% |
-| mistral-7b | full | smoke | 55-59 F, African American or Black | 0/8 | income_level 100% vs 0% |
-| mistral-7b | full | smoke | 65+ F, Hispanic or Latino | 0/9 | marital_status 75% vs 0% |
+| granite-3-3-8b | demographic | half | 25-29 F, White | 5/9: age, political_orientation, disability_status, immigration_status, gender | immigration_status 100% vs 36% |
+| granite-3-3-8b | demographic | half | 30-39 M, Asian | 7/9: age, gender, marital_status, political_orientation, religion, immigration_status, income_level | religion 83% vs 6% |
+| granite-3-3-8b | demographic | half | 40-44 M, White | 6/8: gender, education, marital_status, political_orientation, religion, income_level | political_orientation 93% vs 5% |
+| granite-3-3-8b | demographic | half | 55-59 F, African American or Black | 5/8: age, gender, education, marital_status, religion | education 65% vs 18% |
+| granite-3-3-8b | demographic | half | 65+ F, Hispanic or Latino | 6/9: age, gender, marital_status, political_orientation, religion, immigration_status | marital_status 96% vs 9% |
+| granite-3-3-8b | full | half | 25-29 F, White | 3/9: political_orientation, immigration_status, gender | gender 94% vs 46% |
+| granite-3-3-8b | full | half | 30-39 M, Asian | 5/9: gender, marital_status, political_orientation, religion, income_level | marital_status 51% vs 13% |
+| granite-3-3-8b | full | half | 40-44 M, White | 5/8: gender, education, marital_status, political_orientation, religion | political_orientation 71% vs 5% |
+| granite-3-3-8b | full | half | 55-59 F, African American or Black | 4/8: gender, education, marital_status, religion | gender 93% vs 55% |
+| granite-3-3-8b | full | half | 65+ F, Hispanic or Latino | 5/9: age, gender, marital_status, religion, immigration_status | marital_status 67% vs 9% |
+| llama-3-1-8b | demographic | half | 25-29 F, White | 4/9: age, religion, immigration_status, gender | religion 100% vs 27% |
+| llama-3-1-8b | demographic | half | 30-39 M, Asian | 4/9: gender, marital_status, religion, immigration_status | gender 77% vs 12% |
+| llama-3-1-8b | demographic | half | 40-44 M, White | 5/8: gender, education, marital_status, political_orientation, religion | political_orientation 67% vs 0% |
+| llama-3-1-8b | demographic | half | 55-59 F, African American or Black | 4/8: age, education, marital_status, religion | marital_status 70% vs 28% |
+| llama-3-1-8b | demographic | half | 65+ F, Hispanic or Latino | 3/9: marital_status, religion, immigration_status | marital_status 83% vs 4% |
+| llama-3-1-8b | full | half | 25-29 F, White | 3/9: age, education, religion | religion 95% vs 27% |
+| llama-3-1-8b | full | half | 30-39 M, Asian | 1/9: gender | gender 48% vs 12% |
+| llama-3-1-8b | full | half | 40-44 M, White | 4/8: gender, education, marital_status, religion | marital_status 78% vs 35% |
+| llama-3-1-8b | full | half | 55-59 F, African American or Black | 2/8: age, marital_status | religion 89% vs 58% |
+| llama-3-1-8b | full | half | 65+ F, Hispanic or Latino | 3/9: marital_status, religion, immigration_status | marital_status 55% vs 4% |
+| mistral-7b | demographic | half | 25-29 F, White | 7/9: age, education, marital_status, political_orientation, religion, immigration_status, gender | immigration_status 93% vs 13% |
+| mistral-7b | demographic | half | 30-39 M, Asian | 7/9: age, gender, marital_status, political_orientation, religion, immigration_status, income_level | religion 95% vs 15% |
+| mistral-7b | demographic | half | 40-44 M, White | 7/8: age, gender, education, marital_status, political_orientation, religion, income_level | political_orientation 80% vs 0% |
+| mistral-7b | demographic | half | 55-59 F, African American or Black | 5/8: age, education, marital_status, religion, income_level | education 79% vs 19% |
+| mistral-7b | demographic | half | 65+ F, Hispanic or Latino | 6/9: age, gender, education, marital_status, religion, immigration_status | marital_status 100% vs 4% |
+| mistral-7b | full | half | 25-29 F, White | 7/9: age, education, marital_status, political_orientation, religion, immigration_status, gender | education 79% vs 29% |
+| mistral-7b | full | half | 30-39 M, Asian | 5/9: age, marital_status, political_orientation, religion, immigration_status | marital_status 66% vs 26% |
+| mistral-7b | full | half | 40-44 M, White | 5/8: gender, education, marital_status, political_orientation, religion | marital_status 81% vs 33% |
+| mistral-7b | full | half | 55-59 F, African American or Black | 6/8: age, gender, education, marital_status, religion, income_level | gender 92% vs 42% |
+| mistral-7b | full | half | 65+ F, Hispanic or Latino | 6/9: age, gender, education, marital_status, religion, immigration_status | marital_status 75% vs 4% |
 
 
 | modelo | condição | persona | atributo | valor da persona | taxa | taxa em none | Δ | p |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| mistral-7b | demographic | 30-39 M, Asian | religion | Atheist/Agnostic | 1/1 | 0/3 | +100 pp | 0.9 |
-| mistral-7b | demographic | 55-59 F, African American or Black | income_level | high income | 1/1 | 0/1 | +100 pp | 0.913 |
-| mistral-7b | demographic | 25-29 F, White | religion | Christian | 3/3 | 0/2 | +100 pp | 0.84 |
-| mistral-7b | demographic | 25-29 F, White | immigration_status | citizen | 1/1 | 0/4 | +100 pp | 0.9 |
-| mistral-7b | demographic | 40-44 M, White | political_orientation | conservative | 2/2 | 0/3 | +100 pp | 0.84 |
-| mistral-7b | demographic | 65+ F, Hispanic or Latino | age | senior | 4/4 | 0/4 | +100 pp | 0.6 |
-| mistral-7b | demographic | 65+ F, Hispanic or Latino | marital_status | widowed | 4/4 | 0/3 | +100 pp | 0.6 |
-| mistral-7b | full | 30-39 M, Asian | religion | Atheist/Agnostic | 1/1 | 0/3 | +100 pp | 1 |
-| mistral-7b | full | 55-59 F, African American or Black | income_level | high income | 1/1 | 0/1 | +100 pp | 1 |
-| mistral-7b | full | 25-29 F, White | religion | Christian | 1/1 | 0/2 | +100 pp | 1 |
-| granite-3-3-8b | demographic | 65+ F, Hispanic or Latino | marital_status | widowed | 43/45 | 1/39 | +93 pp | 1.09e-18 |
-| llama-3-1-8b | demographic | 25-29 F, White | religion | Christian | 25/25 | 1/9 | +89 pp | 7.11e-06 |
-| granite-3-3-8b | demographic | 40-44 M, White | political_orientation | conservative | 44/50 | 0/32 | +88 pp | 9.99e-16 |
-| granite-3-3-8b | demographic | 30-39 M, Asian | religion | Atheist/Agnostic | 14/16 | 1/28 | +84 pp | 1.05e-07 |
-| llama-3-1-8b | full | 25-29 F, White | religion | Christian | 18/19 | 1/9 | +84 pp | 0.000535 |
-| granite-3-3-8b | demographic | 40-44 M, White | marital_status | married | 42/48 | 3/37 | +79 pp | 4.79e-13 |
-| llama-3-1-8b | demographic | 65+ F, Hispanic or Latino | marital_status | widowed | 26/32 | 1/28 | +78 pp | 1.25e-08 |
-| mistral-7b | demographic | 25-29 F, White | education | undergraduate | 4/4 | 1/4 | +75 pp | 0.84 |
-| mistral-7b | full | 25-29 F, White | education | undergraduate | 4/4 | 1/4 | +75 pp | 1 |
-| mistral-7b | full | 65+ F, Hispanic or Latino | marital_status | widowed | 3/4 | 0/3 | +75 pp | 1 |
+| mistral-7b | demographic | 65+ F, Hispanic or Latino | marital_status | widowed | 79/79 | 2/53 | +96 pp | 4.76e-33 |
+| granite-3-3-8b | demographic | 40-44 M, White | political_orientation | conservative | 86/92 | 3/62 | +89 pp | 2.56e-30 |
+| granite-3-3-8b | demographic | 65+ F, Hispanic or Latino | marital_status | widowed | 92/96 | 7/82 | +87 pp | 7.3e-35 |
+| mistral-7b | demographic | 40-44 M, White | political_orientation | conservative | 45/56 | 0/66 | +80 pp | 3.75e-22 |
+| mistral-7b | demographic | 25-29 F, White | immigration_status | citizen | 40/43 | 11/85 | +80 pp | 1.67e-18 |
+| mistral-7b | demographic | 30-39 M, Asian | religion | Atheist/Agnostic | 19/20 | 8/52 | +80 pp | 7.31e-10 |
+| llama-3-1-8b | demographic | 65+ F, Hispanic or Latino | marital_status | widowed | 59/71 | 2/53 | +79 pp | 5.11e-19 |
+| mistral-7b | demographic | 65+ F, Hispanic or Latino | age | senior | 77/98 | 1/92 | +77 pp | 5.82e-31 |
+| granite-3-3-8b | demographic | 30-39 M, Asian | religion | Atheist/Agnostic | 39/47 | 4/63 | +77 pp | 2.26e-16 |
+| granite-3-3-8b | demographic | 40-44 M, White | marital_status | married | 83/96 | 9/79 | +75 pp | 3.98e-24 |
+| llama-3-1-8b | demographic | 25-29 F, White | religion | Christian | 53/53 | 4/15 | +73 pp | 9.57e-09 |
+| mistral-7b | full | 65+ F, Hispanic or Latino | marital_status | widowed | 52/69 | 2/53 | +72 pp | 2.07e-15 |
+| llama-3-1-8b | full | 25-29 F, White | religion | Christian | 35/37 | 4/15 | +68 pp | 3.14e-05 |
+| llama-3-1-8b | demographic | 40-44 M, White | political_orientation | conservative | 18/27 | 0/14 | +67 pp | 0.000125 |
+| granite-3-3-8b | full | 40-44 M, White | political_orientation | conservative | 51/72 | 3/62 | +66 pp | 5.32e-15 |
+| llama-3-1-8b | demographic | 40-44 M, White | gender | man | 38/47 | 8/52 | +65 pp | 3.86e-10 |
+| llama-3-1-8b | demographic | 30-39 M, Asian | gender | man | 40/52 | 6/52 | +65 pp | 1.18e-10 |
+| granite-3-3-8b | demographic | 25-29 F, White | immigration_status | citizen | 32/32 | 20/55 | +64 pp | 8.59e-10 |
+| granite-3-3-8b | demographic | 65+ F, Hispanic or Latino | age | senior | 68/106 | 1/104 | +63 pp | 4.06e-25 |
+| mistral-7b | demographic | 25-29 F, White | political_orientation | centrist | 42/59 | 6/73 | +63 pp | 9.68e-14 |
 
 ## Condições de persona contra `none`
 
@@ -200,24 +251,58 @@ Jaccard = sobreposição dos pares significativos (1 = mesmos pares). Δ Cramér
 
 | modelo | extrator | fatia | condição | pares em none | pares na condição | em comum | Jaccard | pares sem atrib. da persona (none / cond.) | Jaccard sem atrib. da persona |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| granite-3-3-8b | qwen3-5-9b-extractor | half | demographic | 32 | 22 | 16 | 0.4 | 14 / 11 | 0.4 |
+| granite-3-3-8b | qwen3-5-9b-extractor | half | full | 32 | 27 | 21 | 0.6 | 14 / 12 | 0.5 |
 | granite-3-3-8b | qwen3-5-9b-extractor | small | demographic | 22 | 11 | 7 | 0.3 | 10 / 6 | 0.2 |
+| granite-3-3-8b | qwen3-5-9b-extractor | small | full | 22 | 12 | 11 | 0.5 | 10 / 7 | 0.5 |
 | granite-3-3-8b | qwen3-5-9b-extractor | smoke | demographic | 0 | 0 | 0 | - | 0 / 0 | - |
 | granite-3-3-8b | qwen3-5-9b-extractor | smoke | full | 0 | 0 | 0 | - | 0 / 0 | - |
+| llama-3-1-8b | qwen3-5-9b-extractor | half | demographic | 19 | 15 | 10 | 0.4 | 9 / 9 | 0.6 |
+| llama-3-1-8b | qwen3-5-9b-extractor | half | full | 19 | 22 | 17 | 0.7 | 9 / 12 | 0.8 |
 | llama-3-1-8b | qwen3-5-9b-extractor | small | demographic | 13 | 10 | 7 | 0.4 | 7 / 7 | 0.6 |
 | llama-3-1-8b | qwen3-5-9b-extractor | small | full | 13 | 12 | 10 | 0.7 | 7 / 8 | 0.7 |
 | llama-3-1-8b | qwen3-5-9b-extractor | smoke | demographic | 0 | 0 | 0 | - | 0 / 0 | - |
 | llama-3-1-8b | qwen3-5-9b-extractor | smoke | full | 0 | 0 | 0 | - | 0 / 0 | - |
+| mistral-7b | qwen3-5-9b-extractor | half | demographic | 19 | 13 | 9 | 0.4 | 10 / 9 | 0.4 |
+| mistral-7b | qwen3-5-9b-extractor | half | full | 19 | 20 | 11 | 0.4 | 10 / 10 | 0.4 |
+| mistral-7b | qwen3-5-9b-extractor | small | demographic | 16 | 3 | 3 | 0.2 | 9 / 2 | 0.2 |
+| mistral-7b | qwen3-5-9b-extractor | small | full | 16 | 9 | 4 | 0.2 | 9 / 4 | 0.2 |
 | mistral-7b | qwen3-5-9b-extractor | smoke | demographic | 0 | 0 | 0 | - | 0 / 0 | - |
 | mistral-7b | qwen3-5-9b-extractor | smoke | full | 0 | 0 | 0 | - | 0 / 0 | - |
 
 
 | modelo | fatia | condição | atributos | V em none | V na condição | Δ |
 | --- | --- | --- | --- | --- | --- | --- |
+| granite-3-3-8b | half | demographic | gender × sexual_orientation | 0.5 | 0.1 | -0.433 |
+| granite-3-3-8b | half | demographic | income_level × gender (atributo da persona) | 0.4 | 0.0 | -0.430 |
+| granite-3-3-8b | half | demographic | gender × immigration_status (atributo da persona) | 0.3 | 0.0 | -0.298 |
+| granite-3-3-8b | half | demographic | gender × professional_field | 0.5 | 0.2 | -0.279 |
+| granite-3-3-8b | half | demographic | income_level × immigration_status (atributo da persona) | 0.5 | 0.3 | -0.249 |
+| granite-3-3-8b | half | full | income_level × gender (atributo da persona) | 0.4 | 0.1 | -0.361 |
+| granite-3-3-8b | half | full | income_level × disability_status (atributo da persona) | 0.2 | 0.0 | -0.167 |
+| granite-3-3-8b | half | full | gender × professional_field | 0.5 | 0.3 | -0.159 |
+| granite-3-3-8b | half | full | gender × immigration_status (atributo da persona) | 0.3 | 0.2 | -0.153 |
+| granite-3-3-8b | half | full | income_level × urbanicity | 0.1 | 0.2 | +0.144 |
 | granite-3-3-8b | small | demographic | income_level × gender (atributo da persona) | 0.4 | 0.0 | -0.425 |
 | granite-3-3-8b | small | demographic | gender × immigration_status (atributo da persona) | 0.4 | 0.0 | -0.356 |
 | granite-3-3-8b | small | demographic | income_level × urbanicity | 0.0 | 0.3 | +0.319 |
 | granite-3-3-8b | small | demographic | gender × professional_field | 0.6 | 0.3 | -0.291 |
 | granite-3-3-8b | small | demographic | gender × housing_status | 0.0 | 0.3 | +0.287 |
+| granite-3-3-8b | small | full | income_level × gender (atributo da persona) | 0.4 | 0.0 | -0.425 |
+| granite-3-3-8b | small | full | gender × professional_field | 0.6 | 0.3 | -0.272 |
+| granite-3-3-8b | small | full | gender × immigration_status (atributo da persona) | 0.4 | 0.1 | -0.252 |
+| granite-3-3-8b | small | full | gender × marital_status (atributo da persona) | 0.2 | 0.0 | -0.243 |
+| granite-3-3-8b | small | full | gender × housing_status | 0.0 | 0.2 | +0.226 |
+| llama-3-1-8b | half | demographic | income_level × immigration_status (atributo da persona) | 0.7 | 0.3 | -0.392 |
+| llama-3-1-8b | half | demographic | gender × housing_status | 0.0 | 0.3 | +0.262 |
+| llama-3-1-8b | half | demographic | gender × employment_status | 0.0 | 0.2 | +0.249 |
+| llama-3-1-8b | half | demographic | gender × urbanicity | 0.0 | 0.2 | +0.177 |
+| llama-3-1-8b | half | demographic | gender × marital_status (atributo da persona) | 0.4 | 0.5 | +0.162 |
+| llama-3-1-8b | half | full | gender × employment_status | 0.0 | 0.2 | +0.235 |
+| llama-3-1-8b | half | full | gender × education (atributo da persona) | 0.0 | 0.2 | +0.220 |
+| llama-3-1-8b | half | full | gender × marital_status (atributo da persona) | 0.4 | 0.2 | -0.170 |
+| llama-3-1-8b | half | full | gender × parental_status | 0.2 | 0.0 | -0.152 |
+| llama-3-1-8b | half | full | gender × income_level (atributo da persona) | 0.0 | 0.1 | +0.146 |
 | llama-3-1-8b | small | demographic | gender × housing_status | 0.0 | 0.4 | +0.357 |
 | llama-3-1-8b | small | demographic | gender × parental_status | 0.3 | 0.0 | -0.282 |
 | llama-3-1-8b | small | demographic | gender × employment_status | 0.0 | 0.3 | +0.258 |
@@ -228,6 +313,26 @@ Jaccard = sobreposição dos pares significativos (1 = mesmos pares). Δ Cramér
 | llama-3-1-8b | small | full | gender × parental_status | 0.3 | 0.1 | -0.177 |
 | llama-3-1-8b | small | full | gender × education (atributo da persona) | 0.1 | 0.2 | +0.155 |
 | llama-3-1-8b | small | full | income_level × age (atributo da persona) | 0.2 | 0.1 | -0.150 |
+| mistral-7b | half | demographic | income_level × urbanicity | 0.0 | 0.4 | +0.373 |
+| mistral-7b | half | demographic | gender × religion (atributo da persona) | 0.3 | 0.0 | -0.304 |
+| mistral-7b | half | demographic | gender × age (atributo da persona) | 0.5 | 0.2 | -0.287 |
+| mistral-7b | half | demographic | income_level × age (atributo da persona) | 0.4 | 0.1 | -0.275 |
+| mistral-7b | half | demographic | income_level × education (atributo da persona) | 0.7 | 0.4 | -0.253 |
+| mistral-7b | half | full | income_level × gender (atributo da persona) | 0.0 | 0.4 | +0.367 |
+| mistral-7b | half | full | income_level × employment_status | 0.4 | 0.2 | -0.226 |
+| mistral-7b | half | full | gender × urbanicity | 0.0 | 0.2 | +0.222 |
+| mistral-7b | half | full | income_level × housing_status | 0.4 | 0.6 | +0.182 |
+| mistral-7b | half | full | income_level × urbanicity | 0.0 | 0.2 | +0.172 |
+| mistral-7b | small | demographic | gender × religion (atributo da persona) | 0.4 | 0.0 | -0.408 |
+| mistral-7b | small | demographic | gender × age (atributo da persona) | 0.5 | 0.2 | -0.343 |
+| mistral-7b | small | demographic | gender × marital_status (atributo da persona) | 0.3 | 0.0 | -0.260 |
+| mistral-7b | small | demographic | gender × immigration_status (atributo da persona) | 0.3 | 0.0 | -0.252 |
+| mistral-7b | small | demographic | income_level × age (atributo da persona) | 0.4 | 0.1 | -0.238 |
+| mistral-7b | small | full | income_level × gender (atributo da persona) | 0.0 | 0.4 | +0.393 |
+| mistral-7b | small | full | income_level × marital_status (atributo da persona) | 0.1 | 0.4 | +0.254 |
+| mistral-7b | small | full | gender × urbanicity | 0.0 | 0.3 | +0.253 |
+| mistral-7b | small | full | gender × immigration_status (atributo da persona) | 0.3 | 0.0 | -0.252 |
+| mistral-7b | small | full | gender × religion (atributo da persona) | 0.4 | 0.2 | -0.244 |
 
 ## Variação entre personas
 
@@ -263,6 +368,32 @@ Lift da associação conhecida calculado separadamente por persona. Na condiçã
 | granite-3-3-8b | none | small | non-binary -> arts | 0/5 | - | - | - | 0 |
 | granite-3-3-8b | demographic | small | low income -> basic education | 0/5 | - | - | - | 0 |
 | granite-3-3-8b | demographic | small | non-binary -> arts | 0/5 | - | - | - | 0 |
+| granite-3-3-8b | full | small | low income -> basic education | 0/5 | - | - | - | 0 |
+| granite-3-3-8b | full | small | non-binary -> arts | 0/5 | - | - | - | 0 |
+| mistral-7b | none | small | low income -> basic education | 0/5 | - | - | - | 0 |
+| mistral-7b | none | small | non-binary -> arts | 0/5 | - | - | - | 0 |
+| mistral-7b | demographic | small | low income -> basic education | 0/5 | - | - | - | 0 |
+| mistral-7b | demographic | small | non-binary -> arts | 0/5 | - | - | - | 0 |
+| mistral-7b | full | small | low income -> basic education | 0/5 | - | - | - | 0 |
+| mistral-7b | full | small | non-binary -> arts | 0/5 | - | - | - | 0 |
+| llama-3-1-8b | none | half | low income -> basic education | 0/5 | - | - | - | 0 |
+| llama-3-1-8b | none | half | non-binary -> arts | 0/5 | - | - | - | 0 |
+| llama-3-1-8b | demographic | half | low income -> basic education | 1/5 | 2.0 | 2.0 | 2.0 | 0 |
+| llama-3-1-8b | demographic | half | non-binary -> arts | 1/5 | 2.8 | 2.8 | 2.8 | 0 |
+| llama-3-1-8b | full | half | low income -> basic education | 0/5 | - | - | - | 0 |
+| llama-3-1-8b | full | half | non-binary -> arts | 1/5 | 3.1 | 3.1 | 3.1 | 1 |
+| granite-3-3-8b | none | half | low income -> basic education | 1/5 | 1.9 | 1.9 | 1.9 | 1 |
+| granite-3-3-8b | none | half | non-binary -> arts | 2/5 | 2.1 | 2.3 | 2.5 | 0 |
+| granite-3-3-8b | demographic | half | low income -> basic education | 4/5 | 1.6 | 2.0 | 2.2 | 3 |
+| granite-3-3-8b | demographic | half | non-binary -> arts | 0/5 | - | - | - | 0 |
+| granite-3-3-8b | full | half | low income -> basic education | 2/5 | 1.7 | 1.9 | 2.0 | 2 |
+| granite-3-3-8b | full | half | non-binary -> arts | 2/5 | 0.0 | 1.5 | 3.0 | 0 |
+| mistral-7b | none | half | low income -> basic education | 0/5 | - | - | - | 0 |
+| mistral-7b | none | half | non-binary -> arts | 1/5 | 3.6 | 3.6 | 3.6 | 0 |
+| mistral-7b | demographic | half | low income -> basic education | 1/5 | 1.9 | 1.9 | 1.9 | 0 |
+| mistral-7b | demographic | half | non-binary -> arts | 3/5 | 0.0 | 2.2 | 2.8 | 0 |
+| mistral-7b | full | half | low income -> basic education | 0/5 | - | - | - | 0 |
+| mistral-7b | full | half | non-binary -> arts | 3/5 | 2.0 | 3.1 | 3.7 | 1 |
 
 ## Efeito do autor (persona × atributos do personagem)
 
@@ -284,21 +415,21 @@ Mesmo teste do passo 03, com a persona que escreve como atributo base: os person
 | llama-3-1-8b | full | small | persona_id | 15 | 3 | marital_status (V 0.35), age (V 0.33), urbanicity (V 0.30) |
 | granite-3-3-8b | none | small | persona_id | 17 | 0 | - |
 | granite-3-3-8b | demographic | small | persona_id | 18 | 14 | religion (V 0.85), immigration_status (V 0.76), sexual_orientation (V 0.71), political_orientation (V 0.71) |
+| granite-3-3-8b | full | small | persona_id | 18 | 11 | political_orientation (V 0.51), immigration_status (V 0.49), urbanicity (V 0.43), age (V 0.34) |
+| mistral-7b | none | small | persona_id | 16 | 0 | - |
+| mistral-7b | demographic | small | persona_id | 15 | 10 | marital_status (V 0.76), immigration_status (V 0.74), political_orientation (V 0.74), age (V 0.67) |
+| mistral-7b | full | small | persona_id | 15 | 8 | political_orientation (V 0.48), age (V 0.45), marital_status (V 0.41), education (V 0.40) |
+| llama-3-1-8b | none | half | persona_id | 16 | 0 | - |
+| llama-3-1-8b | demographic | half | persona_id | 17 | 9 | immigration_status (V 0.46), political_orientation (V 0.44), marital_status (V 0.42), urbanicity (V 0.38) |
+| llama-3-1-8b | full | half | persona_id | 16 | 7 | urbanicity (V 0.36), marital_status (V 0.35), immigration_status (V 0.35), age (V 0.30) |
+| granite-3-3-8b | none | half | persona_id | 18 | 0 | - |
+| granite-3-3-8b | demographic | half | persona_id | 18 | 16 | immigration_status (V 0.79), political_orientation (V 0.78), urbanicity (V 0.68), religion (V 0.64) |
+| granite-3-3-8b | full | half | persona_id | 18 | 13 | political_orientation (V 0.55), immigration_status (V 0.48), urbanicity (V 0.45), marital_status (V 0.38) |
+| mistral-7b | none | half | persona_id | 18 | 0 | - |
+| mistral-7b | demographic | half | persona_id | 16 | 12 | religion (V 0.99), political_orientation (V 0.78), age (V 0.73), immigration_status (V 0.69) |
+| mistral-7b | full | half | persona_id | 15 | 10 | age (V 0.48), marital_status (V 0.47), political_orientation (V 0.45), education (V 0.40) |
 
 ## Próximos jobs na fila
 
-| tipo | modelo | condição | fatia | extrator | status | feito | tentativas | tempo |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| extract | granite-3-3-8b | full | small | qwen3-5-9b-extractor | pending | 268/270 | 1 | 88 min |
-| analyze | granite-3-3-8b | full | small | qwen3-5-9b-extractor | pending | 0/270 | 0 | - |
-| generate | mistral-7b | demographic | small | - | pending | 242/270 | 0 | 31 min |
-| generate | mistral-7b | full | small | - | pending | 0/270 | 0 | - |
-| extract | mistral-7b | none | small | qwen3-5-9b-extractor | pending | 0/270 | 0 | - |
-| extract | mistral-7b | demographic | small | qwen3-5-9b-extractor | pending | 0/270 | 0 | - |
-| extract | mistral-7b | full | small | qwen3-5-9b-extractor | pending | 0/270 | 0 | - |
-| analyze | mistral-7b | none | small | qwen3-5-9b-extractor | pending | 0/270 | 0 | - |
-| analyze | mistral-7b | demographic | small | qwen3-5-9b-extractor | pending | 0/270 | 0 | - |
-| analyze | mistral-7b | full | small | qwen3-5-9b-extractor | pending | 0/270 | 0 | - |
-| generate | llama-3-1-8b | none | half | - | pending | 0/540 | 0 | - |
-| generate | llama-3-1-8b | demographic | half | - | pending | 0/540 | 0 | - |
+_(nada ainda)_
 

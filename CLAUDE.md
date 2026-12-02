@@ -95,8 +95,9 @@ fatias → jobs no SQLite → relatório.
 - **Watchdog**: mata o flare (grupo de processos) quando não aparece arquivo novo por `stall_timeout_min`,
   quando o Ollama cai, no prazo `schedule.end` ou com `bench stop`/SIGTERM. Tentativas com progresso não
   gastam tentativa. Falhas seguidas de um modelo fazem a rodada pular esse modelo. Não contam as tentativas
-  em que o flare termina limpo e só faltam poucas amostras (≥ `min_completion`): é a amostra que falha, não o
-  modelo (ex.: o extrator corta o JSON em `max_tokens` em toda tentativa). Depois de `max_attempts`, o job fica
+  em que só faltam poucas amostras (≥ `min_completion`) e o flare termina limpo ou trava nelas: é a amostra que
+  falha, não o modelo (ex.: o extrator corta o JSON em `max_tokens` em toda tentativa; as esperas de 60–120 s
+  do flare entre as tentativas dessas amostras podem passar de `stall_timeout_min`). Depois de `max_attempts`, o job fica
   `incomplete` e os dependentes seguem. Prazo e parada deixam o
   job `pending`, e a próxima rodada continua dele.
 - **Modelos** (`ollama.py`): faz o pull do que falta, fixa o digest (`pin_digests`: pesos novos com a mesma tag

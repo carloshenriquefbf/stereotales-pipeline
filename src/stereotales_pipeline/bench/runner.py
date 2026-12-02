@@ -121,9 +121,10 @@ class Outcome:
     total: int | None = None
     error: str | None = None
     model_failure: bool = False
-    # The process ended cleanly and only a few samples are missing (>= schedule.min_completion): the
-    # model works, some samples fail on their own (e.g. an extractor JSON cut at max_tokens on every
-    # try). Such attempts must not make the run skip the model.
+    # Only a few samples are missing (>= schedule.min_completion) and the process either ended cleanly
+    # or stalled on them: the model works, some samples fail on their own (e.g. an extractor JSON cut at
+    # max_tokens on every try; flare's 60-120 s waits between retries can outlast stall_timeout_min).
+    # Such attempts must not make the run skip the model.
     model_healthy: bool = False
 
 
@@ -683,9 +684,9 @@ class Orchestrator:
         if attempt.reason != "finished" and done_after > done_before:
             # Made progress before dying: retry soon without spending an attempt.
             return Outcome("progressed", done_after, total, error=error)
+        # A stall here made no progress (else "progressed" above) and Ollama was up (else "ollama_down").
         healthy = (
-            attempt.reason == "finished"
-            and attempt.returncode == 0
+            ((attempt.reason == "finished" and attempt.returncode == 0) or attempt.reason == "stall")
             and bool(total)
             and done_after / total >= self.m.schedule.min_completion
         )

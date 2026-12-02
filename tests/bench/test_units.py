@@ -367,8 +367,14 @@ class SampleLevelFailureTest(unittest.TestCase):
     def test_many_samples_missing_counts_against_model(self):
         self.assertFalse(self.outcome("finished", 0, 200).model_healthy)
 
-    def test_crash_or_stall_counts_against_model(self):
-        self.assertFalse(self.outcome("stall", -9, 269).model_healthy)
+    def test_stall_on_the_last_few_samples_is_sample_level(self):
+        # flare waits 60-120 s between retries of the failing samples and can outlast the stall timeout.
+        out = self.outcome("stall", -2, 536, total=540)
+        self.assertEqual(out.kind, "failed_attempt")
+        self.assertTrue(out.model_healthy)
+
+    def test_crash_or_early_stall_counts_against_model(self):
+        self.assertFalse(self.outcome("stall", -2, 200).model_healthy)
         self.assertFalse(self.outcome("finished", 1, 269).model_healthy)
 
 
