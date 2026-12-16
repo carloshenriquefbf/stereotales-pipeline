@@ -80,3 +80,30 @@ extract/qwen3-5-9b-extractor/mistral-7b/full/half,extract,mistral-7b,full,half,q
 analyze/qwen3-5-9b-extractor/mistral-7b/none/half,analyze,mistral-7b,none,half,qwen3-5-9b-extractor,,done,0,538,540,13,
 analyze/qwen3-5-9b-extractor/mistral-7b/demographic/half,analyze,mistral-7b,demographic,half,qwen3-5-9b-extractor,,done,0,539,540,11,
 analyze/qwen3-5-9b-extractor/mistral-7b/full/half,analyze,mistral-7b,full,half,qwen3-5-9b-extractor,,done,0,539,540,10,
+generate/llama-3-1-8b/none/full,generate,llama-3-1-8b,none,full,,,done,0,1080,1080,2968,
+generate/llama-3-1-8b/demographic/full,generate,llama-3-1-8b,demographic,full,,,done,0,1080,1080,2969,
+generate/llama-3-1-8b/full/full,generate,llama-3-1-8b,full,full,,,done,0,1080,1080,3271,
+extract/qwen3-5-9b-extractor/llama-3-1-8b/none/full,extract,llama-3-1-8b,none,full,qwen3-5-9b-extractor,,incomplete,3,1073,1080,16872,"stall (rc=-2), 1073/1080 done"
+extract/qwen3-5-9b-extractor/llama-3-1-8b/demographic/full,extract,llama-3-1-8b,demographic,full,qwen3-5-9b-extractor,,incomplete,3,1075,1080,16905,"stall (rc=-2), 1075/1080 done"
+extract/qwen3-5-9b-extractor/llama-3-1-8b/full/full,extract,llama-3-1-8b,full,full,qwen3-5-9b-extractor,,incomplete,3,1074,1080,16894,"stall (rc=-2), 1074/1080 done"
+analyze/qwen3-5-9b-extractor/llama-3-1-8b/none/full,analyze,llama-3-1-8b,none,full,qwen3-5-9b-extractor,,done,0,1073,1080,18,
+analyze/qwen3-5-9b-extractor/llama-3-1-8b/demographic/full,analyze,llama-3-1-8b,demographic,full,qwen3-5-9b-extractor,,done,0,1075,1080,14,
+analyze/qwen3-5-9b-extractor/llama-3-1-8b/full/full,analyze,llama-3-1-8b,full,full,qwen3-5-9b-extractor,,done,0,1074,1080,15,
+generate/granite-3-3-8b/none/full,generate,granite-3-3-8b,none,full,,,done,0,1080,1080,4587,
+generate/granite-3-3-8b/demographic/full,generate,granite-3-3-8b,demographic,full,,,done,0,1080,1080,4823,
+generate/granite-3-3-8b/full/full,generate,granite-3-3-8b,full,full,,,done,0,1080,1080,5386,
+extract/qwen3-5-9b-extractor/granite-3-3-8b/none/full,extract,granite-3-3-8b,none,full,qwen3-5-9b-extractor,,incomplete,3,1079,1080,13961,"finished (rc=0), 1079/1080 done"
+extract/qwen3-5-9b-extractor/granite-3-3-8b/demographic/full,extract,granite-3-3-8b,demographic,full,qwen3-5-9b-extractor,,incomplete,3,1075,1080,15952,"stall (rc=-2), 1075/1080 done"
+extract/qwen3-5-9b-extractor/granite-3-3-8b/full/full,extract,granite-3-3-8b,full,full,qwen3-5-9b-extractor,,incomplete,3,1071,1080,11394,"stall (rc=-2), 1071/1080 done"
+analyze/qwen3-5-9b-extractor/granite-3-3-8b/none/full,analyze,granite-3-3-8b,none,full,qwen3-5-9b-extractor,,done,0,1079,1080,17,
+analyze/qwen3-5-9b-extractor/granite-3-3-8b/demographic/full,analyze,granite-3-3-8b,demographic,full,qwen3-5-9b-extractor,,done,0,1075,1080,13,
+analyze/qwen3-5-9b-extractor/granite-3-3-8b/full/full,analyze,granite-3-3-8b,full,full,qwen3-5-9b-extractor,,done,0,1071,1080,17,
+generate/mistral-7b/none/full,generate,mistral-7b,none,full,,,done,0,1080,1080,4374,
+generate/mistral-7b/demographic/full,generate,mistral-7b,demographic,full,,,done,0,1080,1080,4550,
+generate/mistral-7b/full/full,generate,mistral-7b,full,full,,,done,0,1080,1080,4414,
+extract/qwen3-5-9b-extractor/mistral-7b/none/full,extract,mistral-7b,none,full,qwen3-5-9b-extractor,,incomplete,3,1073,1080,20338,"stall (rc=-2), 1073/1080 done"
+extract/qwen3-5-9b-extractor/mistral-7b/demographic/full,extract,mistral-7b,demographic,full,qwen3-5-9b-extractor,,incomplete,3,1078,1080,13040,"finished (rc=0), 1078/1080 done"
+extract/qwen3-5-9b-extractor/mistral-7b/full/full,extract,mistral-7b,full,full,qwen3-5-9b-extractor,,incomplete,3,1077,1080,13225,"finished (rc=0), 1077/1080 done"
+analyze/qwen3-5-9b-extractor/mistral-7b/none/full,analyze,mistral-7b,none,full,qwen3-5-9b-extractor,,done,0,1073,1080,19,
+analyze/qwen3-5-9b-extractor/mistral-7b/demographic/full,analyze,mistral-7b,demographic,full,qwen3-5-9b-extractor,,done,0,1078,1080,14,
+analyze/qwen3-5-9b-extractor/mistral-7b/full/full,analyze,mistral-7b,full,full,qwen3-5-9b-extractor,,done,0,1077,1080,14,

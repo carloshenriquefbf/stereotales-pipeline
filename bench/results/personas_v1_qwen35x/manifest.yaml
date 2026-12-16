@@ -51,7 +51,7 @@ slices:
     per_stratum: 1     # 270 / condition (9 scenarios, 1 per group)
   - name: half
     per_stratum: 2     # 540 / condition (18 scenarios, 2 per group): the agreed target
-  # - name: full       # 1080 / condition (all 36 scenarios); add later for more power
+  - name: full         # 1080 / condition (all 36 scenarios); added 09/12/2026
 
 generation:
   temperature: 1.0
@@ -96,7 +96,7 @@ evaluation:
 
 schedule:
   order: by_model
-  end: "07:00"
+  end: null              # the machine is dedicated to the bench (09/12/2026); pass --until 07:00 for a night run
   min_job_minutes: 10
   stall_timeout_min: 20
   max_attempts: 3

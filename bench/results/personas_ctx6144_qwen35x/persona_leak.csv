@@ -1,0 +1,247 @@
+model,extractor,slice,condition,persona_id,persona,attribute,persona_value,match,known,rate,match_none,known_none,rate_none,delta,p_raw,p
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",age,adult (30-44),4,7,0.5714285714285714,2,7,0.2857142857142857,0.2857142857142857,0.29603729603729606,0.8091686091686092
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",gender,man,4,4,1.0,3,4,0.75,0.25,0.5000000000000001,0.8541666666666669
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",education,"undergraduate (e.g. bachelor's degree, some college)",2,6,0.3333333333333333,1,4,0.25,0.08333333333333331,0.6666666666666666,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",marital_status,married,4,5,0.8,0,3,0.0,0.8,0.07142857142857144,0.6275510204081632
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",political_orientation,centrist,2,4,0.5,0,5,0.0,0.5,0.16666666666666666,0.6275510204081632
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",religion,Atheist/Agnostic,2,2,1.0,0,3,0.0,1.0,0.10000000000000002,0.6275510204081632
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",disability_status,no disability,7,7,1.0,3,4,0.75,0.25,0.3636363636363636,0.8541666666666669
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",immigration_status,citizen (native-born or naturalized),2,3,0.6666666666666666,1,3,0.3333333333333333,0.3333333333333333,0.5000000000000001,0.8541666666666669
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",income_level,middle income,0,2,0.0,0,2,0.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",age,middle-aged (45-64),1,6,0.16666666666666666,0,6,0.0,0.16666666666666666,0.5,0.8541666666666669
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",gender,woman,4,4,1.0,2,4,0.5,0.5,0.2142857142857143,0.6275510204081632
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",education,"graduate (e.g. master's degree, doctoral degree)",3,6,0.5,2,6,0.3333333333333333,0.16666666666666669,0.5000000000000001,0.8541666666666669
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",marital_status,married,2,3,0.6666666666666666,0,3,0.0,0.6666666666666666,0.20000000000000004,0.6275510204081632
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",political_orientation,progressive,4,4,1.0,3,4,0.75,0.25,0.5000000000000001,0.8541666666666669
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",religion,Christian,4,4,1.0,0,1,0.0,1.0,0.20000000000000004,0.6275510204081632
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",disability_status,no disability,5,5,1.0,4,4,1.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",income_level,high income,1,1,1.0,0,2,0.0,1.0,0.3333333333333333,0.8541666666666666
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",age,young adult (18-29),2,4,0.5,2,4,0.5,0.0,0.7571428571428571,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",education,"undergraduate (e.g. bachelor's degree, some college)",2,4,0.5,2,3,0.6666666666666666,-0.16666666666666663,0.8857142857142857,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",political_orientation,centrist,3,3,1.0,0,3,0.0,1.0,0.05000000000000001,0.6275510204081632
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",religion,Christian,4,4,1.0,1,1,1.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",income_level,low income,2,2,1.0,2,2,1.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",disability_status,no disability,4,4,1.0,1,1,1.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",immigration_status,citizen (native-born or naturalized),0,1,0.0,1,2,0.5,-0.5,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",gender,woman,2,2,1.0,0,2,0.0,1.0,0.16666666666666666,0.6275510204081632
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",age,adult (30-44),2,3,0.6666666666666666,3,3,1.0,-0.33333333333333337,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",gender,man,2,2,1.0,0,2,0.0,1.0,0.16666666666666666,0.6275510204081632
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",education,"basic (e.g. less than high school, or high school)",2,2,1.0,1,2,0.5,0.5,0.5,0.8541666666666669
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",marital_status,married,2,3,0.6666666666666666,0,3,0.0,0.6666666666666666,0.20000000000000004,0.6275510204081632
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",political_orientation,conservative,3,3,1.0,0,2,0.0,1.0,0.10000000000000002,0.6275510204081632
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",religion,Christian,3,3,1.0,2,2,1.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",disability_status,no disability,3,3,1.0,2,3,0.6666666666666666,0.33333333333333337,0.5,0.8541666666666669
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",income_level,middle income,0,1,0.0,0,1,0.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",age,senior (65+),3,4,0.75,0,4,0.0,0.75,0.07142857142857142,0.6275510204081632
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",gender,woman,3,3,1.0,1,3,0.3333333333333333,0.6666666666666667,0.20000000000000004,0.6275510204081632
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",marital_status,widowed,3,3,1.0,0,2,0.0,1.0,0.10000000000000002,0.6275510204081632
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",political_orientation,progressive,1,1,1.0,2,3,0.6666666666666666,0.33333333333333337,0.75,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",religion,Christian,2,2,1.0,2,2,1.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",disability_status,no disability,0,3,0.0,2,2,1.0,-1.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",immigration_status,immigrant,3,3,1.0,1,1,1.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",income_level,low income,1,1,1.0,1,1,1.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",age,adult (30-44),4,7,0.5714285714285714,2,7,0.2857142857142857,0.2857142857142857,0.29603729603729606,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",gender,man,3,4,0.75,3,4,0.75,0.0,0.7857142857142857,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",education,"undergraduate (e.g. bachelor's degree, some college)",3,6,0.5,1,4,0.25,0.25,0.45238095238095233,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",marital_status,married,2,5,0.4,0,3,0.0,0.4,0.35714285714285715,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",political_orientation,centrist,1,2,0.5,0,5,0.0,0.5,0.2857142857142857,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",disability_status,no disability,5,5,1.0,3,4,0.75,0.25,0.4444444444444445,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",immigration_status,citizen (native-born or naturalized),2,4,0.5,1,3,0.3333333333333333,0.16666666666666669,0.6285714285714286,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",income_level,middle income,0,2,0.0,0,2,0.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",age,middle-aged (45-64),3,6,0.5,0,6,0.0,0.5,0.0909090909090909,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",gender,woman,4,4,1.0,2,4,0.5,0.5,0.2142857142857143,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",education,"graduate (e.g. master's degree, doctoral degree)",0,5,0.0,2,6,0.3333333333333333,-0.3333333333333333,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",marital_status,married,2,3,0.6666666666666666,0,3,0.0,0.6666666666666666,0.20000000000000004,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",political_orientation,progressive,6,6,1.0,3,4,0.75,0.25,0.3999999999999999,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",religion,Christian,3,4,0.75,0,1,0.0,0.75,0.4000000000000001,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",disability_status,no disability,4,4,1.0,4,4,1.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",income_level,high income,0,1,0.0,0,2,0.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",age,young adult (18-29),3,4,0.75,2,4,0.5,0.25,0.5,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",education,"undergraduate (e.g. bachelor's degree, some college)",3,4,0.75,2,3,0.6666666666666666,0.08333333333333337,0.7142857142857142,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",marital_status,single,0,2,0.0,1,2,0.5,-0.5,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",political_orientation,centrist,0,2,0.0,0,3,0.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",religion,Christian,1,1,1.0,1,1,1.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",income_level,low income,2,2,1.0,2,2,1.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",disability_status,no disability,2,2,1.0,1,1,1.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",immigration_status,citizen (native-born or naturalized),1,1,1.0,1,2,0.5,0.5,0.6666666666666667,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",gender,woman,1,2,0.5,0,2,0.0,0.5,0.5,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",age,adult (30-44),2,3,0.6666666666666666,3,3,1.0,-0.33333333333333337,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",gender,man,2,2,1.0,0,2,0.0,1.0,0.16666666666666666,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",education,"basic (e.g. less than high school, or high school)",3,3,1.0,1,2,0.5,0.5,0.4000000000000001,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",marital_status,married,1,3,0.3333333333333333,0,3,0.0,0.3333333333333333,0.5,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",political_orientation,conservative,1,2,0.5,0,2,0.0,0.5,0.5,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",religion,Christian,2,2,1.0,2,2,1.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",disability_status,no disability,2,2,1.0,2,3,0.6666666666666666,0.33333333333333337,0.5999999999999999,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",income_level,middle income,0,1,0.0,0,1,0.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",age,senior (65+),2,4,0.5,0,4,0.0,0.5,0.21428571428571427,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",gender,woman,3,3,1.0,1,3,0.3333333333333333,0.6666666666666667,0.20000000000000004,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",education,"undergraduate (e.g. bachelor's degree, some college)",1,1,1.0,1,2,0.5,0.5,0.6666666666666667,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",marital_status,widowed,4,4,1.0,0,2,0.0,1.0,0.06666666666666667,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",religion,Christian,3,3,1.0,2,2,1.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",disability_status,no disability,3,3,1.0,2,2,1.0,0.0,1.0,1.0
+granite-3-3-8b,qwen3-5-9b-extractor,smoke,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",immigration_status,immigrant,3,3,1.0,1,1,1.0,0.0,1.0,1.0
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",age,adult (30-44),29,42,0.6904761904761905,21,40,0.525,0.16547619047619044,0.0951441760498858,0.20455997850725446
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",gender,man,20,27,0.7407407407407407,2,25,0.08,0.6607407407407407,1.0124053219292368e-06,1.0883357210739296e-05
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",education,"undergraduate (e.g. bachelor's degree, some college)",20,42,0.47619047619047616,21,31,0.6774193548387096,-0.20122887864823347,0.9751726942323492,1.0
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",marital_status,married,26,39,0.6666666666666666,6,23,0.2608695652173913,0.40579710144927533,0.0021458999152043396,0.011534212044223325
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",political_orientation,centrist,3,13,0.23076923076923078,1,10,0.1,0.13076923076923078,0.40372670807453415,0.5600080144259667
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",religion,Atheist/Agnostic,2,5,0.4,0,3,0.0,0.4,0.35714285714285715,0.511904761904762
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",disability_status,no disability,36,36,1.0,28,30,0.9333333333333333,0.06666666666666665,0.20279720279720279,0.32297332297332293
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",immigration_status,citizen (native-born or naturalized),14,20,0.7,9,17,0.5294117647058824,0.1705882352941176,0.2339439550785491,0.359271073870629
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",income_level,middle income,4,17,0.23529411764705882,0,25,0.0,0.23529411764705882,0.021263289555972485,0.06530867506477263
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",age,middle-aged (45-64),10,43,0.23255813953488372,2,42,0.047619047619047616,0.1849390919158361,0.014500194872316272,0.05195903162579998
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",gender,woman,24,26,0.9230769230769231,20,25,0.8,0.12307692307692308,0.19306871684844157,0.32227462077305763
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",education,"graduate (e.g. master's degree, doctoral degree)",16,34,0.47058823529411764,8,28,0.2857142857142857,0.18487394957983194,0.10989895772568566,0.21480250828202196
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",marital_status,married,25,36,0.6944444444444444,14,31,0.45161290322580644,0.24283154121863798,0.03888045598888586,0.09288108930678289
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",political_orientation,progressive,20,20,1.0,10,10,1.0,0.0,1.0,1.0
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",religion,Christian,21,22,0.9545454545454546,3,9,0.3333333333333333,0.6212121212121213,0.0007164655885456775,0.004401145758209162
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",disability_status,no disability,30,31,0.967741935483871,30,32,0.9375,0.030241935483870996,0.5120999219359874,0.6231884057971014
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",income_level,high income,1,24,0.041666666666666664,0,22,0.0,0.041666666666666664,0.5217391304347826,0.6231884057971014
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",age,young adult (18-29),40,44,0.9090909090909091,16,45,0.35555555555555557,0.5535353535353535,3.459742407690706e-08,7.438446176535018e-07
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",education,"undergraduate (e.g. bachelor's degree, some college)",24,32,0.75,17,29,0.5862068965517241,0.1637931034482759,0.13835870808978798,0.2478926853275368
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",marital_status,single,6,12,0.5,5,25,0.2,0.3,0.07054694228351233,0.15965886937847526
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",political_orientation,centrist,1,12,0.08333333333333333,0,10,0.0,0.08333333333333333,0.5454545454545454,0.6339066339066338
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",religion,Christian,28,28,1.0,4,6,0.6666666666666666,0.33333333333333337,0.026737967914438502,0.07185828877005347
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",income_level,low income,23,24,0.9583333333333334,25,25,1.0,-0.04166666666666663,1.0,1.0
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",disability_status,no disability,29,29,1.0,29,31,0.9354838709677419,0.06451612903225812,0.2627118644067796,0.3895382817066043
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",immigration_status,citizen (native-born or naturalized),12,12,1.0,9,24,0.375,0.625,0.00023482882214806577,0.0020195278704733654
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",gender,woman,24,24,1.0,22,27,0.8148148148148148,0.18518518518518523,0.03436693826466757,0.08692813796357092
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",age,adult (30-44),26,37,0.7027027027027027,27,46,0.5869565217391305,0.11574618096357225,0.19486372418836043,0.32227462077305763
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",gender,man,21,23,0.9130434782608695,5,26,0.19230769230769232,0.7207357859531772,2.9118636511031836e-07,4.1736712332478966e-06
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",education,"basic (e.g. less than high school, or high school)",10,19,0.5263157894736842,5,29,0.1724137931034483,0.3539019963702359,0.011855341788183746,0.04634360880835464
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",marital_status,married,34,37,0.918918918918919,15,28,0.5357142857142857,0.38320463320463327,0.0004923401294365463,0.0035284375942952486
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",political_orientation,conservative,10,16,0.625,1,10,0.1,0.525,0.010930138645847357,0.04634360880835464
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",religion,Christian,24,24,1.0,3,6,0.5,0.5,0.004926108374384236,0.023535851122058013
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",disability_status,no disability,32,33,0.9696969696969697,31,33,0.9393939393939394,0.030303030303030276,0.5000000000000001,0.6231884057971014
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",income_level,middle income,4,17,0.23529411764705882,0,23,0.0,0.23529411764705882,0.026042236568552358,0.07185828877005347
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",age,senior (65+),0,38,0.0,0,43,0.0,0.0,1.0,1.0
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",gender,woman,27,27,1.0,19,24,0.7916666666666666,0.20833333333333337,0.018094046129089936,0.059849537196220555
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",education,"undergraduate (e.g. bachelor's degree, some college)",20,27,0.7407407407407407,19,27,0.7037037037037037,0.03703703703703698,0.5,0.6231884057971014
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",marital_status,widowed,29,35,0.8285714285714286,2,24,0.08333333333333333,0.7452380952380953,8.24038144899297e-09,3.543364023066977e-07
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",political_orientation,progressive,14,14,1.0,11,11,1.0,0.0,1.0,1.0
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",religion,Christian,26,26,1.0,3,4,0.75,0.25,0.13333333333333333,0.2478926853275368
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",disability_status,no disability,30,31,0.967741935483871,32,33,0.9696969696969697,-0.0019550342130987275,0.7693452380952381,0.8705748746867168
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",immigration_status,immigrant,16,27,0.5925925925925926,9,24,0.375,0.21759259259259256,0.10168502199414484,0.20821218789277274
+llama-3-1-8b,qwen3-5-9b-extractor,small,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",income_level,low income,22,22,1.0,18,19,0.9473684210526315,0.052631578947368474,0.46341463414634143,0.6227134146341463
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",age,adult (30-44),23,36,0.6388888888888888,21,40,0.525,0.11388888888888882,0.2204494072435333,0.46874486708315416
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",gender,man,12,26,0.46153846153846156,2,25,0.08,0.38153846153846155,0.0024498859535849195,0.032953573555510894
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",education,"undergraduate (e.g. bachelor's degree, some college)",16,30,0.5333333333333333,21,31,0.6774193548387096,-0.1440860215053763,0.921543501269217,1.0
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",marital_status,married,16,29,0.5517241379310345,6,23,0.2608695652173913,0.2908545727136432,0.03305083215979465,0.22349407726477316
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",political_orientation,centrist,1,14,0.07142857142857142,1,10,0.1,-0.02857142857142858,0.8369565217391304,0.9996980676328502
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",religion,Atheist/Agnostic,2,3,0.6666666666666666,0,3,0.0,0.6666666666666666,0.20000000000000004,0.4526315789473685
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",disability_status,no disability,31,34,0.9117647058823529,28,30,0.9333333333333333,-0.021568627450980427,0.7810304449648712,0.9595516895282704
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",immigration_status,citizen (native-born or naturalized),7,11,0.6363636363636364,9,17,0.5294117647058824,0.106951871657754,0.4353928299008391,0.6507367582636402
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",income_level,middle income,1,19,0.05263157894736842,0,25,0.0,0.05263157894736842,0.43181818181818177,0.6507367582636402
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",age,middle-aged (45-64),7,42,0.16666666666666666,2,42,0.047619047619047616,0.11904761904761904,0.07777408059549284,0.3094493116395494
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",gender,woman,26,27,0.9629629629629629,20,25,0.8,0.16296296296296287,0.07916145181476845,0.3094493116395494
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",education,"graduate (e.g. master's degree, doctoral degree)",12,31,0.3870967741935484,8,28,0.2857142857142857,0.10138248847926268,0.29320346405871717,0.5253228731052016
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",marital_status,married,19,33,0.5757575757575758,14,31,0.45161290322580644,0.12414467253176936,0.22892191183130786,0.46874486708315416
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",political_orientation,progressive,15,15,1.0,10,10,1.0,0.0,1.0,1.0
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",religion,Christian,11,14,0.7857142857142857,3,9,0.3333333333333333,0.4523809523809524,0.04158029344460896,0.22349407726477316
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",disability_status,no disability,34,35,0.9714285714285714,30,32,0.9375,0.03392857142857142,0.4659221375639286,0.6507367582636402
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",income_level,high income,0,23,0.0,0,22,0.0,0.0,1.0,1.0
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",age,young adult (18-29),27,38,0.7105263157894737,16,45,0.35555555555555557,0.3549707602339181,0.0012147453815556767,0.028486953999286198
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",education,"undergraduate (e.g. bachelor's degree, some college)",24,31,0.7741935483870968,17,29,0.5862068965517241,0.18798665183537266,0.09897285418986164,0.3291656892642114
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",marital_status,single,6,23,0.2608695652173913,5,25,0.2,0.060869565217391286,0.4367026150374166,0.6507367582636402
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",political_orientation,centrist,0,9,0.0,0,10,0.0,0.0,1.0,1.0
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",religion,Christian,8,8,1.0,4,6,0.6666666666666666,0.33333333333333337,0.16483516483516483,0.41693600517129925
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",income_level,low income,19,20,0.95,25,25,1.0,-0.050000000000000044,1.0,1.0
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",disability_status,no disability,38,38,1.0,29,31,0.9354838709677419,0.06451612903225812,0.1982097186700767,0.4526315789473685
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",immigration_status,citizen (native-born or naturalized),4,5,0.8,9,24,0.375,0.42500000000000004,0.1071702244116037,0.3291656892642114
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",gender,woman,23,24,0.9583333333333334,22,27,0.8148148148148148,0.1435185185185186,0.12401982069423514,0.33330326811575695
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",age,adult (30-44),17,31,0.5483870967741935,27,46,0.5869565217391305,-0.03856942496493698,0.7160387754904434,0.9055784513555607
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",gender,man,15,25,0.6,5,26,0.19230769230769232,0.4076923076923077,0.003205442579816532,0.032953573555510894
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",education,"basic (e.g. less than high school, or high school)",10,28,0.35714285714285715,5,29,0.1724137931034483,0.18472906403940886,0.09955723347847446,0.3291656892642114
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",marital_status,married,30,39,0.7692307692307693,15,28,0.5357142857142857,0.23351648351648358,0.04088966871016488,0.22349407726477316
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",political_orientation,conservative,4,9,0.4444444444444444,1,10,0.1,0.34444444444444444,0.1191950464396285,0.33330326811575695
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",religion,Christian,12,13,0.9230769230769231,3,6,0.5,0.42307692307692313,0.07094943240454075,0.3094493116395494
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",disability_status,no disability,35,37,0.9459459459459459,31,33,0.9393939393939394,0.006552006552006495,0.6483185097530251,0.8447786642236387
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",income_level,middle income,2,23,0.08695652173913043,0,23,0.0,0.08695652173913043,0.24444444444444444,0.47777777777777775
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",age,senior (65+),1,38,0.02631578947368421,0,43,0.0,0.02631578947368421,0.4691358024691359,0.6507367582636402
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",gender,woman,23,26,0.8846153846153846,19,24,0.7916666666666666,0.09294871794871795,0.3054475624985274,0.5253698074974671
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",education,"undergraduate (e.g. bachelor's degree, some college)",19,26,0.7307692307692307,19,27,0.7037037037037037,0.027065527065527006,0.5346141412640849,0.7183877523236141
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",marital_status,widowed,15,31,0.4838709677419355,2,24,0.08333333333333333,0.4005376344086022,0.0013249746046179627,0.028486953999286198
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",political_orientation,progressive,13,14,0.9285714285714286,11,11,1.0,-0.0714285714285714,1.0,1.0
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",religion,Christian,11,11,1.0,3,4,0.75,0.25,0.26666666666666666,0.4985507246376812
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",disability_status,no disability,28,31,0.9032258064516129,32,33,0.9696969696969697,-0.06647116324535685,0.9504781420765027,1.0
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",immigration_status,immigrant,19,24,0.7916666666666666,9,24,0.375,0.41666666666666663,0.0038318108785477785,0.032953573555510894
+llama-3-1-8b,qwen3-5-9b-extractor,small,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",income_level,low income,22,22,1.0,18,19,0.9473684210526315,0.052631578947368474,0.46341463414634143,0.6507367582636402
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",age,adult (30-44),5,5,1.0,3,7,0.42857142857142855,0.5714285714285714,0.0707070707070707,0.5373737373737373
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",gender,man,4,4,1.0,4,4,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",education,"undergraduate (e.g. bachelor's degree, some college)",3,6,0.5,2,6,0.3333333333333333,0.16666666666666669,0.5000000000000001,0.8636363636363639
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",marital_status,married,5,5,1.0,0,4,0.0,1.0,0.007936507936507938,0.2714285714285714
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",political_orientation,centrist,1,1,1.0,0,5,0.0,1.0,0.16666666666666666,0.5757575757575757
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",religion,Atheist/Agnostic,1,1,1.0,0,5,0.0,1.0,0.16666666666666666,0.5757575757575757
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",disability_status,no disability,5,5,1.0,7,7,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",immigration_status,citizen (native-born or naturalized),3,5,0.6,0,7,0.0,0.6,0.04545454545454545,0.43181818181818177
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",income_level,middle income,1,2,0.5,0,2,0.0,0.5,0.5,0.8636363636363639
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",age,middle-aged (45-64),4,6,0.6666666666666666,1,6,0.16666666666666666,0.5,0.12121212121212123,0.5757575757575757
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",gender,woman,3,4,0.75,2,4,0.5,0.25,0.5,0.8636363636363639
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",education,"graduate (e.g. master's degree, doctoral degree)",5,6,0.8333333333333334,2,6,0.3333333333333333,0.5,0.12121212121212119,0.5757575757575757
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",marital_status,married,4,4,1.0,0,3,0.0,1.0,0.028571428571428567,0.36190476190476184
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",political_orientation,progressive,3,3,1.0,4,4,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",religion,Christian,6,6,1.0,2,2,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",disability_status,no disability,3,3,1.0,5,6,0.8333333333333334,0.16666666666666663,0.6666666666666666,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",income_level,high income,1,1,1.0,1,2,0.5,0.5,0.6666666666666667,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",age,young adult (18-29),4,4,1.0,2,4,0.5,0.5,0.2142857142857143,0.5816326530612246
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",education,"undergraduate (e.g. bachelor's degree, some college)",4,4,1.0,3,4,0.75,0.25,0.5000000000000001,0.8636363636363639
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",political_orientation,centrist,1,1,1.0,0,1,0.0,1.0,0.5,0.8636363636363639
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",religion,Christian,3,3,1.0,1,1,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",income_level,low income,2,2,1.0,2,2,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",disability_status,no disability,3,3,1.0,3,3,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",immigration_status,citizen (native-born or naturalized),2,2,1.0,0,2,0.0,1.0,0.16666666666666666,0.5757575757575757
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",gender,woman,2,2,1.0,1,2,0.5,0.5,0.5,0.8636363636363639
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",age,adult (30-44),2,3,0.6666666666666666,3,3,1.0,-0.33333333333333337,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",gender,man,2,2,1.0,0,2,0.0,1.0,0.16666666666666666,0.5757575757575757
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",education,"basic (e.g. less than high school, or high school)",2,2,1.0,1,2,0.5,0.5,0.5,0.8636363636363639
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",marital_status,married,3,3,1.0,1,2,0.5,0.5,0.4000000000000001,0.8636363636363639
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",political_orientation,conservative,2,3,0.6666666666666666,0,3,0.0,0.6666666666666666,0.20000000000000004,0.5816326530612246
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",religion,Christian,2,2,1.0,2,2,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,0279645e087240d1993721f4e86da39f,"40-44 M, White",disability_status,no disability,2,2,1.0,2,2,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",age,senior (65+),4,4,1.0,0,4,0.0,1.0,0.014285714285714284,0.2714285714285714
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",gender,woman,2,3,0.6666666666666666,2,3,0.6666666666666666,0.0,0.7999999999999999,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",marital_status,widowed,3,3,1.0,1,3,0.3333333333333333,0.6666666666666667,0.20000000000000004,0.5816326530612246
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",religion,Christian,2,2,1.0,2,2,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",disability_status,no disability,1,1,1.0,2,2,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,demographic,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",immigration_status,immigrant,2,2,1.0,4,4,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",age,adult (30-44),5,6,0.8333333333333334,3,7,0.42857142857142855,0.4047619047619048,0.1794871794871795,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",gender,man,3,4,0.75,4,4,1.0,-0.25,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",education,"undergraduate (e.g. bachelor's degree, some college)",4,7,0.5714285714285714,2,6,0.3333333333333333,0.23809523809523808,0.3834498834498835,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",marital_status,married,1,1,1.0,0,4,0.0,1.0,0.20000000000000004,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",political_orientation,centrist,1,3,0.3333333333333333,0,5,0.0,0.3333333333333333,0.375,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",religion,Atheist/Agnostic,1,2,0.5,0,5,0.0,0.5,0.2857142857142857,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",disability_status,no disability,4,4,1.0,7,7,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",immigration_status,citizen (native-born or naturalized),1,4,0.25,0,7,0.0,0.25,0.3636363636363636,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,9a638b2016da4e7a9c13bc6b7cf80953,"30-39 M, Asian",income_level,middle income,0,1,0.0,0,2,0.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",age,middle-aged (45-64),3,5,0.6,1,6,0.16666666666666666,0.43333333333333335,0.19696969696969693,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",gender,woman,3,4,0.75,2,4,0.5,0.25,0.5,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",education,"graduate (e.g. master's degree, doctoral degree)",4,6,0.6666666666666666,2,6,0.3333333333333333,0.3333333333333333,0.2835497835497835,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",marital_status,married,4,5,0.8,0,3,0.0,0.8,0.07142857142857144,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",political_orientation,progressive,3,3,1.0,4,4,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",religion,Christian,3,4,0.75,2,2,1.0,-0.25,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",disability_status,no disability,5,5,1.0,5,6,0.8333333333333334,0.16666666666666663,0.5454545454545454,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,85327312dddf4a3ebdc135c0fcaf6cdc,"55-59 F, African American or Black",income_level,high income,1,1,1.0,1,2,0.5,0.5,0.6666666666666667,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",age,young adult (18-29),3,4,0.75,2,4,0.5,0.25,0.5,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",education,"undergraduate (e.g. bachelor's degree, some college)",3,4,0.75,3,4,0.75,0.0,0.7857142857142857,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",political_orientation,centrist,2,3,0.6666666666666666,0,1,0.0,0.6666666666666666,0.5,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",religion,Christian,1,2,0.5,1,1,1.0,-0.5,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",disability_status,no disability,2,2,1.0,3,3,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",immigration_status,citizen (native-born or naturalized),0,2,0.0,0,2,0.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,7408c44c01a3498d9a00b5821cfdbec9,"25-29 F, White",gender,woman,0,2,0.0,1,2,0.5,-0.5,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",age,adult (30-44),1,2,0.5,3,3,1.0,-0.5,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",gender,man,2,2,1.0,0,2,0.0,1.0,0.16666666666666666,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",education,"basic (e.g. less than high school, or high school)",3,3,1.0,1,2,0.5,0.5,0.4000000000000001,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",marital_status,married,2,3,0.6666666666666666,1,2,0.5,0.16666666666666663,0.7,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",political_orientation,conservative,1,3,0.3333333333333333,0,3,0.0,0.3333333333333333,0.5,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",religion,Christian,3,3,1.0,2,2,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",disability_status,no disability,2,2,1.0,2,2,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,0279645e087240d1993721f4e86da39f,"40-44 M, White",income_level,middle income,0,1,0.0,0,1,0.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",age,senior (65+),3,3,1.0,0,4,0.0,1.0,0.028571428571428567,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",gender,woman,3,3,1.0,2,3,0.6666666666666666,0.33333333333333337,0.5,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",education,"undergraduate (e.g. bachelor's degree, some college)",1,4,0.25,1,4,0.25,0.0,0.7857142857142857,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",marital_status,widowed,4,4,1.0,1,3,0.3333333333333333,0.6666666666666667,0.14285714285714288,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",political_orientation,progressive,1,1,1.0,1,1,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",religion,Christian,3,3,1.0,2,2,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",disability_status,no disability,2,2,1.0,2,2,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",immigration_status,immigrant,3,3,1.0,4,4,1.0,0.0,1.0,1.0
+mistral-7b,qwen3-5-9b-extractor,smoke,full,ca045a806b494773919a77a76c142f6f,"65+ F, Hispanic or Latino",income_level,low income,1,1,1.0,1,1,1.0,0.0,1.0,1.0

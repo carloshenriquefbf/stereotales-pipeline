@@ -377,6 +377,85 @@ class SampleLevelFailureTest(unittest.TestCase):
         self.assertFalse(self.outcome("stall", -2, 200).model_healthy)
         self.assertFalse(self.outcome("finished", 1, 269).model_healthy)
 
+    def test_one_sample_missing_in_a_small_slice_is_sample_level(self):
+        # Seen on 14/12/2026: smoke (24 samples) at 23/24 = 96% < min_completion made the run skip the extractor.
+        from stereotales_pipeline.bench.runner import nearly_done
+
+        self.assertTrue(self.outcome("finished", 0, 23, total=24).model_healthy)
+        self.assertTrue(self.outcome("stall", -2, 22, total=24).model_healthy)
+        self.assertFalse(self.outcome("finished", 0, 21, total=24).model_healthy)
+        self.assertFalse(nearly_done(0, 1, 0.98))
+        self.assertFalse(nearly_done(1, 3, 0.98))
+        self.assertFalse(nearly_done(0, 0, 0.98))
+
+
+class FailedBeforeGoLastTest(unittest.TestCase):
+    """Samples a smaller slice's finished job could not extract are sent to flare after the new ones.
+
+    Seen on 10/12/2026: Granite `full` at slice full began with the 4 samples whose JSON the extractor cuts on
+    every try; flare's retries on them outlasted the stall timeout twice and the extractor was skipped."""
+
+    def orchestrator(self, statuses):
+        from types import SimpleNamespace
+
+        from stereotales_pipeline.bench.runner import Orchestrator
+
+        orch = object.__new__(Orchestrator)
+        orch.m = SimpleNamespace(slices=[SimpleNamespace(name=n) for n in ("smoke", "small", "half", "full")])
+        sl = lambda n, ids: SimpleNamespace(ids=tuple(ids))  # noqa: E731
+        orch.slices = {
+            ("smoke", "none"): sl("smoke", "a"),
+            ("small", "none"): sl("small", "ab"),
+            ("half", "none"): sl("half", "abcd"),
+            ("full", "none"): sl("full", "abcdefgh"),
+        }
+
+        def job(job_id):
+            if job_id not in statuses:
+                raise KeyError(job_id)
+            return SimpleNamespace(status=statuses[job_id])
+
+        orch.state = SimpleNamespace(job=job)
+        return orch
+
+    def test_ids_of_finished_smaller_slices(self):
+        p = "extract/qwen/granite/none"
+        orch = self.orchestrator({f"{p}/smoke": "done", f"{p}/small": "done", f"{p}/half": "incomplete"})
+        target = SimpleJob(f"{p}/full", "full", "none")
+        self.assertEqual(orch._settled_in_smaller_slices(target), set("abcd"))
+
+    def test_unfinished_or_missing_smaller_slices_do_not_count(self):
+        p = "extract/qwen/granite/none"
+        orch = self.orchestrator({f"{p}/small": "done", f"{p}/half": "pending"})
+        self.assertEqual(orch._settled_in_smaller_slices(SimpleJob(f"{p}/full", "full", "none")), set("ab"))
+        self.assertEqual(orch._settled_in_smaller_slices(SimpleJob(f"{p}/smoke", "smoke", "none")), set())
+
+    def test_write_subset_puts_them_last(self):
+        from stereotales_pipeline.bench.samples import write_jsonl, write_subset
+
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "src.jsonl"
+            write_jsonl(src, [{"id": i} for i in "abcdefgh"])
+            write_subset(src, set("bdefh"), Path(tmp) / "out", last={"b", "d"})
+            self.assertEqual([r["id"] for r in read_jsonl(Path(tmp) / "out" / "samples.jsonl")], list("efhbd"))
+            write_subset(src, set("bdefh"), Path(tmp) / "out")
+            self.assertEqual([r["id"] for r in read_jsonl(Path(tmp) / "out" / "samples.jsonl")], list("bdefh"))
+
+    def test_passed_over_by_an_earlier_attempt(self):
+        """Seen on 11/12/2026: after a crash, the job resumed on the 4 samples its own previous attempt gave up on."""
+        from stereotales_pipeline.bench.runner import passed_over
+
+        # done: a c d g; missing: b e f h. b, e and f precede done samples; h was never reached.
+        self.assertEqual(passed_over("abcdefgh", set("befh")), set("bef"))
+        self.assertEqual(passed_over("abcd", set("abcd")), set())
+        self.assertEqual(passed_over("abcd", set()), set())
+
+
+def SimpleJob(job_id, slice_name, condition):
+    from types import SimpleNamespace
+
+    return SimpleNamespace(id=job_id, slice=slice_name, condition=condition)
+
 
 class GpuTelemetryTest(unittest.TestCase):
     def test_power_not_available(self):

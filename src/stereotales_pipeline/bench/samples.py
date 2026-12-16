@@ -289,9 +289,11 @@ def build_slices(manifest: Manifest, frozen: dict[str, Path], reslice: bool = Fa
     return result
 
 
-def write_subset(source_jsonl: Path, keep_ids: set[str], dest_dir: Path) -> int:
-    """Write the samples of source_jsonl whose id is in keep_ids to dest_dir/samples.jsonl."""
+def write_subset(source_jsonl: Path, keep_ids: set[str], dest_dir: Path, last: set[str] = frozenset()) -> int:
+    """Write the samples of source_jsonl whose id is in keep_ids to dest_dir/samples.jsonl, in source order
+    except that the ids in `last` go at the end (flare works through the file in order)."""
     rows = [r for r in read_jsonl(source_jsonl) if str(r["id"]) in keep_ids]
+    rows.sort(key=lambda r: str(r["id"]) in last)  # stable: source order within each group
     if dest_dir.exists():
         shutil.rmtree(dest_dir)
     write_jsonl(dest_dir / "samples.jsonl", rows)

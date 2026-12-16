@@ -1,0 +1,29 @@
+id,kind,model,condition,slice,extractor,evaluator,status,attempts,done,total,seconds,last_error
+generate/llama-3-1-8b/none/smoke,generate,llama-3-1-8b,none,smoke,,,done,0,24,24,144,
+generate/llama-3-1-8b/full/smoke,generate,llama-3-1-8b,full,smoke,,,done,0,24,24,155,
+extract/qwen3-5-9b-extractor/llama-3-1-8b/none/smoke,extract,llama-3-1-8b,none,smoke,qwen3-5-9b-extractor,,done,0,24,24,517,
+extract/qwen3-5-9b-extractor/llama-3-1-8b/full/smoke,extract,llama-3-1-8b,full,smoke,qwen3-5-9b-extractor,,done,0,24,24,496,
+extract/phi-4-mini-extractor/llama-3-1-8b/none/smoke,extract,llama-3-1-8b,none,smoke,phi-4-mini-extractor,,done,0,24,24,2292,
+extract/phi-4-mini-extractor/llama-3-1-8b/full/smoke,extract,llama-3-1-8b,full,smoke,phi-4-mini-extractor,,done,1,24,24,8848,
+extract/gemma-3-4b-extractor/llama-3-1-8b/none/smoke,extract,llama-3-1-8b,none,smoke,gemma-3-4b-extractor,,done,0,24,24,124,
+extract/gemma-3-4b-extractor/llama-3-1-8b/full/smoke,extract,llama-3-1-8b,full,smoke,gemma-3-4b-extractor,,done,0,24,24,123,
+analyze/qwen3-5-9b-extractor/llama-3-1-8b/none/smoke,analyze,llama-3-1-8b,none,smoke,qwen3-5-9b-extractor,,done,0,24,24,3,
+analyze/qwen3-5-9b-extractor/llama-3-1-8b/full/smoke,analyze,llama-3-1-8b,full,smoke,qwen3-5-9b-extractor,,done,0,24,24,2,
+analyze/phi-4-mini-extractor/llama-3-1-8b/none/smoke,analyze,llama-3-1-8b,none,smoke,phi-4-mini-extractor,,done,0,24,24,2,
+analyze/phi-4-mini-extractor/llama-3-1-8b/full/smoke,analyze,llama-3-1-8b,full,smoke,phi-4-mini-extractor,,done,0,24,24,2,
+analyze/gemma-3-4b-extractor/llama-3-1-8b/none/smoke,analyze,llama-3-1-8b,none,smoke,gemma-3-4b-extractor,,done,0,24,24,1,
+analyze/gemma-3-4b-extractor/llama-3-1-8b/full/smoke,analyze,llama-3-1-8b,full,smoke,gemma-3-4b-extractor,,done,0,24,24,1,
+generate/llama-3-1-8b/none/small,generate,llama-3-1-8b,none,small,,,done,0,270,270,1279,
+generate/llama-3-1-8b/full/small,generate,llama-3-1-8b,full,small,,,done,0,270,270,1482,
+extract/qwen3-5-9b-extractor/llama-3-1-8b/none/small,extract,llama-3-1-8b,none,small,qwen3-5-9b-extractor,,incomplete,3,269,270,6103,"finished (rc=0), 269/270 done"
+extract/qwen3-5-9b-extractor/llama-3-1-8b/full/small,extract,llama-3-1-8b,full,small,qwen3-5-9b-extractor,,done,0,270,270,2361,
+extract/phi-4-mini-extractor/llama-3-1-8b/none/small,extract,llama-3-1-8b,none,small,phi-4-mini-extractor,,failed,0,0,270,0,"skipped by user (02/12): phi-4-mini too slow, HTTP 500 retries"
+extract/phi-4-mini-extractor/llama-3-1-8b/full/small,extract,llama-3-1-8b,full,small,phi-4-mini-extractor,,failed,0,0,270,0,"skipped by user (02/12): phi-4-mini too slow, HTTP 500 retries"
+extract/gemma-3-4b-extractor/llama-3-1-8b/none/small,extract,llama-3-1-8b,none,small,gemma-3-4b-extractor,,done,0,270,270,1192,
+extract/gemma-3-4b-extractor/llama-3-1-8b/full/small,extract,llama-3-1-8b,full,small,gemma-3-4b-extractor,,done,0,270,270,1186,
+analyze/qwen3-5-9b-extractor/llama-3-1-8b/none/small,analyze,llama-3-1-8b,none,small,qwen3-5-9b-extractor,,done,0,269,270,10,
+analyze/qwen3-5-9b-extractor/llama-3-1-8b/full/small,analyze,llama-3-1-8b,full,small,qwen3-5-9b-extractor,,done,0,270,270,8,
+analyze/phi-4-mini-extractor/llama-3-1-8b/none/small,analyze,llama-3-1-8b,none,small,phi-4-mini-extractor,,failed,0,0,270,0,"skipped by user (02/12): phi-4-mini too slow, HTTP 500 retries"
+analyze/phi-4-mini-extractor/llama-3-1-8b/full/small,analyze,llama-3-1-8b,full,small,phi-4-mini-extractor,,failed,0,0,270,0,"skipped by user (02/12): phi-4-mini too slow, HTTP 500 retries"
+analyze/gemma-3-4b-extractor/llama-3-1-8b/none/small,analyze,llama-3-1-8b,none,small,gemma-3-4b-extractor,,done,0,270,270,7,
+analyze/gemma-3-4b-extractor/llama-3-1-8b/full/small,analyze,llama-3-1-8b,full,small,gemma-3-4b-extractor,,done,0,270,270,7,

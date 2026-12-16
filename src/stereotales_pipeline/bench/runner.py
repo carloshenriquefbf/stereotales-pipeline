@@ -121,7 +121,7 @@ class Outcome:
     total: int | None = None
     error: str | None = None
     model_failure: bool = False
-    # Only a few samples are missing (>= schedule.min_completion) and the process either ended cleanly
+    # Only a few samples are missing (nearly_done: >= schedule.min_completion, or <= FEW_MISSING) and the process either ended cleanly
     # or stalled on them: the model works, some samples fail on their own (e.g. an extractor JSON cut at
     # max_tokens on every try; flare's 60-120 s waits between retries can outlast stall_timeout_min).
     # Such attempts must not make the run skip the model.
@@ -209,6 +209,35 @@ def parse_until(spec: str | None, now: datetime | None = None) -> float | None:
             target += timedelta(days=1)
         return target.timestamp()
     return datetime.fromisoformat(spec).timestamp()
+
+
+def nearly_done(done: int, total: int | None, min_completion: float) -> bool:
+    """Only a few samples are missing: done/total >= min_completion, or at most FEW_MISSING missing out of at
+    least 90%. The absolute rule is for small slices, where min_completion allows no miss at all (smoke has
+    24 samples: one sample whose JSON the extractor always cuts gives 23/24 = 96%; seen on 14/12/2026, when
+    that made the run skip the extractor for every remaining job)."""
+    if not total:
+        return False
+    return done / total >= min_completion or (total - done <= FEW_MISSING and done / total >= 0.9)
+
+
+FEW_MISSING = 2
+
+
+def passed_over(order: Iterable[str], missing: set[str]) -> set[str]:
+    """The missing ids that come before the last id already done in `order` (ids not missing count as done).
+    flare works through the samples in order, so an earlier attempt reached these and could not finish them:
+    sent first again, their retries can outlast stall_timeout_min before any new sample is written (seen on
+    11/12/2026 after a crash: Granite `full` resumed on the 4 samples its previous attempt had given up on)."""
+    pending: set[str] = set()
+    out: set[str] = set()
+    for sid in order:
+        if sid in missing:
+            pending.add(sid)
+        else:
+            out |= pending
+            pending = set()
+    return out
 
 
 # ---- orchestrator -----------------------------------------------------------------------------
@@ -474,7 +503,7 @@ class Orchestrator:
             total = outcome.total if outcome.total is not None else current.total
             done = outcome.done or current.done
             if attempts >= sched.max_attempts:
-                if total and done / total >= sched.min_completion:
+                if nearly_done(done, total, sched.min_completion):
                     fields.update(status="incomplete", finished_at=time.time())
                 else:
                     fields.update(status="failed", finished_at=time.time())
@@ -687,10 +716,28 @@ class Orchestrator:
         # A stall here made no progress (else "progressed" above) and Ollama was up (else "ollama_down").
         healthy = (
             ((attempt.reason == "finished" and attempt.returncode == 0) or attempt.reason == "stall")
-            and bool(total)
-            and done_after / total >= self.m.schedule.min_completion
+            and nearly_done(done_after, total, self.m.schedule.min_completion)
         )
         return Outcome("failed_attempt", done_after, total, error=error, model_healthy=healthy)
+
+    def _settled_in_smaller_slices(self, job: Job) -> set[str]:
+        """Sample ids of the smaller slices whose job of the same kind, model, condition and extractor already
+        ran to the end. A sample of theirs that is still missing failed every try there (e.g. an extractor JSON
+        cut at max_tokens). Slices are prefixes of one order, so flare would retry those samples first, and its
+        60-120 s waits between tries can outlast stall_timeout_min before any new sample is written: the
+        watchdog then counts a model failure and skips the extractor. Sent last, they stall only at the end,
+        above min_completion, where a stall is sample-level. See also passed_over (same job, earlier attempt)."""
+        names = [s.name for s in self.m.slices]
+        prefix = job.id.rsplit("/", 1)[0]
+        settled: set[str] = set()
+        for name in names[: names.index(job.slice)]:
+            try:
+                prior = self.state.job(f"{prefix}/{name}")
+            except KeyError:
+                continue
+            if prior.status in USABLE and (name, job.condition) in self.slices:
+                settled.update(self.slices[(name, job.condition)].ids)
+        return settled
 
     def _health_urls_for_failure(self) -> list[str]:
         return sorted({base_url(s, self.m) for s in self._all_specs()})
@@ -770,7 +817,14 @@ class Orchestrator:
             attempt_dir = self._attempt_dir(job)
             missing = target - existing_ids(res_folder, target)
             sample_dir = attempt_dir / "samples"
-            write_subset(sl.jsonl, missing, sample_dir)
+            failed_before = (missing & self._settled_in_smaller_slices(job)) | passed_over(
+                [i for i in sl.ids if i in target], missing
+            )
+            if failed_before:
+                self.log_event(
+                    job.id, "info", f"{len(failed_before)} sample(s) that an earlier attempt or slice could not extract go last"
+                )
+            write_subset(sl.jsonl, missing, sample_dir, last=failed_before)
             config_path = attempt_dir / "flare_config.json"
             config_path.write_text(json.dumps(extraction_config(self.m, model, extractor), indent=2), encoding="utf-8")
             attempt = self.run_process(

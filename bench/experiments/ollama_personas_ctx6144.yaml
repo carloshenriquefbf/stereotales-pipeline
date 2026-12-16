@@ -109,7 +109,7 @@ evaluation:
 
 schedule:
   order: by_model
-  end: "07:00"
+  end: null              # the machine is dedicated to the bench (09/12/2026); pass --until 07:00 for a night run
   min_job_minutes: 10
   stall_timeout_min: 20
   max_attempts: 3
