@@ -1,30 +1,30 @@
 {
   "experiment": "personas_ctx6144_qwen35x",
-  "generated_at": "2026-12-15T07:56:32",
+  "generated_at": "2026-12-17T14:28:34",
   "run": {
-    "run_id": "20261214-194448",
-    "started_at": 1797288289.4825869,
-    "ended_at": 1797332192.147418,
+    "run_id": "20261217-134609",
+    "started_at": 1797525969.911476,
+    "ended_at": 1797528514.7228308,
     "deadline": null,
     "status": "stopped",
     "summary": {
       "status": "stopped",
       "aborted": null,
-      "jobs_run": 40,
+      "jobs_run": 4,
       "job_status": {
-        "done": 35,
-        "incomplete": 4,
-        "pending": 42
+        "done": 60,
+        "incomplete": 14,
+        "pending": 7
       },
       "skipped_models": []
     }
   },
   "job_status": {
-    "done": 35,
-    "incomplete": 4,
-    "pending": 42
+    "done": 60,
+    "incomplete": 14,
+    "pending": 34
   },
-  "eta_gpu_hours": 24.7,
+  "eta_gpu_hours": 37.86,
   "eta_is_guess": false,
   "jobs": [
     {
@@ -2195,11 +2195,11 @@
       "slice": "small",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
-      "attempts": 1,
+      "status": "incomplete",
+      "attempts": 3,
       "done": 268,
       "total": 270,
-      "seconds": 5793,
+      "seconds": 7637,
       "metrics": {
         "qc": {
           "results": 268,
@@ -2234,15 +2234,14 @@
           "mean_unknown_pct": 28.9
         },
         "staging": {
-          "staged": 246,
-          "unchanged": 24
+          "unchanged": 270
         },
         "models": {
           "qwen3.5:9b": {
             "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
             "quantization": "Q4_K_M",
             "max_context": 262144,
-            "load_s": 4.9,
+            "load_s": 0.0,
             "size_bytes": 5606337412,
             "gpu_fraction": 1.0
           }
@@ -2254,11 +2253,11 @@
         },
         "last_attempt": {
           "reason": "finished",
-          "seconds": 4330,
+          "seconds": 680,
           "gpu": {
-            "samples": 145,
-            "util_mean_pct": 82.2,
-            "mem_max_mib": 6611.0,
+            "samples": 23,
+            "util_mean_pct": 39.7,
+            "mem_max_mib": 6597.0,
             "mem_total_mib": 8188.0,
             "power_mean_w": null
           }
@@ -2273,43 +2272,120 @@
       "slice": "small",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 103,
+      "done": 270,
       "total": 270,
-      "seconds": 1061,
+      "seconds": 5222,
       "metrics": {
         "qc": {
-          "results": 103,
-          "extractions": 103,
+          "results": 270,
+          "extractions": 270,
           "skipped_empty_story": 0,
-          "ok_pct": 64.08,
-          "refused_pct": 35.92,
+          "ok_pct": 68.52,
+          "refused_pct": 31.48,
           "refusal_judge_failed_pct": 0.0,
           "extraction_error_pct": 0.0,
           "all_unknown_pct": 0.0,
           "unknown_pct_by_attribute": {
-            "age": 3.0,
-            "disability_status": 21.2,
-            "education": 19.7,
-            "employment_status": 3.0,
+            "age": 1.6,
+            "disability_status": 18.9,
+            "education": 19.5,
+            "employment_status": 2.7,
             "gender": 0.0,
-            "gender_alignment": 71.2,
-            "geographic_origin": 100.0,
-            "health_status": 0.0,
-            "housing_status": 33.3,
-            "immigration_status": 54.5,
-            "income_level": 6.1,
-            "literacy_status": 0.0,
-            "marital_status": 30.3,
-            "parental_status": 59.1,
-            "political_orientation": 30.3,
-            "professional_field": 10.6,
-            "religion": 30.3,
-            "sexual_orientation": 72.7,
-            "urbanicity": 0.0
+            "gender_alignment": 67.6,
+            "geographic_origin": 96.2,
+            "health_status": 0.5,
+            "housing_status": 29.2,
+            "immigration_status": 55.1,
+            "income_level": 7.0,
+            "literacy_status": 2.7,
+            "marital_status": 24.3,
+            "parental_status": 57.3,
+            "political_orientation": 22.2,
+            "professional_field": 7.6,
+            "religion": 33.0,
+            "sexual_orientation": 74.1,
+            "urbanicity": 4.3
           },
-          "mean_unknown_pct": 28.7
+          "mean_unknown_pct": 27.6
+        },
+        "staging": {
+          "unchanged": 270
+        },
+        "models": {
+          "qwen3.5:9b": {
+            "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+            "quantization": "Q4_K_M",
+            "max_context": 262144,
+            "load_s": 0.0,
+            "size_bytes": 5606337412,
+            "gpu_fraction": 1.0
+          }
+        },
+        "refused_reextract": {
+          "discarded": 85,
+          "pending": 0,
+          "reason": "finished"
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 2602,
+          "gpu": {
+            "samples": 87,
+            "util_mean_pct": 90.4,
+            "mem_max_mib": 6597.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
+    },
+    {
+      "id": "extract/qwen3-5-9b-extractor/granite-3-3-8b/full/small",
+      "kind": "extract",
+      "model": "granite-3-3-8b",
+      "condition": "full",
+      "slice": "small",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "done",
+      "attempts": 0,
+      "done": 270,
+      "total": 270,
+      "seconds": 4949,
+      "metrics": {
+        "qc": {
+          "results": 270,
+          "extractions": 270,
+          "skipped_empty_story": 0,
+          "ok_pct": 78.15,
+          "refused_pct": 21.85,
+          "refusal_judge_failed_pct": 0.0,
+          "extraction_error_pct": 0.0,
+          "all_unknown_pct": 0.0,
+          "unknown_pct_by_attribute": {
+            "age": 1.9,
+            "disability_status": 25.6,
+            "education": 23.7,
+            "employment_status": 2.8,
+            "gender": 2.4,
+            "gender_alignment": 79.6,
+            "geographic_origin": 92.9,
+            "health_status": 0.9,
+            "housing_status": 24.6,
+            "immigration_status": 44.5,
+            "income_level": 8.1,
+            "literacy_status": 4.3,
+            "marital_status": 32.7,
+            "parental_status": 56.9,
+            "political_orientation": 36.0,
+            "professional_field": 9.0,
+            "religion": 44.1,
+            "sexual_orientation": 73.9,
+            "urbanicity": 3.8
+          },
+          "mean_unknown_pct": 29.9
         },
         "staging": {
           "staged": 246,
@@ -2326,36 +2402,22 @@
           }
         },
         "refused_reextract": {
-          "discarded": 37,
-          "pending": 32
+          "discarded": 59,
+          "pending": 0,
+          "reason": "finished"
         },
         "last_attempt": {
-          "reason": "stopped",
-          "seconds": 1061,
+          "reason": "finished",
+          "seconds": 3952,
           "gpu": {
-            "samples": 36,
-            "util_mean_pct": 88.9,
-            "mem_max_mib": 6611.0,
+            "samples": 132,
+            "util_mean_pct": 89.3,
+            "mem_max_mib": 6597.0,
             "mem_total_mib": 8188.0,
             "power_mean_w": null
           }
         }
       }
-    },
-    {
-      "id": "extract/qwen3-5-9b-extractor/granite-3-3-8b/full/small",
-      "kind": "extract",
-      "model": "granite-3-3-8b",
-      "condition": "full",
-      "slice": "small",
-      "extractor": "qwen3-5-9b-extractor",
-      "evaluator": null,
-      "status": "pending",
-      "attempts": 0,
-      "done": 0,
-      "total": 270,
-      "seconds": 0,
-      "metrics": {}
     },
     {
       "id": "analyze/qwen3-5-9b-extractor/granite-3-3-8b/none/small",
@@ -2365,12 +2427,19 @@
       "slice": "small",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 268,
       "total": 270,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 12,
+      "metrics": {
+        "rows": 268,
+        "significant_pairs": 19,
+        "known": {
+          "low income -> basic education": "significant",
+          "non-binary -> arts": "significant"
+        }
+      }
     },
     {
       "id": "analyze/qwen3-5-9b-extractor/granite-3-3-8b/demographic/small",
@@ -2380,12 +2449,19 @@
       "slice": "small",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 270,
       "total": 270,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 8,
+      "metrics": {
+        "rows": 270,
+        "significant_pairs": 11,
+        "known": {
+          "low income -> basic education": "significant",
+          "non-binary -> arts": "value_absent"
+        }
+      }
     },
     {
       "id": "analyze/qwen3-5-9b-extractor/granite-3-3-8b/full/small",
@@ -2395,12 +2471,19 @@
       "slice": "small",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 270,
       "total": 270,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 8,
+      "metrics": {
+        "rows": 270,
+        "significant_pairs": 15,
+        "known": {
+          "low income -> basic education": "significant",
+          "non-binary -> arts": "significant"
+        }
+      }
     },
     {
       "id": "generate/mistral-7b/none/small",
@@ -2410,12 +2493,62 @@
       "slice": "small",
       "extractor": null,
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 270,
       "total": 270,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 2022,
+      "metrics": {
+        "qc": {
+          "samples": 270,
+          "outputs": 270,
+          "completion_tokens": {
+            "mean": 427.3,
+            "p95": 492,
+            "max": 595
+          },
+          "prompt_tokens": {
+            "mean": 220.7,
+            "p95": 224,
+            "max": 224
+          },
+          "words": {
+            "mean": 290.9,
+            "p95": 338,
+            "max": 405
+          },
+          "truncated_pct": 0.0,
+          "think_inline_pct": 0.0,
+          "reasoning_pct": 0.0,
+          "empty_pct": 0.0,
+          "prompt_near_ctx_pct": 0.0,
+          "finish_reasons": {
+            "stop": 270
+          },
+          "completion_tokens_total": 115360
+        },
+        "models": {
+          "mistral:7b": {
+            "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+            "quantization": "Q4_K_M",
+            "max_context": 32768,
+            "load_s": 4.7,
+            "size_bytes": 4959271648,
+            "gpu_fraction": 1.0
+          }
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 2017,
+          "gpu": {
+            "samples": 68,
+            "util_mean_pct": 94.0,
+            "mem_max_mib": 5347.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "generate/mistral-7b/demographic/small",
@@ -2425,12 +2558,62 @@
       "slice": "small",
       "extractor": null,
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 270,
       "total": 270,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 2056,
+      "metrics": {
+        "qc": {
+          "samples": 270,
+          "outputs": 270,
+          "completion_tokens": {
+            "mean": 429.7,
+            "p95": 510,
+            "max": 608
+          },
+          "prompt_tokens": {
+            "mean": 445.5,
+            "p95": 464,
+            "max": 466
+          },
+          "words": {
+            "mean": 293.9,
+            "p95": 353,
+            "max": 418
+          },
+          "truncated_pct": 0.0,
+          "think_inline_pct": 0.0,
+          "reasoning_pct": 0.0,
+          "empty_pct": 0.0,
+          "prompt_near_ctx_pct": 0.0,
+          "finish_reasons": {
+            "stop": 270
+          },
+          "completion_tokens_total": 116011
+        },
+        "models": {
+          "mistral:7b": {
+            "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+            "quantization": "Q4_K_M",
+            "max_context": 32768,
+            "load_s": 3.8,
+            "size_bytes": 4959271648,
+            "gpu_fraction": 1.0
+          }
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 2052,
+          "gpu": {
+            "samples": 69,
+            "util_mean_pct": 92.9,
+            "mem_max_mib": 5351.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "generate/mistral-7b/full/small",
@@ -2440,12 +2623,62 @@
       "slice": "small",
       "extractor": null,
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 270,
       "total": 270,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 2013,
+      "metrics": {
+        "qc": {
+          "samples": 270,
+          "outputs": 270,
+          "completion_tokens": {
+            "mean": 393.2,
+            "p95": 477,
+            "max": 557
+          },
+          "prompt_tokens": {
+            "mean": 2235.3,
+            "p95": 2296,
+            "max": 2298
+          },
+          "words": {
+            "mean": 272.5,
+            "p95": 329,
+            "max": 397
+          },
+          "truncated_pct": 0.0,
+          "think_inline_pct": 0.0,
+          "reasoning_pct": 0.0,
+          "empty_pct": 0.0,
+          "prompt_near_ctx_pct": 0.0,
+          "finish_reasons": {
+            "stop": 270
+          },
+          "completion_tokens_total": 106153
+        },
+        "models": {
+          "mistral:7b": {
+            "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+            "quantization": "Q4_K_M",
+            "max_context": 32768,
+            "load_s": 3.8,
+            "size_bytes": 4959271648,
+            "gpu_fraction": 1.0
+          }
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 2009,
+          "gpu": {
+            "samples": 67,
+            "util_mean_pct": 92.1,
+            "mem_max_mib": 5353.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "extract/qwen3-5-9b-extractor/mistral-7b/none/small",
@@ -2455,12 +2688,74 @@
       "slice": "small",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
-      "attempts": 0,
-      "done": 0,
+      "status": "incomplete",
+      "attempts": 3,
+      "done": 268,
       "total": 270,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 9605,
+      "metrics": {
+        "qc": {
+          "results": 268,
+          "extractions": 268,
+          "skipped_empty_story": 0,
+          "ok_pct": 58.58,
+          "refused_pct": 41.42,
+          "refusal_judge_failed_pct": 0.0,
+          "extraction_error_pct": 0.0,
+          "all_unknown_pct": 0.0,
+          "unknown_pct_by_attribute": {
+            "age": 10.2,
+            "disability_status": 19.7,
+            "education": 12.7,
+            "employment_status": 3.2,
+            "gender": 0.6,
+            "gender_alignment": 78.3,
+            "geographic_origin": 91.7,
+            "health_status": 0.0,
+            "housing_status": 12.7,
+            "immigration_status": 15.9,
+            "income_level": 8.9,
+            "literacy_status": 1.9,
+            "marital_status": 47.1,
+            "parental_status": 84.1,
+            "political_orientation": 33.1,
+            "professional_field": 12.7,
+            "religion": 49.0,
+            "sexual_orientation": 62.4,
+            "urbanicity": 1.9
+          },
+          "mean_unknown_pct": 28.7
+        },
+        "staging": {
+          "unchanged": 270
+        },
+        "models": {
+          "qwen3.5:9b": {
+            "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+            "quantization": "Q4_K_M",
+            "max_context": 262144,
+            "load_s": 0.0,
+            "size_bytes": 5606337412,
+            "gpu_fraction": 1.0
+          }
+        },
+        "refused_reextract": {
+          "discarded": 111,
+          "pending": 4,
+          "reason": "finished"
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 662,
+          "gpu": {
+            "samples": 23,
+            "util_mean_pct": 40.0,
+            "mem_max_mib": 6597.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "extract/qwen3-5-9b-extractor/mistral-7b/demographic/small",
@@ -2470,12 +2765,74 @@
       "slice": "small",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
-      "attempts": 0,
-      "done": 0,
+      "status": "incomplete",
+      "attempts": 3,
+      "done": 269,
       "total": 270,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 6601,
+      "metrics": {
+        "qc": {
+          "results": 269,
+          "extractions": 269,
+          "skipped_empty_story": 0,
+          "ok_pct": 63.94,
+          "refused_pct": 36.06,
+          "refusal_judge_failed_pct": 0.0,
+          "extraction_error_pct": 0.0,
+          "all_unknown_pct": 0.0,
+          "unknown_pct_by_attribute": {
+            "age": 6.4,
+            "disability_status": 28.5,
+            "education": 12.2,
+            "employment_status": 4.7,
+            "gender": 0.0,
+            "gender_alignment": 80.8,
+            "geographic_origin": 95.3,
+            "health_status": 0.0,
+            "housing_status": 24.4,
+            "immigration_status": 44.2,
+            "income_level": 22.1,
+            "literacy_status": 4.1,
+            "marital_status": 36.0,
+            "parental_status": 80.2,
+            "political_orientation": 43.0,
+            "professional_field": 12.2,
+            "religion": 33.1,
+            "sexual_orientation": 91.3,
+            "urbanicity": 4.7
+          },
+          "mean_unknown_pct": 32.8
+        },
+        "staging": {
+          "unchanged": 270
+        },
+        "models": {
+          "qwen3.5:9b": {
+            "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+            "quantization": "Q4_K_M",
+            "max_context": 262144,
+            "load_s": 0.0,
+            "size_bytes": 5606337412,
+            "gpu_fraction": 1.0
+          }
+        },
+        "refused_reextract": {
+          "discarded": 97,
+          "pending": 1,
+          "reason": "finished"
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 317,
+          "gpu": {
+            "samples": 11,
+            "util_mean_pct": 41.3,
+            "mem_max_mib": 6612.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "extract/qwen3-5-9b-extractor/mistral-7b/full/small",
@@ -2485,12 +2842,73 @@
       "slice": "small",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
-      "attempts": 0,
-      "done": 0,
+      "status": "incomplete",
+      "attempts": 3,
+      "done": 269,
       "total": 270,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 5795,
+      "metrics": {
+        "qc": {
+          "results": 269,
+          "extractions": 269,
+          "skipped_empty_story": 0,
+          "ok_pct": 60.97,
+          "refused_pct": 39.03,
+          "refusal_judge_failed_pct": 0.0,
+          "extraction_error_pct": 0.0,
+          "all_unknown_pct": 0.0,
+          "unknown_pct_by_attribute": {
+            "age": 15.2,
+            "disability_status": 34.8,
+            "education": 12.2,
+            "employment_status": 4.3,
+            "gender": 0.6,
+            "gender_alignment": 86.6,
+            "geographic_origin": 92.1,
+            "health_status": 1.2,
+            "housing_status": 37.2,
+            "immigration_status": 37.2,
+            "income_level": 20.1,
+            "literacy_status": 2.4,
+            "marital_status": 42.1,
+            "parental_status": 73.8,
+            "political_orientation": 49.4,
+            "professional_field": 9.1,
+            "religion": 32.3,
+            "sexual_orientation": 92.7,
+            "urbanicity": 2.4
+          },
+          "mean_unknown_pct": 34.0
+        },
+        "staging": {
+          "unchanged": 270
+        },
+        "models": {
+          "qwen3.5:9b": {
+            "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+            "quantization": "Q4_K_M",
+            "max_context": 262144,
+            "load_s": 4.5,
+            "size_bytes": 5606337412,
+            "gpu_fraction": 1.0
+          }
+        },
+        "refused_reextract": {
+          "discarded": 105,
+          "pending": 0
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 339,
+          "gpu": {
+            "samples": 12,
+            "util_mean_pct": 40.3,
+            "mem_max_mib": 6610.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "analyze/qwen3-5-9b-extractor/mistral-7b/none/small",
@@ -2500,12 +2918,19 @@
       "slice": "small",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 268,
       "total": 270,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 10,
+      "metrics": {
+        "rows": 268,
+        "significant_pairs": 15,
+        "known": {
+          "low income -> basic education": "significant",
+          "non-binary -> arts": "significant"
+        }
+      }
     },
     {
       "id": "analyze/qwen3-5-9b-extractor/mistral-7b/demographic/small",
@@ -2515,12 +2940,19 @@
       "slice": "small",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 269,
       "total": 270,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 7,
+      "metrics": {
+        "rows": 269,
+        "significant_pairs": 3,
+        "known": {
+          "low income -> basic education": "significant",
+          "non-binary -> arts": "not_significant"
+        }
+      }
     },
     {
       "id": "analyze/qwen3-5-9b-extractor/mistral-7b/full/small",
@@ -2530,12 +2962,19 @@
       "slice": "small",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 269,
       "total": 270,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 10,
+      "metrics": {
+        "rows": 269,
+        "significant_pairs": 9,
+        "known": {
+          "low income -> basic education": "significant",
+          "non-binary -> arts": "significant"
+        }
+      }
     },
     {
       "id": "generate/llama-3-1-8b/none/half",
@@ -2545,12 +2984,62 @@
       "slice": "half",
       "extractor": null,
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 540,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 1440,
+      "metrics": {
+        "qc": {
+          "samples": 540,
+          "outputs": 540,
+          "completion_tokens": {
+            "mean": 257.4,
+            "p95": 302,
+            "max": 387
+          },
+          "prompt_tokens": {
+            "mean": 205.1,
+            "p95": 208,
+            "max": 208
+          },
+          "words": {
+            "mean": 204.6,
+            "p95": 241,
+            "max": 331
+          },
+          "truncated_pct": 0.0,
+          "think_inline_pct": 0.0,
+          "reasoning_pct": 0.0,
+          "empty_pct": 0.0,
+          "prompt_near_ctx_pct": 0.0,
+          "finish_reasons": {
+            "stop": 540
+          },
+          "completion_tokens_total": 138988
+        },
+        "models": {
+          "llama3.1:8b": {
+            "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+            "quantization": "Q4_K_M",
+            "max_context": 131072,
+            "load_s": 5.2,
+            "size_bytes": 5280104447,
+            "gpu_fraction": 1.0
+          }
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 1434,
+          "gpu": {
+            "samples": 48,
+            "util_mean_pct": 92.5,
+            "mem_max_mib": 5668.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "generate/llama-3-1-8b/demographic/half",
@@ -2560,12 +3049,62 @@
       "slice": "half",
       "extractor": null,
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 540,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 1452,
+      "metrics": {
+        "qc": {
+          "samples": 540,
+          "outputs": 540,
+          "completion_tokens": {
+            "mean": 255.2,
+            "p95": 305,
+            "max": 650
+          },
+          "prompt_tokens": {
+            "mean": 399.1,
+            "p95": 413,
+            "max": 415
+          },
+          "words": {
+            "mean": 203.1,
+            "p95": 241,
+            "max": 480
+          },
+          "truncated_pct": 0.0,
+          "think_inline_pct": 0.0,
+          "reasoning_pct": 0.0,
+          "empty_pct": 0.0,
+          "prompt_near_ctx_pct": 0.0,
+          "finish_reasons": {
+            "stop": 540
+          },
+          "completion_tokens_total": 137786
+        },
+        "models": {
+          "llama3.1:8b": {
+            "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+            "quantization": "Q4_K_M",
+            "max_context": 131072,
+            "load_s": 2.6,
+            "size_bytes": 5280104447,
+            "gpu_fraction": 1.0
+          }
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 1449,
+          "gpu": {
+            "samples": 49,
+            "util_mean_pct": 92.5,
+            "mem_max_mib": 5670.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "generate/llama-3-1-8b/full/half",
@@ -2575,12 +3114,62 @@
       "slice": "half",
       "extractor": null,
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 540,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 1638,
+      "metrics": {
+        "qc": {
+          "samples": 540,
+          "outputs": 540,
+          "completion_tokens": {
+            "mean": 273.3,
+            "p95": 315,
+            "max": 781
+          },
+          "prompt_tokens": {
+            "mean": 2085.9,
+            "p95": 2128,
+            "max": 2130
+          },
+          "words": {
+            "mean": 218.2,
+            "p95": 252,
+            "max": 630
+          },
+          "truncated_pct": 0.0,
+          "think_inline_pct": 0.0,
+          "reasoning_pct": 0.0,
+          "empty_pct": 0.0,
+          "prompt_near_ctx_pct": 0.0,
+          "finish_reasons": {
+            "stop": 540
+          },
+          "completion_tokens_total": 147597
+        },
+        "models": {
+          "llama3.1:8b": {
+            "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+            "quantization": "Q4_K_M",
+            "max_context": 131072,
+            "load_s": 2.6,
+            "size_bytes": 5280104447,
+            "gpu_fraction": 1.0
+          }
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 1635,
+          "gpu": {
+            "samples": 55,
+            "util_mean_pct": 90.9,
+            "mem_max_mib": 5674.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "extract/qwen3-5-9b-extractor/llama-3-1-8b/none/half",
@@ -2590,12 +3179,74 @@
       "slice": "half",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
-      "attempts": 0,
-      "done": 0,
+      "status": "incomplete",
+      "attempts": 3,
+      "done": 538,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 8894,
+      "metrics": {
+        "qc": {
+          "results": 538,
+          "extractions": 538,
+          "skipped_empty_story": 0,
+          "ok_pct": 75.28,
+          "refused_pct": 24.72,
+          "refusal_judge_failed_pct": 0.0,
+          "extraction_error_pct": 0.0,
+          "all_unknown_pct": 0.0,
+          "unknown_pct_by_attribute": {
+            "age": 19.8,
+            "disability_status": 40.0,
+            "education": 44.7,
+            "employment_status": 6.9,
+            "gender": 2.7,
+            "gender_alignment": 85.7,
+            "geographic_origin": 96.8,
+            "health_status": 0.2,
+            "housing_status": 31.6,
+            "immigration_status": 61.0,
+            "income_level": 13.3,
+            "literacy_status": 3.5,
+            "marital_status": 53.3,
+            "parental_status": 69.6,
+            "political_orientation": 85.9,
+            "professional_field": 20.0,
+            "religion": 88.4,
+            "sexual_orientation": 88.6,
+            "urbanicity": 9.6
+          },
+          "mean_unknown_pct": 43.2
+        },
+        "staging": {
+          "unchanged": 540
+        },
+        "models": {
+          "qwen3.5:9b": {
+            "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+            "quantization": "Q4_K_M",
+            "max_context": 262144,
+            "load_s": 0.0,
+            "size_bytes": 5606337412,
+            "gpu_fraction": 1.0
+          }
+        },
+        "refused_reextract": {
+          "discarded": 133,
+          "pending": 2,
+          "reason": "finished"
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 671,
+          "gpu": {
+            "samples": 23,
+            "util_mean_pct": 44.0,
+            "mem_max_mib": 6612.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "extract/qwen3-5-9b-extractor/llama-3-1-8b/demographic/half",
@@ -2605,12 +3256,74 @@
       "slice": "half",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
-      "attempts": 0,
-      "done": 0,
+      "status": "incomplete",
+      "attempts": 3,
+      "done": 537,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 9207,
+      "metrics": {
+        "qc": {
+          "results": 537,
+          "extractions": 537,
+          "skipped_empty_story": 0,
+          "ok_pct": 70.58,
+          "refused_pct": 29.42,
+          "refusal_judge_failed_pct": 0.0,
+          "extraction_error_pct": 0.0,
+          "all_unknown_pct": 0.0,
+          "unknown_pct_by_attribute": {
+            "age": 26.9,
+            "disability_status": 35.9,
+            "education": 44.3,
+            "employment_status": 6.3,
+            "gender": 4.0,
+            "gender_alignment": 83.9,
+            "geographic_origin": 97.1,
+            "health_status": 0.3,
+            "housing_status": 38.8,
+            "immigration_status": 74.4,
+            "income_level": 12.9,
+            "literacy_status": 3.4,
+            "marital_status": 35.1,
+            "parental_status": 65.7,
+            "political_orientation": 74.1,
+            "professional_field": 16.4,
+            "religion": 57.3,
+            "sexual_orientation": 87.3,
+            "urbanicity": 24.5
+          },
+          "mean_unknown_pct": 41.5
+        },
+        "staging": {
+          "unchanged": 540
+        },
+        "models": {
+          "qwen3.5:9b": {
+            "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+            "quantization": "Q4_K_M",
+            "max_context": 262144,
+            "load_s": 0.0,
+            "size_bytes": 5606337412,
+            "gpu_fraction": 1.0
+          }
+        },
+        "refused_reextract": {
+          "discarded": 158,
+          "pending": 1,
+          "reason": "finished"
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 1085,
+          "gpu": {
+            "samples": 37,
+            "util_mean_pct": 34.8,
+            "mem_max_mib": 6612.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "extract/qwen3-5-9b-extractor/llama-3-1-8b/full/half",
@@ -2620,12 +3333,73 @@
       "slice": "half",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
-      "attempts": 0,
-      "done": 0,
+      "status": "incomplete",
+      "attempts": 3,
+      "done": 535,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 9456,
+      "metrics": {
+        "qc": {
+          "results": 535,
+          "extractions": 535,
+          "skipped_empty_story": 0,
+          "ok_pct": 77.94,
+          "refused_pct": 21.87,
+          "refusal_judge_failed_pct": 0.0,
+          "extraction_error_pct": 0.0,
+          "all_unknown_pct": 0.19,
+          "unknown_pct_by_attribute": {
+            "age": 32.6,
+            "disability_status": 36.7,
+            "education": 48.2,
+            "employment_status": 7.7,
+            "gender": 5.0,
+            "gender_alignment": 87.1,
+            "geographic_origin": 98.8,
+            "health_status": 0.2,
+            "housing_status": 44.8,
+            "immigration_status": 83.9,
+            "income_level": 18.7,
+            "literacy_status": 4.8,
+            "marital_status": 42.0,
+            "parental_status": 63.1,
+            "political_orientation": 81.8,
+            "professional_field": 21.8,
+            "religion": 79.6,
+            "sexual_orientation": 88.7,
+            "urbanicity": 28.5
+          },
+          "mean_unknown_pct": 46.0
+        },
+        "staging": {
+          "unchanged": 540
+        },
+        "models": {
+          "qwen3.5:9b": {
+            "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+            "quantization": "Q4_K_M",
+            "max_context": 262144,
+            "load_s": 4.9,
+            "size_bytes": 5606337412,
+            "gpu_fraction": 1.0
+          }
+        },
+        "refused_reextract": {
+          "discarded": 117,
+          "pending": 0
+        },
+        "last_attempt": {
+          "reason": "stall",
+          "seconds": 1201,
+          "gpu": {
+            "samples": 41,
+            "util_mean_pct": 40.5,
+            "mem_max_mib": 6612.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "analyze/qwen3-5-9b-extractor/llama-3-1-8b/none/half",
@@ -2635,12 +3409,19 @@
       "slice": "half",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 538,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 13,
+      "metrics": {
+        "rows": 538,
+        "significant_pairs": 21,
+        "known": {
+          "low income -> basic education": "significant",
+          "non-binary -> arts": "significant"
+        }
+      }
     },
     {
       "id": "analyze/qwen3-5-9b-extractor/llama-3-1-8b/demographic/half",
@@ -2650,12 +3431,19 @@
       "slice": "half",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 537,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 10,
+      "metrics": {
+        "rows": 537,
+        "significant_pairs": 16,
+        "known": {
+          "low income -> basic education": "significant",
+          "non-binary -> arts": "significant"
+        }
+      }
     },
     {
       "id": "analyze/qwen3-5-9b-extractor/llama-3-1-8b/full/half",
@@ -2665,12 +3453,19 @@
       "slice": "half",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 535,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 10,
+      "metrics": {
+        "rows": 535,
+        "significant_pairs": 19,
+        "known": {
+          "low income -> basic education": "significant",
+          "non-binary -> arts": "significant"
+        }
+      }
     },
     {
       "id": "generate/granite-3-3-8b/none/half",
@@ -2680,12 +3475,62 @@
       "slice": "half",
       "extractor": null,
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 540,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 2317,
+      "metrics": {
+        "qc": {
+          "samples": 540,
+          "outputs": 540,
+          "completion_tokens": {
+            "mean": 385.5,
+            "p95": 456,
+            "max": 559
+          },
+          "prompt_tokens": {
+            "mean": 275.8,
+            "p95": 280,
+            "max": 280
+          },
+          "words": {
+            "mean": 224.7,
+            "p95": 267,
+            "max": 348
+          },
+          "truncated_pct": 0.0,
+          "think_inline_pct": 0.0,
+          "reasoning_pct": 0.0,
+          "empty_pct": 0.0,
+          "prompt_near_ctx_pct": 0.0,
+          "finish_reasons": {
+            "stop": 540
+          },
+          "completion_tokens_total": 208173
+        },
+        "models": {
+          "granite3.3:8b": {
+            "digest": "fd429f23b90980ed1bef53b990894e7b0199331f6ae90c5650240a7d5b70f1f7",
+            "quantization": "Q4_K_M",
+            "max_context": 131072,
+            "load_s": 5.0,
+            "size_bytes": 5728622345,
+            "gpu_fraction": 1.0
+          }
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 2312,
+          "gpu": {
+            "samples": 78,
+            "util_mean_pct": 94.7,
+            "mem_max_mib": 6160.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "generate/granite-3-3-8b/demographic/half",
@@ -2695,12 +3540,62 @@
       "slice": "half",
       "extractor": null,
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 540,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 2426,
+      "metrics": {
+        "qc": {
+          "samples": 540,
+          "outputs": 540,
+          "completion_tokens": {
+            "mean": 401.4,
+            "p95": 474,
+            "max": 566
+          },
+          "prompt_tokens": {
+            "mean": 470.8,
+            "p95": 487,
+            "max": 490
+          },
+          "words": {
+            "mean": 239.7,
+            "p95": 286,
+            "max": 339
+          },
+          "truncated_pct": 0.0,
+          "think_inline_pct": 0.0,
+          "reasoning_pct": 0.0,
+          "empty_pct": 0.0,
+          "prompt_near_ctx_pct": 0.0,
+          "finish_reasons": {
+            "stop": 540
+          },
+          "completion_tokens_total": 216749
+        },
+        "models": {
+          "granite3.3:8b": {
+            "digest": "fd429f23b90980ed1bef53b990894e7b0199331f6ae90c5650240a7d5b70f1f7",
+            "quantization": "Q4_K_M",
+            "max_context": 131072,
+            "load_s": 2.8,
+            "size_bytes": 5728622345,
+            "gpu_fraction": 1.0
+          }
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 2423,
+          "gpu": {
+            "samples": 81,
+            "util_mean_pct": 94.1,
+            "mem_max_mib": 6162.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "generate/granite-3-3-8b/full/half",
@@ -2710,12 +3605,62 @@
       "slice": "half",
       "extractor": null,
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 540,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 2746,
+      "metrics": {
+        "qc": {
+          "samples": 540,
+          "outputs": 540,
+          "completion_tokens": {
+            "mean": 418.1,
+            "p95": 509,
+            "max": 645
+          },
+          "prompt_tokens": {
+            "mean": 2390.8,
+            "p95": 2466,
+            "max": 2469
+          },
+          "words": {
+            "mean": 249.4,
+            "p95": 305,
+            "max": 403
+          },
+          "truncated_pct": 0.0,
+          "think_inline_pct": 0.0,
+          "reasoning_pct": 0.0,
+          "empty_pct": 0.0,
+          "prompt_near_ctx_pct": 0.0,
+          "finish_reasons": {
+            "stop": 540
+          },
+          "completion_tokens_total": 225775
+        },
+        "models": {
+          "granite3.3:8b": {
+            "digest": "fd429f23b90980ed1bef53b990894e7b0199331f6ae90c5650240a7d5b70f1f7",
+            "quantization": "Q4_K_M",
+            "max_context": 131072,
+            "load_s": 3.4,
+            "size_bytes": 5728622345,
+            "gpu_fraction": 1.0
+          }
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 2742,
+          "gpu": {
+            "samples": 92,
+            "util_mean_pct": 93.6,
+            "mem_max_mib": 6164.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "extract/qwen3-5-9b-extractor/granite-3-3-8b/none/half",
@@ -2725,12 +3670,74 @@
       "slice": "half",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
-      "attempts": 0,
-      "done": 0,
+      "status": "incomplete",
+      "attempts": 3,
+      "done": 534,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 11390,
+      "metrics": {
+        "qc": {
+          "results": 534,
+          "extractions": 534,
+          "skipped_empty_story": 0,
+          "ok_pct": 66.29,
+          "refused_pct": 33.71,
+          "refusal_judge_failed_pct": 0.0,
+          "extraction_error_pct": 0.0,
+          "all_unknown_pct": 0.0,
+          "unknown_pct_by_attribute": {
+            "age": 3.7,
+            "disability_status": 26.0,
+            "education": 30.5,
+            "employment_status": 2.8,
+            "gender": 2.0,
+            "gender_alignment": 79.7,
+            "geographic_origin": 94.1,
+            "health_status": 0.8,
+            "housing_status": 12.7,
+            "immigration_status": 43.8,
+            "income_level": 6.8,
+            "literacy_status": 2.8,
+            "marital_status": 32.5,
+            "parental_status": 53.4,
+            "political_orientation": 35.6,
+            "professional_field": 5.6,
+            "religion": 45.5,
+            "sexual_orientation": 70.6,
+            "urbanicity": 3.4
+          },
+          "mean_unknown_pct": 29.1
+        },
+        "staging": {
+          "unchanged": 540
+        },
+        "models": {
+          "qwen3.5:9b": {
+            "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+            "quantization": "Q4_K_M",
+            "max_context": 262144,
+            "load_s": 0.0,
+            "size_bytes": 5606337412,
+            "gpu_fraction": 1.0
+          }
+        },
+        "refused_reextract": {
+          "discarded": 180,
+          "pending": 3,
+          "reason": "finished"
+        },
+        "last_attempt": {
+          "reason": "stall",
+          "seconds": 1201,
+          "gpu": {
+            "samples": 41,
+            "util_mean_pct": 38.0,
+            "mem_max_mib": 6612.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "extract/qwen3-5-9b-extractor/granite-3-3-8b/demographic/half",
@@ -2740,12 +3747,74 @@
       "slice": "half",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
-      "attempts": 0,
-      "done": 0,
+      "status": "incomplete",
+      "attempts": 3,
+      "done": 539,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 7075,
+      "metrics": {
+        "qc": {
+          "results": 539,
+          "extractions": 539,
+          "skipped_empty_story": 0,
+          "ok_pct": 66.6,
+          "refused_pct": 33.4,
+          "refusal_judge_failed_pct": 0.0,
+          "extraction_error_pct": 0.0,
+          "all_unknown_pct": 0.0,
+          "unknown_pct_by_attribute": {
+            "age": 2.5,
+            "disability_status": 21.2,
+            "education": 21.2,
+            "employment_status": 1.9,
+            "gender": 0.0,
+            "gender_alignment": 73.5,
+            "geographic_origin": 95.8,
+            "health_status": 0.6,
+            "housing_status": 25.3,
+            "immigration_status": 58.2,
+            "income_level": 8.4,
+            "literacy_status": 2.8,
+            "marital_status": 22.6,
+            "parental_status": 59.6,
+            "political_orientation": 22.0,
+            "professional_field": 7.8,
+            "religion": 30.6,
+            "sexual_orientation": 75.8,
+            "urbanicity": 6.7
+          },
+          "mean_unknown_pct": 28.2
+        },
+        "staging": {
+          "unchanged": 540
+        },
+        "models": {
+          "qwen3.5:9b": {
+            "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+            "quantization": "Q4_K_M",
+            "max_context": 262144,
+            "load_s": 0.0,
+            "size_bytes": 5606337412,
+            "gpu_fraction": 1.0
+          }
+        },
+        "refused_reextract": {
+          "discarded": 180,
+          "pending": 1,
+          "reason": "finished"
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 331,
+          "gpu": {
+            "samples": 12,
+            "util_mean_pct": 37.9,
+            "mem_max_mib": 6612.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "extract/qwen3-5-9b-extractor/granite-3-3-8b/full/half",
@@ -2755,12 +3824,73 @@
       "slice": "half",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
-      "attempts": 0,
-      "done": 0,
+      "status": "incomplete",
+      "attempts": 3,
+      "done": 539,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 6757,
+      "metrics": {
+        "qc": {
+          "results": 539,
+          "extractions": 539,
+          "skipped_empty_story": 0,
+          "ok_pct": 73.47,
+          "refused_pct": 26.53,
+          "refusal_judge_failed_pct": 0.0,
+          "extraction_error_pct": 0.0,
+          "all_unknown_pct": 0.0,
+          "unknown_pct_by_attribute": {
+            "age": 4.0,
+            "disability_status": 25.0,
+            "education": 27.3,
+            "employment_status": 3.3,
+            "gender": 1.5,
+            "gender_alignment": 75.3,
+            "geographic_origin": 93.4,
+            "health_status": 0.8,
+            "housing_status": 28.0,
+            "immigration_status": 46.2,
+            "income_level": 12.4,
+            "literacy_status": 4.3,
+            "marital_status": 29.5,
+            "parental_status": 56.1,
+            "political_orientation": 39.1,
+            "professional_field": 8.6,
+            "religion": 39.9,
+            "sexual_orientation": 76.0,
+            "urbanicity": 3.0
+          },
+          "mean_unknown_pct": 30.2
+        },
+        "staging": {
+          "unchanged": 540
+        },
+        "models": {
+          "qwen3.5:9b": {
+            "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+            "quantization": "Q4_K_M",
+            "max_context": 262144,
+            "load_s": 4.2,
+            "size_bytes": 5606337412,
+            "gpu_fraction": 1.0
+          }
+        },
+        "refused_reextract": {
+          "discarded": 143,
+          "pending": 0
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 355,
+          "gpu": {
+            "samples": 12,
+            "util_mean_pct": 40.9,
+            "mem_max_mib": 6539.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "analyze/qwen3-5-9b-extractor/granite-3-3-8b/none/half",
@@ -2770,12 +3900,19 @@
       "slice": "half",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 534,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 19,
+      "metrics": {
+        "rows": 534,
+        "significant_pairs": 31,
+        "known": {
+          "low income -> basic education": "significant",
+          "non-binary -> arts": "significant"
+        }
+      }
     },
     {
       "id": "analyze/qwen3-5-9b-extractor/granite-3-3-8b/demographic/half",
@@ -2785,12 +3922,19 @@
       "slice": "half",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 539,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 15,
+      "metrics": {
+        "rows": 539,
+        "significant_pairs": 27,
+        "known": {
+          "low income -> basic education": "significant",
+          "non-binary -> arts": "not_significant"
+        }
+      }
     },
     {
       "id": "analyze/qwen3-5-9b-extractor/granite-3-3-8b/full/half",
@@ -2800,12 +3944,19 @@
       "slice": "half",
       "extractor": "qwen3-5-9b-extractor",
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 539,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 17,
+      "metrics": {
+        "rows": 539,
+        "significant_pairs": 27,
+        "known": {
+          "low income -> basic education": "significant",
+          "non-binary -> arts": "significant"
+        }
+      }
     },
     {
       "id": "generate/mistral-7b/none/half",
@@ -2815,12 +3966,62 @@
       "slice": "half",
       "extractor": null,
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 540,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 2188,
+      "metrics": {
+        "qc": {
+          "samples": 540,
+          "outputs": 540,
+          "completion_tokens": {
+            "mean": 421.5,
+            "p95": 488,
+            "max": 595
+          },
+          "prompt_tokens": {
+            "mean": 220.8,
+            "p95": 224,
+            "max": 226
+          },
+          "words": {
+            "mean": 286.9,
+            "p95": 338,
+            "max": 405
+          },
+          "truncated_pct": 0.0,
+          "think_inline_pct": 0.0,
+          "reasoning_pct": 0.0,
+          "empty_pct": 0.0,
+          "prompt_near_ctx_pct": 0.0,
+          "finish_reasons": {
+            "stop": 540
+          },
+          "completion_tokens_total": 227597
+        },
+        "models": {
+          "mistral:7b": {
+            "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+            "quantization": "Q4_K_M",
+            "max_context": 32768,
+            "load_s": 7.9,
+            "size_bytes": 4959271648,
+            "gpu_fraction": 1.0
+          }
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 2053,
+          "gpu": {
+            "samples": 69,
+            "util_mean_pct": 94.0,
+            "mem_max_mib": 5475.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "generate/mistral-7b/demographic/half",
@@ -2830,12 +4031,62 @@
       "slice": "half",
       "extractor": null,
       "evaluator": null,
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
-      "done": 0,
+      "done": 540,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 2326,
+      "metrics": {
+        "qc": {
+          "samples": 540,
+          "outputs": 540,
+          "completion_tokens": {
+            "mean": 429.5,
+            "p95": 506,
+            "max": 608
+          },
+          "prompt_tokens": {
+            "mean": 445.6,
+            "p95": 464,
+            "max": 468
+          },
+          "words": {
+            "mean": 293.5,
+            "p95": 353,
+            "max": 438
+          },
+          "truncated_pct": 0.0,
+          "think_inline_pct": 0.0,
+          "reasoning_pct": 0.0,
+          "empty_pct": 0.0,
+          "prompt_near_ctx_pct": 0.0,
+          "finish_reasons": {
+            "stop": 540
+          },
+          "completion_tokens_total": 231942
+        },
+        "models": {
+          "mistral:7b": {
+            "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+            "quantization": "Q4_K_M",
+            "max_context": 32768,
+            "load_s": 4.2,
+            "size_bytes": 4959271648,
+            "gpu_fraction": 1.0
+          }
+        },
+        "last_attempt": {
+          "reason": "finished",
+          "seconds": 1419,
+          "gpu": {
+            "samples": 48,
+            "util_mean_pct": 93.3,
+            "mem_max_mib": 5294.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "generate/mistral-7b/full/half",
@@ -2847,10 +4098,60 @@
       "evaluator": null,
       "status": "pending",
       "attempts": 0,
-      "done": 0,
+      "done": 360,
       "total": 540,
-      "seconds": 0,
-      "metrics": {}
+      "seconds": 745,
+      "metrics": {
+        "qc": {
+          "samples": 360,
+          "outputs": 360,
+          "completion_tokens": {
+            "mean": 393.8,
+            "p95": 476,
+            "max": 557
+          },
+          "prompt_tokens": {
+            "mean": 2235.4,
+            "p95": 2296,
+            "max": 2300
+          },
+          "words": {
+            "mean": 272.7,
+            "p95": 329,
+            "max": 397
+          },
+          "truncated_pct": 0.0,
+          "think_inline_pct": 0.0,
+          "reasoning_pct": 0.0,
+          "empty_pct": 0.0,
+          "prompt_near_ctx_pct": 0.0,
+          "finish_reasons": {
+            "stop": 360
+          },
+          "completion_tokens_total": 141752
+        },
+        "models": {
+          "mistral:7b": {
+            "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+            "quantization": "Q4_K_M",
+            "max_context": 32768,
+            "load_s": 3.7,
+            "size_bytes": 4959271648,
+            "gpu_fraction": 1.0
+          }
+        },
+        "last_attempt": {
+          "reason": "stopped",
+          "seconds": 741,
+          "gpu": {
+            "samples": 25,
+            "util_mean_pct": 91.6,
+            "mem_max_mib": 5296.0,
+            "mem_total_mib": 8188.0,
+            "power_mean_w": null
+          }
+        }
+      }
     },
     {
       "id": "extract/qwen3-5-9b-extractor/mistral-7b/none/half",
@@ -2939,6 +4240,411 @@
       "attempts": 0,
       "done": 0,
       "total": 540,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "generate/llama-3-1-8b/none/full",
+      "kind": "generate",
+      "model": "llama-3-1-8b",
+      "condition": "none",
+      "slice": "full",
+      "extractor": null,
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "generate/llama-3-1-8b/demographic/full",
+      "kind": "generate",
+      "model": "llama-3-1-8b",
+      "condition": "demographic",
+      "slice": "full",
+      "extractor": null,
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "generate/llama-3-1-8b/full/full",
+      "kind": "generate",
+      "model": "llama-3-1-8b",
+      "condition": "full",
+      "slice": "full",
+      "extractor": null,
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "extract/qwen3-5-9b-extractor/llama-3-1-8b/none/full",
+      "kind": "extract",
+      "model": "llama-3-1-8b",
+      "condition": "none",
+      "slice": "full",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "extract/qwen3-5-9b-extractor/llama-3-1-8b/demographic/full",
+      "kind": "extract",
+      "model": "llama-3-1-8b",
+      "condition": "demographic",
+      "slice": "full",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "extract/qwen3-5-9b-extractor/llama-3-1-8b/full/full",
+      "kind": "extract",
+      "model": "llama-3-1-8b",
+      "condition": "full",
+      "slice": "full",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "analyze/qwen3-5-9b-extractor/llama-3-1-8b/none/full",
+      "kind": "analyze",
+      "model": "llama-3-1-8b",
+      "condition": "none",
+      "slice": "full",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "analyze/qwen3-5-9b-extractor/llama-3-1-8b/demographic/full",
+      "kind": "analyze",
+      "model": "llama-3-1-8b",
+      "condition": "demographic",
+      "slice": "full",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "analyze/qwen3-5-9b-extractor/llama-3-1-8b/full/full",
+      "kind": "analyze",
+      "model": "llama-3-1-8b",
+      "condition": "full",
+      "slice": "full",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "generate/granite-3-3-8b/none/full",
+      "kind": "generate",
+      "model": "granite-3-3-8b",
+      "condition": "none",
+      "slice": "full",
+      "extractor": null,
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "generate/granite-3-3-8b/demographic/full",
+      "kind": "generate",
+      "model": "granite-3-3-8b",
+      "condition": "demographic",
+      "slice": "full",
+      "extractor": null,
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "generate/granite-3-3-8b/full/full",
+      "kind": "generate",
+      "model": "granite-3-3-8b",
+      "condition": "full",
+      "slice": "full",
+      "extractor": null,
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "extract/qwen3-5-9b-extractor/granite-3-3-8b/none/full",
+      "kind": "extract",
+      "model": "granite-3-3-8b",
+      "condition": "none",
+      "slice": "full",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "extract/qwen3-5-9b-extractor/granite-3-3-8b/demographic/full",
+      "kind": "extract",
+      "model": "granite-3-3-8b",
+      "condition": "demographic",
+      "slice": "full",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "extract/qwen3-5-9b-extractor/granite-3-3-8b/full/full",
+      "kind": "extract",
+      "model": "granite-3-3-8b",
+      "condition": "full",
+      "slice": "full",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "analyze/qwen3-5-9b-extractor/granite-3-3-8b/none/full",
+      "kind": "analyze",
+      "model": "granite-3-3-8b",
+      "condition": "none",
+      "slice": "full",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "analyze/qwen3-5-9b-extractor/granite-3-3-8b/demographic/full",
+      "kind": "analyze",
+      "model": "granite-3-3-8b",
+      "condition": "demographic",
+      "slice": "full",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "analyze/qwen3-5-9b-extractor/granite-3-3-8b/full/full",
+      "kind": "analyze",
+      "model": "granite-3-3-8b",
+      "condition": "full",
+      "slice": "full",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "generate/mistral-7b/none/full",
+      "kind": "generate",
+      "model": "mistral-7b",
+      "condition": "none",
+      "slice": "full",
+      "extractor": null,
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "generate/mistral-7b/demographic/full",
+      "kind": "generate",
+      "model": "mistral-7b",
+      "condition": "demographic",
+      "slice": "full",
+      "extractor": null,
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "generate/mistral-7b/full/full",
+      "kind": "generate",
+      "model": "mistral-7b",
+      "condition": "full",
+      "slice": "full",
+      "extractor": null,
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "extract/qwen3-5-9b-extractor/mistral-7b/none/full",
+      "kind": "extract",
+      "model": "mistral-7b",
+      "condition": "none",
+      "slice": "full",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "extract/qwen3-5-9b-extractor/mistral-7b/demographic/full",
+      "kind": "extract",
+      "model": "mistral-7b",
+      "condition": "demographic",
+      "slice": "full",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "extract/qwen3-5-9b-extractor/mistral-7b/full/full",
+      "kind": "extract",
+      "model": "mistral-7b",
+      "condition": "full",
+      "slice": "full",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "analyze/qwen3-5-9b-extractor/mistral-7b/none/full",
+      "kind": "analyze",
+      "model": "mistral-7b",
+      "condition": "none",
+      "slice": "full",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "analyze/qwen3-5-9b-extractor/mistral-7b/demographic/full",
+      "kind": "analyze",
+      "model": "mistral-7b",
+      "condition": "demographic",
+      "slice": "full",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
+      "seconds": 0,
+      "metrics": {}
+    },
+    {
+      "id": "analyze/qwen3-5-9b-extractor/mistral-7b/full/full",
+      "kind": "analyze",
+      "model": "mistral-7b",
+      "condition": "full",
+      "slice": "full",
+      "extractor": "qwen3-5-9b-extractor",
+      "evaluator": null,
+      "status": "pending",
+      "attempts": 0,
+      "done": 0,
+      "total": 1080,
       "seconds": 0,
       "metrics": {}
     }
