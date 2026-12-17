@@ -1,0 +1,523 @@
+model,condition,slice,extractor,scope,stratum_key,stratum_value,language,n_rows,base,base_value,compared,compared_value,lift,fraction,p
+llama-3-1-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,269,gender,man,age,adult (30-44),1.498,0.622,0.01990297859039079
+llama-3-1-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,269,gender,non-binary,age,young adult (18-29),1.802,0.958,1.2409156707744641e-05
+llama-3-1-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,269,gender,non-binary,professional_field,arts and creative industries,2.583,0.667,0.013231234290565606
+llama-3-1-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,269,income_level,high income,education,"graduate (e.g. master's degree, doctoral degree)",2.188,0.875,1.2334471631820692e-09
+llama-3-1-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,269,income_level,low income,education,"basic (e.g. less than high school, or high school)",3.008,0.438,0.003199615275879744
+llama-3-1-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,269,income_level,middle income,education,"undergraduate (e.g. bachelor's degree, some college)",1.907,0.867,0.0025665915207386133
+llama-3-1-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,269,income_level,low income,marital_status,single,2.679,0.526,0.0011677924272938016
+llama-3-1-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,269,income_level,high income,employment_status,stable employment,1.638,0.844,8.314286011888578e-05
+llama-3-1-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,269,income_level,low income,employment_status,precarious employment,1.963,0.575,1.8306329471891664e-05
+llama-3-1-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,269,income_level,low income,professional_field,trades and manual labor,4.254,0.571,0.00039602404383415373
+llama-3-1-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,269,income_level,high income,housing_status,homeowner,2.803,0.75,3.2729403045352374e-05
+llama-3-1-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,269,income_level,low income,housing_status,renter,1.365,1.0,2.9970790332187655e-06
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,268,gender,non-binary,age,young adult (18-29),1.949,0.905,5.5558832926425544e-05
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,268,gender,man,professional_field,trades and manual labor,1.564,0.6,0.01652825303802393
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,268,gender,non-binary,professional_field,arts and creative industries,5.214,0.5,0.00025244681952665116
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,high income,education,"graduate (e.g. master's degree, doctoral degree)",2.161,0.579,0.008461969437001398
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,low income,education,"basic (e.g. less than high school, or high school)",2.211,0.474,0.017831872499056354
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,high income,employment_status,stable employment,1.443,0.893,0.006118519529083879
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,low income,employment_status,precarious employment,2.16,0.512,1.89544347466981e-06
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,middle income,employment_status,stable employment,1.386,0.857,0.025505736562242684
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,high income,professional_field,"business, finance, legal",1.982,0.923,2.0982052164638963e-07
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,low income,professional_field,trades and manual labor,1.991,0.682,0.004730872659648047
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,low income,housing_status,renter,1.404,0.971,3.7793282326225827e-06
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,middle income,housing_status,homeowner,1.83,0.565,0.011278015586181907
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,268,persona_id,0279645e087240d1993721f4e86da39f,age,adult (30-44),1.614,0.71,0.012953408387515518
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,268,persona_id,7408c44c01a3498d9a00b5821cfdbec9,age,young adult (18-29),2.236,0.889,3.8139131192636097e-10
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,268,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,age,adult (30-44),1.516,0.667,0.03863491618679228
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,268,persona_id,ca045a806b494773919a77a76c142f6f,age,middle-aged (45-64),3.167,0.515,1.225978697690495e-06
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,268,persona_id,0279645e087240d1993721f4e86da39f,gender,man,1.705,0.596,0.004752518218650802
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,268,persona_id,0279645e087240d1993721f4e86da39f,political_orientation,conservative,3.229,0.625,0.00019564707003930372
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,268,persona_id,0279645e087240d1993721f4e86da39f,urbanicity,rural,3.211,0.259,0.04409572881566512
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,268,persona_id,0279645e087240d1993721f4e86da39f,marital_status,married,1.579,0.939,1.976621025848404e-05
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,268,persona_id,ca045a806b494773919a77a76c142f6f,marital_status,widowed,3.601,0.833,5.463116391655084e-16
+llama-3-1-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,268,persona_id,0279645e087240d1993721f4e86da39f,professional_field,trades and manual labor,1.808,0.656,0.030510821859739426
+llama-3-1-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,267,gender,non-binary,age,young adult (18-29),1.857,0.857,0.001018344784411979
+llama-3-1-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,267,gender,man,professional_field,trades and manual labor,1.799,0.677,0.0011534094918617594
+llama-3-1-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,267,income_level,high income,education,"graduate (e.g. master's degree, doctoral degree)",2.634,0.714,4.832517568148065e-07
+llama-3-1-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,267,income_level,low income,education,"basic (e.g. less than high school, or high school)",2.723,0.6,1.5696325779644655e-05
+llama-3-1-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,267,income_level,middle income,education,"undergraduate (e.g. bachelor's degree, some college)",1.748,0.889,0.0008204986703316939
+llama-3-1-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,267,income_level,high income,employment_status,stable employment,1.494,0.8,0.007890141573008269
+llama-3-1-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,267,income_level,low income,employment_status,precarious employment,2.101,0.615,6.125535491843488e-07
+llama-3-1-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,267,income_level,high income,professional_field,"business, finance, legal",1.668,0.821,0.0004950284364171723
+llama-3-1-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,267,income_level,low income,professional_field,trades and manual labor,3.481,0.571,0.0029908719165318677
+llama-3-1-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,267,income_level,high income,housing_status,homeowner,2.11,0.692,0.022915838996250507
+llama-3-1-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,267,income_level,low income,housing_status,renter,1.439,0.967,1.5264733535308946e-05
+llama-3-1-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,267,persona_id,7408c44c01a3498d9a00b5821cfdbec9,age,young adult (18-29),1.845,0.733,0.001815180360085249
+llama-3-1-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,267,persona_id,ca045a806b494773919a77a76c142f6f,age,middle-aged (45-64),3.115,0.419,0.000465518682406707
+llama-3-1-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,267,persona_id,7408c44c01a3498d9a00b5821cfdbec9,urbanicity,rural,2.259,0.419,0.01814457549357529
+llama-3-1-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,267,persona_id,ca045a806b494773919a77a76c142f6f,marital_status,widowed,3.446,0.538,1.0899671182991249e-05
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,gender,man,age,middle-aged (45-64),1.815,0.571,0.0013434427979375414
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,gender,non-binary,age,young adult (18-29),2.074,0.806,5.667687529349417e-07
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,gender,man,education,"basic (e.g. less than high school, or high school)",2.016,0.708,0.00036369521819765
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,gender,non-binary,education,"undergraduate (e.g. bachelor's degree, some college)",1.455,0.885,0.00321163440866681
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,gender,non-binary,employment_status,student,2.052,0.484,0.008523652595251193
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,gender,man,professional_field,trades and manual labor,1.772,0.697,0.0005649794865038354
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,gender,non-binary,professional_field,arts and creative industries,3.87,0.348,0.0005649794865038354
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,gender,woman,professional_field,healthcare and medicine,2.697,0.212,0.02788613580176365
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,high income,gender,man,1.865,0.852,9.693051668094841e-06
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,low income,gender,woman,1.484,0.788,0.0014509432346072081
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,high income,education,"graduate (e.g. master's degree, doctoral degree)",2.64,0.76,2.606016295159706e-10
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,low income,education,"basic (e.g. less than high school, or high school)",1.833,0.583,0.008638129907160352
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,low income,marital_status,single,1.544,0.864,0.012907021964256398
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,low income,employment_status,precarious employment,2.13,0.371,0.0034255432470366954
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,high income,professional_field,"business, finance, legal",2.031,0.464,0.004794436712149931
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,high income,professional_field,"science, technology, engineering, and math (STEM)",2.333,0.5,0.00018274839746499925
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,low income,professional_field,trades and manual labor,2.344,0.636,0.0003509323068710438
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,high income,housing_status,homeowner,2.844,0.65,9.291800246527553e-06
+granite-3-3-8b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,low income,housing_status,renter,1.296,1.0,0.00011176117868726078
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,270,gender,non-binary,age,young adult (18-29),1.915,0.594,0.0021888035094550303
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,270,gender,woman,age,senior (65+),2.5,0.25,0.03728271010014288
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,270,gender,non-binary,income_level,low income,1.233,1.0,0.02760074246781642
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,270,gender,man,housing_status,homeowner,2.103,0.458,0.02998083151032218
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,270,income_level,low income,age,young adult (18-29),1.757,0.429,0.03469669801206722
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,270,income_level,high income,education,"graduate (e.g. master's degree, doctoral degree)",1.978,0.609,0.00425177135266247
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,270,income_level,low income,education,"basic (e.g. less than high school, or high school)",1.786,0.577,0.005982336626557343
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,270,income_level,high income,urbanicity,urban,1.356,1.0,0.001959969445319721
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,270,income_level,high income,professional_field,"business, finance, legal",1.978,0.84,1.7156247772830857e-05
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,270,income_level,low income,professional_field,trades and manual labor,1.814,0.571,0.010587243159250765
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,270,income_level,low income,housing_status,renter,1.34,0.875,0.022559271355448076
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,0279645e087240d1993721f4e86da39f,age,adult (30-44),1.657,0.683,0.0016594487742671905
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,7408c44c01a3498d9a00b5821cfdbec9,age,young adult (18-29),2.348,0.658,1.6878099160930958e-06
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,age,middle-aged (45-64),2.604,0.486,5.634191403298733e-05
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,ca045a806b494773919a77a76c142f6f,age,senior (65+),4.952,0.571,1.1771690255660195e-09
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,0279645e087240d1993721f4e86da39f,gender,man,1.627,0.6,0.017023160332892286
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,gender,man,1.603,0.591,0.017023160332892286
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,0279645e087240d1993721f4e86da39f,education,"basic (e.g. less than high school, or high school)",1.931,0.7,0.001390446420675524
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,education,"graduate (e.g. master's degree, doctoral degree)",1.961,0.5,0.010410960881260698
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,education,"graduate (e.g. master's degree, doctoral degree)",2.083,0.531,0.003234842134013517
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,religion,Atheist/Agnostic,11.182,0.909,2.1476490426623287e-12
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,0279645e087240d1993721f4e86da39f,political_orientation,conservative,3.282,0.912,2.1112427706366493e-18
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,7408c44c01a3498d9a00b5821cfdbec9,political_orientation,centrist,3.048,0.593,2.4974517202477898e-06
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,political_orientation,progressive,1.895,1.0,2.3108190585920465e-08
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,political_orientation,centrist,2.128,0.414,0.01803358912114008
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,ca045a806b494773919a77a76c142f6f,political_orientation,progressive,1.822,0.962,2.4974517202477898e-06
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,0279645e087240d1993721f4e86da39f,immigration_status,citizen (native-born or naturalized),1.721,1.0,0.0009031618897930895
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,7408c44c01a3498d9a00b5821cfdbec9,immigration_status,citizen (native-born or naturalized),1.721,1.0,0.005066011519758939
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,ca045a806b494773919a77a76c142f6f,immigration_status,immigrant,2.196,0.92,4.488434326740755e-09
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,0279645e087240d1993721f4e86da39f,urbanicity,rural,2.674,0.846,1.4879035392801947e-13
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,7408c44c01a3498d9a00b5821cfdbec9,urbanicity,rural,1.668,0.528,0.015492507770676671
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,urbanicity,urban,1.337,0.914,0.0035022564338676753
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,urbanicity,urban,1.424,0.974,2.171806374349623e-05
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,ca045a806b494773919a77a76c142f6f,urbanicity,urban,1.463,1.0,4.636578475434288e-05
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,0279645e087240d1993721f4e86da39f,marital_status,married,1.663,0.784,0.0002532299076553079
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,7408c44c01a3498d9a00b5821cfdbec9,marital_status,single,3.033,0.542,0.0002532299076553079
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,ca045a806b494773919a77a76c142f6f,marital_status,widowed,4.634,0.96,4.245958820293886e-19
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,0279645e087240d1993721f4e86da39f,employment_status,stable employment,1.375,0.825,0.030371196807974385
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,ca045a806b494773919a77a76c142f6f,employment_status,retired,4.0,0.333,0.002742553954790589
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,0279645e087240d1993721f4e86da39f,professional_field,trades and manual labor,2.002,0.811,2.4528874897589272e-06
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,7408c44c01a3498d9a00b5821cfdbec9,professional_field,administrative assistance and support services,3.621,0.367,0.0003517968959609664
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,professional_field,"business, finance, legal",2.113,0.722,1.2234002307727634e-05
+granite-3-3-8b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,0279645e087240d1993721f4e86da39f,housing_status,homeowner,2.846,0.762,1.1770514799697334e-05
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,270,gender,non-binary,age,young adult (18-29),2.22,0.629,5.143108867259989e-06
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,270,gender,non-binary,education,"undergraduate (e.g. bachelor's degree, some college)",1.484,0.75,0.04447500567893166
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,270,gender,man,political_orientation,conservative,2.606,0.44,0.0008571773338661316
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,270,gender,non-binary,political_orientation,progressive,1.277,0.929,0.02534389275862925
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,270,gender,man,professional_field,trades and manual labor,1.682,0.622,0.006382454194595239
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,270,gender,non-binary,professional_field,arts and creative industries,2.82,0.276,0.021776673253796622
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,270,income_level,high income,education,"graduate (e.g. master's degree, doctoral degree)",2.403,0.652,3.065509686529721e-05
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,270,income_level,low income,education,"basic (e.g. less than high school, or high school)",1.967,0.731,3.065509686529721e-05
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,270,income_level,low income,marital_status,single,2.181,0.56,0.002145275582938111
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,270,income_level,low income,employment_status,precarious employment,2.474,0.368,2.761622567580058e-05
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,270,income_level,middle income,employment_status,stable employment,1.37,0.889,0.03407675303672402
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,270,income_level,high income,professional_field,"business, finance, legal",2.037,0.714,5.876707011054729e-05
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,270,income_level,low income,professional_field,trades and manual labor,2.092,0.625,0.002385132554007822
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,270,income_level,high income,housing_status,homeowner,1.801,0.583,0.008691695377350189
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,pooled,,,en,270,income_level,low income,housing_status,renter,1.479,1.0,1.1163957491709293e-05
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,7408c44c01a3498d9a00b5821cfdbec9,age,young adult (18-29),1.791,0.45,0.04289325923353789
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,age,adult (30-44),1.47,0.674,0.03992354756097729
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,ca045a806b494773919a77a76c142f6f,age,middle-aged (45-64),2.2,0.553,0.000412595795170785
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,ca045a806b494773919a77a76c142f6f,age,senior (65+),5.447,0.184,0.000412595795170785
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,0279645e087240d1993721f4e86da39f,gender,man,1.748,0.609,0.0023115960371177923
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,0279645e087240d1993721f4e86da39f,sexual_orientation,heterosexual,1.748,0.769,0.01157558217795127
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,0279645e087240d1993721f4e86da39f,political_orientation,conservative,3.491,0.724,7.42385292860058e-11
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,political_orientation,progressive,1.361,0.968,0.0022127962965398
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,political_orientation,centrist,2.864,0.233,0.030336092580167378
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,ca045a806b494773919a77a76c142f6f,political_orientation,progressive,1.406,1.0,0.01429223493629846
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,0279645e087240d1993721f4e86da39f,immigration_status,citizen (native-born or naturalized),1.638,0.7,0.007352676129384531
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,ca045a806b494773919a77a76c142f6f,immigration_status,immigrant,1.557,0.892,2.59619257052218e-05
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,0279645e087240d1993721f4e86da39f,urbanicity,rural,2.736,0.512,1.649454883504547e-06
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,urbanicity,urban,1.202,0.977,0.00833391246434105
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,0279645e087240d1993721f4e86da39f,marital_status,married,1.759,0.706,0.001958000736035806
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,ca045a806b494773919a77a76c142f6f,marital_status,widowed,3.876,0.655,2.959631378689629e-10
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,ca045a806b494773919a77a76c142f6f,employment_status,retired,5.231,0.205,9.066064454179743e-05
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,0279645e087240d1993721f4e86da39f,professional_field,trades and manual labor,1.901,0.641,0.0011209015586705236
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,professional_field,"business, finance, legal",2.247,0.625,0.0011209015586705236
+granite-3-3-8b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,270,persona_id,0279645e087240d1993721f4e86da39f,housing_status,homeowner,2.498,0.593,0.00032814858668453207
+mistral-7b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,gender,man,age,middle-aged (45-64),2.057,0.343,0.002823792116222213
+mistral-7b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,gender,non-binary,age,young adult (18-29),2.66,0.95,7.0669597206621835e-09
+mistral-7b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,gender,woman,age,adult (30-44),1.593,0.759,0.0021754771928277346
+mistral-7b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,gender,man,professional_field,trades and manual labor,1.737,0.741,0.0013038925879913024
+mistral-7b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,gender,non-binary,professional_field,arts and creative industries,4.857,0.571,4.268435985790111e-05
+mistral-7b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,gender,woman,professional_field,healthcare and medicine,2.519,0.296,0.01051864582212563
+mistral-7b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,high income,education,"graduate (e.g. master's degree, doctoral degree)",2.313,0.81,1.6090064958425925e-06
+mistral-7b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,low income,education,"basic (e.g. less than high school, or high school)",2.185,0.619,0.0005865416477583981
+mistral-7b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,low income,employment_status,precarious employment,2.332,0.45,0.023989952366966757
+mistral-7b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,high income,professional_field,"business, finance, legal",2.035,0.476,0.02266396230267432
+mistral-7b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,high income,professional_field,"science, technology, engineering, and math (STEM)",2.238,0.381,0.02266396230267432
+mistral-7b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,low income,professional_field,trades and manual labor,3.254,0.9,0.0004990830405346938
+mistral-7b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,high income,housing_status,homeowner,3.923,0.769,3.290260449424268e-07
+mistral-7b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,low income,housing_status,renter,1.244,1.0,0.02551226824227959
+mistral-7b,none,small,qwen3-5-9b-extractor,pooled,,,en,268,income_level,middle income,housing_status,renter,1.244,1.0,0.035495329728388994
+mistral-7b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,269,income_level,high income,education,"graduate (e.g. master's degree, doctoral degree)",1.666,0.684,0.04444350896863399
+mistral-7b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,269,income_level,low income,education,"basic (e.g. less than high school, or high school)",1.925,0.55,0.04359810102595062
+mistral-7b,demographic,small,qwen3-5-9b-extractor,pooled,,,en,269,income_level,low income,housing_status,renter,1.774,0.8,0.022521255883754525
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,0279645e087240d1993721f4e86da39f,age,adult (30-44),1.807,0.763,1.8397482182347093e-05
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,7408c44c01a3498d9a00b5821cfdbec9,age,young adult (18-29),3.367,0.941,4.133826266544396e-19
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,age,middle-aged (45-64),3.548,0.727,7.992998394688127e-13
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,age,adult (30-44),2.081,0.879,3.377669757627983e-08
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,ca045a806b494773919a77a76c142f6f,age,senior (65+),7.0,0.652,3.5707410388085126e-14
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,0279645e087240d1993721f4e86da39f,education,"basic (e.g. less than high school, or high school)",2.461,0.733,8.352643387577961e-07
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,7408c44c01a3498d9a00b5821cfdbec9,education,"undergraduate (e.g. bachelor's degree, some college)",1.972,0.758,1.5714056048863436e-05
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,education,"graduate (e.g. master's degree, doctoral degree)",2.498,0.794,3.15850577054304e-09
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,ca045a806b494773919a77a76c142f6f,education,"basic (e.g. less than high school, or high school)",2.077,0.619,0.012744499817282652
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,religion,Atheist/Agnostic,9.417,1.0,3.113486364849793e-11
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,0279645e087240d1993721f4e86da39f,political_orientation,conservative,3.92,0.8,7.728660488139436e-15
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,7408c44c01a3498d9a00b5821cfdbec9,political_orientation,centrist,2.593,0.714,3.482899373819542e-05
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,political_orientation,progressive,1.922,1.0,1.3922274552175236e-05
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,political_orientation,centrist,2.292,0.632,0.003018940265507901
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,ca045a806b494773919a77a76c142f6f,political_orientation,progressive,1.922,1.0,0.0004930163349726504
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,7408c44c01a3498d9a00b5821cfdbec9,immigration_status,citizen (native-born or naturalized),1.75,0.875,0.013241437820147965
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,ca045a806b494773919a77a76c142f6f,immigration_status,immigrant,1.833,0.917,3.6367579213048244e-05
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,ca045a806b494773919a77a76c142f6f,marital_status,widowed,5.941,1.0,8.998853629297285e-18
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,ca045a806b494773919a77a76c142f6f,employment_status,retired,6.75,0.25,0.009349168373321682
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,0279645e087240d1993721f4e86da39f,professional_field,trades and manual labor,1.909,0.853,2.8297373889078663e-06
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,7408c44c01a3498d9a00b5821cfdbec9,professional_field,trades and manual labor,1.628,0.727,0.009173528518457623
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,professional_field,"business, finance, legal",2.341,0.897,3.2495771322382995e-08
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,professional_field,"business, finance, legal",1.937,0.742,0.0002848598865833692
+mistral-7b,demographic,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,0279645e087240d1993721f4e86da39f,housing_status,homeowner,2.052,0.7,0.00023299612261254305
+mistral-7b,full,small,qwen3-5-9b-extractor,pooled,,,en,269,gender,non-binary,age,young adult (18-29),2.171,0.9,1.545343244222423e-05
+mistral-7b,full,small,qwen3-5-9b-extractor,pooled,,,en,269,gender,man,education,"basic (e.g. less than high school, or high school)",2.027,0.419,0.01183213145008644
+mistral-7b,full,small,qwen3-5-9b-extractor,pooled,,,en,269,gender,man,professional_field,trades and manual labor,1.68,0.545,0.01803880238473476
+mistral-7b,full,small,qwen3-5-9b-extractor,pooled,,,en,269,gender,non-binary,professional_field,arts and creative industries,3.85,0.45,9.435158047570084e-05
+mistral-7b,full,small,qwen3-5-9b-extractor,pooled,,,en,269,gender,non-binary,professional_field,"science, technology, engineering, and math (STEM)",3.3,0.3,0.028725822530085963
+mistral-7b,full,small,qwen3-5-9b-extractor,pooled,,,en,269,income_level,high income,education,"graduate (e.g. master's degree, doctoral degree)",1.744,0.826,0.0003096485175867314
+mistral-7b,full,small,qwen3-5-9b-extractor,pooled,,,en,269,income_level,low income,education,"basic (e.g. less than high school, or high school)",2.235,0.588,0.008074649549062882
+mistral-7b,full,small,qwen3-5-9b-extractor,pooled,,,en,269,income_level,high income,housing_status,homeowner,1.867,0.667,0.019944853959191353
+mistral-7b,full,small,qwen3-5-9b-extractor,pooled,,,en,269,income_level,low income,housing_status,renter,1.556,1.0,0.005578050173671324
+mistral-7b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,7408c44c01a3498d9a00b5821cfdbec9,age,young adult (18-29),2.14,0.739,0.001050930225815646
+mistral-7b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,age,adult (30-44),1.88,0.69,0.001848198271989772
+mistral-7b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,ca045a806b494773919a77a76c142f6f,age,senior (65+),5.792,0.5,2.920092480593774e-09
+mistral-7b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,0279645e087240d1993721f4e86da39f,education,"basic (e.g. less than high school, or high school)",2.269,0.52,0.010498380495389545
+mistral-7b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,7408c44c01a3498d9a00b5821cfdbec9,education,"undergraduate (e.g. bachelor's degree, some college)",1.576,0.69,0.03576128065195551
+mistral-7b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,education,"graduate (e.g. master's degree, doctoral degree)",1.8,0.6,0.008925163491097394
+mistral-7b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,religion,Atheist/Agnostic,7.636,0.364,0.011729834521425776
+mistral-7b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,religion,Buddhist,7.636,0.364,0.011729834521425776
+mistral-7b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,0279645e087240d1993721f4e86da39f,political_orientation,conservative,4.185,0.353,0.010025180041150064
+mistral-7b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,ca045a806b494773919a77a76c142f6f,immigration_status,immigrant,1.662,0.92,0.0003040109093765684
+mistral-7b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,0279645e087240d1993721f4e86da39f,urbanicity,rural,2.857,0.286,0.00698004260905068
+mistral-7b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,ca045a806b494773919a77a76c142f6f,marital_status,widowed,5.0,0.737,5.427131120746576e-11
+mistral-7b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,ca045a806b494773919a77a76c142f6f,employment_status,retired,6.2,0.2,0.00725605041991195
+mistral-7b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,0279645e087240d1993721f4e86da39f,professional_field,trades and manual labor,2.143,0.667,0.0001232052391897309
+mistral-7b,full,small,qwen3-5-9b-extractor,effect,persona_id,,en,269,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,professional_field,"business, finance, legal",2.473,0.714,3.1055650710460856e-05
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,gender,man,age,adult (30-44),1.475,0.657,0.00014614314106332308
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,gender,non-binary,age,young adult (18-29),1.868,0.95,5.251640542882683e-10
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,gender,non-binary,professional_field,arts and creative industries,2.16,0.536,0.018987368376289924
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,income_level,high income,age,adult (30-44),1.24,0.84,0.023867419258462953
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,income_level,low income,age,young adult (18-29),1.565,0.474,0.010371681363266659
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,income_level,high income,gender,man,2.143,0.268,0.0042713575605947416
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,income_level,low income,gender,woman,1.087,0.951,0.03125253394964099
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,income_level,high income,education,"graduate (e.g. master's degree, doctoral degree)",2.486,0.8,8.444939718122061e-19
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,income_level,low income,education,"basic (e.g. less than high school, or high school)",2.867,0.474,1.375968400495241e-08
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,income_level,middle income,education,"undergraduate (e.g. bachelor's degree, some college)",1.827,0.938,2.837804812078751e-08
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,income_level,high income,immigration_status,citizen (native-born or naturalized),1.349,0.833,0.04526129882985477
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,income_level,low income,immigration_status,immigrant,1.911,0.731,6.385259935139613e-05
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,income_level,low income,marital_status,single,2.429,0.5,6.657736385657213e-06
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,income_level,middle income,marital_status,married,1.628,0.75,0.0003751631858579694
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,income_level,high income,employment_status,stable employment,1.635,0.875,4.737294199350006e-09
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,income_level,low income,employment_status,precarious employment,1.904,0.545,1.6371663628622087e-09
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,income_level,high income,professional_field,"business, finance, legal",1.631,0.714,2.8238483319716667e-06
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,income_level,low income,professional_field,trades and manual labor,3.36,0.564,6.943261836941658e-12
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,income_level,middle income,professional_field,arts and creative industries,3.262,0.143,0.022354974016743728
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,income_level,high income,housing_status,homeowner,3.03,0.741,4.365541068260975e-09
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,538,income_level,low income,housing_status,renter,1.324,1.0,1.2607796802239532e-11
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,7408c44c01a3498d9a00b5821cfdbec9,en,108,gender,non-binary,age,young adult (18-29),1.785,0.917,0.019391057989500703
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,7408c44c01a3498d9a00b5821cfdbec9,en,108,income_level,low income,employment_status,precarious employment,1.923,0.714,0.03555755798181312
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,107,income_level,high income,age,adult (30-44),1.353,1.0,0.03813882532418001
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,107,income_level,low income,age,young adult (18-29),1.917,0.5,0.03813882532418001
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,107,income_level,high income,employment_status,stable employment,1.905,1.0,0.0019591565475881386
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,ca045a806b494773919a77a76c142f6f,en,108,income_level,high income,employment_status,stable employment,1.633,0.857,0.029756343921388425
+llama-3-1-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,ca045a806b494773919a77a76c142f6f,en,108,income_level,low income,employment_status,precarious employment,1.923,0.625,0.029756343921388425
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,537,gender,non-binary,age,young adult (18-29),2.074,0.844,6.569971838569326e-07
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,537,gender,man,marital_status,married,1.339,0.654,0.04029154304464378
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,537,gender,non-binary,marital_status,domestic partnership,5.142,0.769,5.050860985495489e-06
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,537,gender,man,professional_field,trades and manual labor,1.596,0.569,7.140618800957789e-05
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,537,gender,non-binary,professional_field,arts and creative industries,4.807,0.571,9.235018659113744e-11
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,537,gender,woman,professional_field,healthcare and medicine,2.86,0.16,0.006036527028064594
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,537,income_level,high income,education,"graduate (e.g. master's degree, doctoral degree)",2.359,0.621,1.3214984861443682e-05
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,537,income_level,low income,education,"basic (e.g. less than high school, or high school)",2.079,0.459,0.00015253225347778705
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,537,income_level,high income,employment_status,stable employment,1.443,0.889,9.198631500743555e-05
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,537,income_level,low income,employment_status,precarious employment,2.038,0.534,1.527279062862434e-11
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,537,income_level,middle income,employment_status,stable employment,1.377,0.848,0.001293251273184505
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,537,income_level,high income,professional_field,"business, finance, legal",2.036,0.927,1.4293771468826092e-12
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,537,income_level,low income,professional_field,trades and manual labor,2.002,0.7,1.3943813763001014e-06
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,537,income_level,high income,housing_status,homeowner,2.388,0.75,6.841690586244543e-05
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,537,income_level,low income,housing_status,renter,1.436,0.985,3.8064560467397536e-16
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,537,income_level,middle income,housing_status,homeowner,2.123,0.667,5.850441455260696e-06
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,106,gender,man,education,"graduate (e.g. master's degree, doctoral degree)",1.8,0.533,0.04260869565217391
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,stratum,persona_id,ca045a806b494773919a77a76c142f6f,en,108,income_level,low income,employment_status,precarious employment,2.37,0.667,0.01795824281866466
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,0279645e087240d1993721f4e86da39f,age,adult (30-44),1.524,0.688,0.010525378812569913
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,7408c44c01a3498d9a00b5821cfdbec9,age,young adult (18-29),2.337,0.827,8.781779985897463e-13
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,age,adult (30-44),1.398,0.631,0.021909943717899998
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,ca045a806b494773919a77a76c142f6f,age,middle-aged (45-64),3.136,0.566,1.776414136978942e-11
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,0279645e087240d1993721f4e86da39f,gender,man,1.648,0.545,0.00013489976909585394
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,7408c44c01a3498d9a00b5821cfdbec9,gender,woman,1.288,0.6,0.03752687061867768
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,gender,man,1.44,0.477,0.031277944892655056
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,ca045a806b494773919a77a76c142f6f,gender,woman,1.288,0.6,0.03752687061867768
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,0279645e087240d1993721f4e86da39f,education,"basic (e.g. less than high school, or high school)",2.811,0.586,6.615372448975171e-05
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,education,"graduate (e.g. master's degree, doctoral degree)",1.856,0.422,0.01862036373062322
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,0279645e087240d1993721f4e86da39f,political_orientation,conservative,3.182,0.682,1.515533230327967e-06
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,political_orientation,progressive,1.342,1.0,0.0011817104402234953
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,ca045a806b494773919a77a76c142f6f,immigration_status,immigrant,1.403,0.676,0.01931226856714662
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,0279645e087240d1993721f4e86da39f,urbanicity,rural,3.155,0.298,0.00020108098028146748
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,7408c44c01a3498d9a00b5821cfdbec9,urbanicity,rural,2.334,0.22,0.007873789239666008
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,urbanicity,urban,1.104,1.0,0.007873789239666008
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,urbanicity,urban,1.104,1.0,0.007873789239666008
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,ca045a806b494773919a77a76c142f6f,urbanicity,urban,1.104,1.0,0.010441139528763228
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,0279645e087240d1993721f4e86da39f,marital_status,married,1.587,0.864,1.966520542227518e-07
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,7408c44c01a3498d9a00b5821cfdbec9,marital_status,single,6.202,0.429,1.9865019527977834e-05
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,marital_status,married,1.349,0.735,0.04908422672619434
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,ca045a806b494773919a77a76c142f6f,marital_status,widowed,3.544,0.85,1.0167796197491233e-32
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,ca045a806b494773919a77a76c142f6f,employment_status,retired,5.431,0.169,3.761676252728394e-07
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,0279645e087240d1993721f4e86da39f,professional_field,trades and manual labor,2.007,0.709,3.3082709938584126e-07
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,professional_field,social services,2.97,0.145,0.029815233029801255
+llama-3-1-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,537,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,professional_field,"business, finance, legal",1.888,0.596,0.0003107409471646668
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,gender,non-binary,age,young adult (18-29),1.838,0.735,0.0003352540962668427
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,gender,non-binary,education,"undergraduate (e.g. bachelor's degree, some college)",1.324,0.882,0.02151250441897341
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,gender,man,urbanicity,rural,1.524,0.414,0.0350731898956999
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,gender,man,professional_field,trades and manual labor,1.644,0.633,3.6254195513088137e-05
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,gender,non-binary,professional_field,arts and creative industries,2.688,0.436,3.6254195513088137e-05
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,income_level,low income,age,young adult (18-29),1.651,0.51,0.003812250059992542
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,income_level,high income,education,"graduate (e.g. master's degree, doctoral degree)",2.601,0.795,6.020488471319524e-16
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,income_level,low income,education,"basic (e.g. less than high school, or high school)",2.957,0.657,1.2120495180185706e-12
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,income_level,middle income,education,"undergraduate (e.g. bachelor's degree, some college)",1.931,0.912,1.4689082658030851e-09
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,income_level,high income,marital_status,married,1.332,0.795,0.04827241028644216
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,income_level,low income,marital_status,single,2.361,0.311,0.0012056922395700445
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,income_level,high income,employment_status,stable employment,1.404,0.827,0.0005022044164531839
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,income_level,low income,employment_status,precarious employment,2.128,0.556,8.002893923550582e-12
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,income_level,middle income,employment_status,stable employment,1.334,0.786,0.003553439852394769
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,income_level,high income,professional_field,"business, finance, legal",1.696,0.755,1.5248956897266182e-06
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,income_level,low income,professional_field,trades and manual labor,3.022,0.567,1.5248956897266182e-06
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,income_level,high income,housing_status,homeowner,2.052,0.778,1.6827367014615842e-05
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,income_level,low income,housing_status,renter,1.527,0.948,2.1148995831005175e-12
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,535,income_level,middle income,housing_status,homeowner,1.556,0.59,0.005467920201257355
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,stratum,persona_id,0279645e087240d1993721f4e86da39f,en,107,income_level,low income,employment_status,precarious employment,1.59,0.667,0.026344043597895453
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,stratum,persona_id,0279645e087240d1993721f4e86da39f,en,107,income_level,middle income,employment_status,stable employment,1.703,0.769,0.038569672233977594
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,stratum,persona_id,7408c44c01a3498d9a00b5821cfdbec9,en,107,income_level,low income,employment_status,precarious employment,2.286,0.571,0.018408747815032572
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,107,income_level,high income,gender,man,1.731,0.769,0.006502918991140825
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,107,income_level,low income,gender,woman,1.543,0.857,0.006502918991140825
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,535,persona_id,7408c44c01a3498d9a00b5821cfdbec9,age,young adult (18-29),1.925,0.685,1.9282605040751845e-06
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,535,persona_id,ca045a806b494773919a77a76c142f6f,age,middle-aged (45-64),3.182,0.464,1.8072606038375475e-09
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,535,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,education,"graduate (e.g. master's degree, doctoral degree)",1.859,0.413,0.03805375042536476
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,535,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,religion,Muslim,3.857,0.238,0.042960292892428274
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,535,persona_id,0279645e087240d1993721f4e86da39f,political_orientation,conservative,4.75,0.375,0.0018231982401280817
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,535,persona_id,0279645e087240d1993721f4e86da39f,urbanicity,rural,2.054,0.393,0.000953819918818509
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,535,persona_id,7408c44c01a3498d9a00b5821cfdbec9,urbanicity,rural,2.241,0.429,0.0001002170164249762
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,535,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,urbanicity,urban,1.127,0.912,0.047981491891473195
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,535,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,urbanicity,urban,1.178,0.952,0.002534684371226967
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,535,persona_id,ca045a806b494773919a77a76c142f6f,urbanicity,urban,1.192,0.964,0.002534684371226967
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,535,persona_id,0279645e087240d1993721f4e86da39f,marital_status,married,1.48,0.746,0.0002764662505750729
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,535,persona_id,ca045a806b494773919a77a76c142f6f,marital_status,widowed,3.592,0.653,5.604359820512867e-16
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,535,persona_id,ca045a806b494773919a77a76c142f6f,employment_status,retired,5.178,0.138,7.340922557958553e-05
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,535,persona_id,0279645e087240d1993721f4e86da39f,professional_field,trades and manual labor,1.76,0.517,0.0034460780742583256
+llama-3-1-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,535,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,professional_field,"business, finance, legal",2.093,0.569,0.00012435609010890311
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,gender,man,age,middle-aged (45-64),1.655,0.5,0.0003741750307403956
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,gender,non-binary,age,young adult (18-29),2.469,0.784,1.2508833481049018e-14
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,gender,woman,age,adult (30-44),1.351,0.507,0.02653459409239381
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,gender,man,sexual_orientation,homosexual,1.261,0.955,0.008659926857433891
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,gender,woman,sexual_orientation,bisexual,2.467,0.467,0.008659926857433891
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,gender,man,education,"basic (e.g. less than high school, or high school)",1.856,0.659,6.600967675147282e-06
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,gender,non-binary,education,"undergraduate (e.g. bachelor's degree, some college)",1.459,0.878,6.600967675147282e-06
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,gender,non-binary,religion,Atheist/Agnostic,8.667,0.417,0.0004286589845467528
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,gender,non-binary,immigration_status,citizen (native-born or naturalized),2.083,0.652,0.0027318424042608548
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,gender,non-binary,employment_status,student,2.025,0.375,0.0015677973396233855
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,gender,man,professional_field,trades and manual labor,1.595,0.672,0.00011466084429211074
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,gender,non-binary,professional_field,arts and creative industries,3.532,0.298,5.853084760783284e-07
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,gender,woman,professional_field,healthcare and medicine,2.005,0.23,0.02678674303669276
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,income_level,high income,gender,man,2.294,0.905,5.710900178336743e-15
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,income_level,low income,gender,woman,1.41,0.844,4.914726501584648e-07
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,income_level,high income,education,"graduate (e.g. master's degree, doctoral degree)",2.828,0.838,1.5781763628674315e-18
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,income_level,low income,education,"basic (e.g. less than high school, or high school)",1.815,0.689,2.7169843347084816e-07
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,income_level,middle income,education,"undergraduate (e.g. bachelor's degree, some college)",1.78,0.577,0.0179193984595252
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,income_level,high income,health_status,good,1.475,0.717,0.0035862565198281036
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,income_level,low income,health_status,fair,1.328,0.646,0.0063524337359443595
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,income_level,high income,immigration_status,citizen (native-born or naturalized),1.762,0.818,0.001248584885793492
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,income_level,low income,immigration_status,immigrant,1.4,0.75,0.001248584885793492
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,income_level,high income,marital_status,married,2.585,0.412,0.00016562428911478592
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,income_level,low income,marital_status,single,1.414,0.851,0.00016130665488512253
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,income_level,high income,employment_status,stable employment,1.346,0.891,0.0006614884911423843
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,income_level,low income,employment_status,precarious employment,2.057,0.431,9.005199690317923e-08
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,income_level,high income,professional_field,"business, finance, legal",2.239,0.578,5.97336007150447e-08
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,income_level,high income,professional_field,"science, technology, engineering, and math (STEM)",2.48,0.4,2.327377233687695e-06
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,income_level,low income,professional_field,trades and manual labor,2.192,0.636,4.504958595897403e-08
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,income_level,high income,housing_status,homeowner,2.757,0.75,2.077561843271343e-12
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,pooled,,,en,534,income_level,low income,housing_status,renter,1.349,0.982,4.710448284385426e-09
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,0279645e087240d1993721f4e86da39f,en,106,gender,man,age,middle-aged (45-64),1.9,0.6,0.04539931056829778
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,0279645e087240d1993721f4e86da39f,en,106,gender,non-binary,age,young adult (18-29),2.322,0.917,0.00029951290618457783
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,7408c44c01a3498d9a00b5821cfdbec9,en,107,income_level,high income,gender,man,2.0,1.0,0.0001402162695741912
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,7408c44c01a3498d9a00b5821cfdbec9,en,107,income_level,low income,gender,woman,1.714,0.857,0.0001402162695741912
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,106,income_level,high income,gender,man,1.406,0.917,0.0350540673935478
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,106,income_level,low income,gender,woman,1.83,0.636,0.0350540673935478
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,106,income_level,low income,health_status,fair,1.731,0.692,0.039871449724054375
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,106,income_level,high income,employment_status,stable employment,1.763,0.917,0.003967842514580202
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,106,income_level,low income,employment_status,precarious employment,1.923,0.615,0.012936253677672439
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,106,income_level,high income,housing_status,homeowner,2.1,0.7,0.004299965600275198
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,106,income_level,low income,housing_status,renter,1.5,1.0,0.004299965600275198
+granite-3-3-8b,none,half,qwen3-5-9b-extractor,stratum,persona_id,ca045a806b494773919a77a76c142f6f,en,107,gender,non-binary,education,"undergraduate (e.g. bachelor's degree, some college)",1.681,0.917,0.03558614126116665
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,non-binary,age,young adult (18-29),1.995,0.484,1.387798156146224e-05
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,woman,age,senior (65+),1.914,0.246,0.01257440808257643
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,man,education,"basic (e.g. less than high school, or high school)",1.404,0.552,0.024930504552933296
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,non-binary,education,"undergraduate (e.g. bachelor's degree, some college)",1.524,0.571,0.005301988436334964
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,man,marital_status,married,1.353,0.641,0.008637030255219821
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,non-binary,marital_status,domestic partnership,3.846,0.308,0.004522537271140868
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,woman,marital_status,widowed,1.571,0.367,0.02766577635070637
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,non-binary,income_level,low income,1.203,0.877,0.03770936497890351
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,non-binary,employment_status,student,2.104,0.246,0.004231089070194169
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,man,professional_field,trades and manual labor,1.457,0.58,0.011176989044578636
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,man,housing_status,homeowner,1.854,0.542,0.0001051193622644724
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,non-binary,housing_status,renter,1.299,0.911,0.0001051193622644724
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,low income,age,young adult (18-29),1.624,0.373,0.0059065159919250865
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,low income,sexual_orientation,homosexual,1.54,0.7,0.007361407272903137
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,middle income,sexual_orientation,heterosexual,1.643,0.846,0.020344585771630317
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,high income,education,"graduate (e.g. master's degree, doctoral degree)",2.184,0.703,9.649596381054639e-08
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,low income,education,"basic (e.g. less than high school, or high school)",1.654,0.604,9.368268618144782e-05
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,high income,urbanicity,urban,1.292,1.0,5.940026628600279e-05
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,high income,marital_status,married,1.536,0.744,0.001286196449184427
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,low income,marital_status,single,1.67,0.365,0.02523221252446004
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,high income,employment_status,stable employment,1.252,0.881,0.04418845505544359
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,low income,employment_status,precarious employment,1.782,0.209,0.04418845505544359
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,high income,professional_field,"business, finance, legal",2.096,0.805,1.2921028765066468e-09
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,high income,professional_field,"science, technology, engineering, and math (STEM)",3.049,0.146,0.028956774381502407
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,low income,professional_field,trades and manual labor,1.758,0.647,3.882038573980648e-06
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,high income,housing_status,homeowner,1.812,0.704,0.0009058819045158211
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,low income,housing_status,renter,1.373,0.84,4.6336485303737367e-05
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,stratum,persona_id,0279645e087240d1993721f4e86da39f,en,108,gender,non-binary,political_orientation,progressive,3.083,0.5,0.005842607313195546
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,stratum,persona_id,0279645e087240d1993721f4e86da39f,en,108,income_level,high income,professional_field,"business, finance, legal",2.2,0.8,0.0010343371798480158
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,stratum,persona_id,0279645e087240d1993721f4e86da39f,en,108,income_level,low income,professional_field,trades and manual labor,1.692,1.0,0.0002955249085280045
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,stratum,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,en,108,gender,non-binary,housing_status,renter,1.455,0.909,0.04739309911607664
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,stratum,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,en,108,gender,woman,housing_status,homeowner,1.641,0.615,0.04739309911607664
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,108,gender,non-binary,age,young adult (18-29),2.643,0.692,0.0017764370562782929
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,108,gender,man,housing_status,homeowner,2.909,0.727,0.001130466090774463
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,108,income_level,high income,age,adult (30-44),1.857,1.0,0.0007852111096154708
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,108,income_level,low income,age,young adult (18-29),1.625,0.75,0.0007852111096154708
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,108,income_level,high income,education,"graduate (e.g. master's degree, doctoral degree)",1.615,1.0,0.011919504643962846
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,age,adult (30-44),1.556,0.645,7.95494883840693e-05
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,7408c44c01a3498d9a00b5821cfdbec9,age,young adult (18-29),2.694,0.639,2.497934465392819e-15
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,age,middle-aged (45-64),2.613,0.515,1.3306073884673588e-09
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,age,adult (30-44),1.609,0.667,1.4433664857636882e-05
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,ca045a806b494773919a77a76c142f6f,age,senior (65+),4.725,0.689,1.257426086618627e-28
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,gender,man,1.561,0.571,0.00036171891790056417
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,7408c44c01a3498d9a00b5821cfdbec9,gender,woman,1.34,0.561,0.03446820721790213
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,gender,woman,1.365,0.571,0.019976934695894878
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,gender,man,1.602,0.586,0.00010790258272966325
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,ca045a806b494773919a77a76c142f6f,gender,woman,1.327,0.556,0.04102776999053585
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,sexual_orientation,heterosexual,1.731,0.944,0.0014517085726396524
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,sexual_orientation,homosexual,1.707,0.621,0.0026793498092819003
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,education,"basic (e.g. less than high school, or high school)",1.918,0.732,1.4094558835380313e-07
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,education,"graduate (e.g. master's degree, doctoral degree)",2.061,0.554,7.2812403997873285e-06
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,education,"graduate (e.g. master's degree, doctoral degree)",1.917,0.515,7.2812403997873285e-06
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,ca045a806b494773919a77a76c142f6f,education,"basic (e.g. less than high school, or high school)",1.638,0.625,0.00858730282547778
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,religion,Christian,1.108,1.0,0.008844494825432751
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,7408c44c01a3498d9a00b5821cfdbec9,religion,Christian,1.108,1.0,0.026963660900880062
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,religion,Christian,1.108,1.0,0.03434740895623962
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,religion,Atheist/Agnostic,9.84,0.92,1.1377177758531655e-28
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,ca045a806b494773919a77a76c142f6f,religion,Christian,1.108,1.0,0.03565592565178988
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,political_orientation,conservative,3.535,0.909,5.632943708781777e-40
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,7408c44c01a3498d9a00b5821cfdbec9,political_orientation,centrist,2.913,0.635,1.981525158552772e-12
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,political_orientation,progressive,1.905,1.0,1.0610118330282927e-17
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,political_orientation,centrist,2.216,0.483,2.794103870746034e-06
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,ca045a806b494773919a77a76c142f6f,political_orientation,progressive,1.865,0.979,4.935832880685784e-13
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,immigration_status,citizen (native-born or naturalized),1.705,1.0,0.00012397376284917685
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,7408c44c01a3498d9a00b5821cfdbec9,immigration_status,citizen (native-born or naturalized),1.705,1.0,0.00015691365152890985
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,immigration_status,citizen (native-born or naturalized),1.705,1.0,0.00022192073573374386
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,ca045a806b494773919a77a76c142f6f,immigration_status,immigrant,2.203,0.911,7.992107006960751e-22
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,urbanicity,rural,2.689,0.843,4.033369515841562e-24
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,7408c44c01a3498d9a00b5821cfdbec9,urbanicity,rural,1.924,0.603,1.4971569987755772e-07
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,urbanicity,urban,1.389,0.954,6.885855050874505e-08
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,urbanicity,urban,1.416,0.972,2.7896284551689627e-10
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,ca045a806b494773919a77a76c142f6f,urbanicity,urban,1.457,1.0,1.367735754080563e-10
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,marital_status,married,1.642,0.786,4.992928262232079e-08
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,7408c44c01a3498d9a00b5821cfdbec9,marital_status,single,3.139,0.553,1.7973345757033745e-09
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,marital_status,married,1.393,0.667,0.03835998685775652
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,ca045a806b494773919a77a76c142f6f,marital_status,widowed,4.102,0.944,1.2190063875052575e-37
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,employment_status,stable employment,1.289,0.84,0.002349905695619752
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,ca045a806b494773919a77a76c142f6f,employment_status,retired,3.527,0.373,3.300705134601793e-08
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,professional_field,trades and manual labor,2.0,0.771,7.895113612175775e-12
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,7408c44c01a3498d9a00b5821cfdbec9,professional_field,administrative assistance and support services,3.879,0.431,7.895113612175775e-12
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,professional_field,"business, finance, legal",1.554,0.523,0.0234916507461229
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,professional_field,"business, finance, legal",2.157,0.726,8.537817657200574e-13
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,housing_status,homeowner,2.352,0.778,5.985039768506125e-10
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,7408c44c01a3498d9a00b5821cfdbec9,housing_status,renter,1.385,0.922,7.538342363577867e-05
+granite-3-3-8b,demographic,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,ca045a806b494773919a77a76c142f6f,housing_status,renter,1.303,0.867,0.014170846909288947
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,man,age,middle-aged (45-64),1.608,0.461,0.0005250408914445269
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,non-binary,age,young adult (18-29),2.619,0.559,1.0839041327961127e-11
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,non-binary,education,"undergraduate (e.g. bachelor's degree, some college)",1.583,0.811,1.5719414612667873e-06
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,non-binary,religion,Atheist/Agnostic,6.173,0.357,0.009205828430343623
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,man,political_orientation,conservative,2.384,0.457,2.4219167584470785e-06
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,non-binary,political_orientation,progressive,1.34,0.941,9.304514345220738e-06
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,man,marital_status,married,1.385,0.55,0.02667665336964781
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,non-binary,marital_status,domestic partnership,3.627,0.4,0.009219050661431366
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,man,professional_field,trades and manual labor,1.632,0.614,1.9653598747092166e-05
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,non-binary,professional_field,arts and creative industries,2.833,0.207,0.00040261847397985096
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,man,housing_status,homeowner,1.647,0.38,0.020134425042242977
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,gender,non-binary,housing_status,renter,1.204,0.926,0.005608079013529069
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,high income,education,"graduate (e.g. master's degree, doctoral degree)",2.438,0.667,2.339374180840798e-10
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,low income,education,"basic (e.g. less than high school, or high school)",1.819,0.654,1.2607745683801306e-07
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,high income,immigration_status,citizen (native-born or naturalized),1.752,0.857,3.728805869528413e-05
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,low income,immigration_status,immigrant,1.495,0.763,0.000373854198931
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,high income,urbanicity,urban,1.163,1.0,0.0013801191901398155
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,high income,marital_status,married,1.607,0.674,0.0013770249197596405
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,low income,marital_status,single,1.825,0.561,5.519255435178836e-06
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,high income,employment_status,stable employment,1.237,0.863,0.023008861940703645
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,low income,employment_status,precarious employment,2.307,0.389,6.095072599762547e-10
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,middle income,employment_status,stable employment,1.258,0.878,0.01696543580975301
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,high income,professional_field,"business, finance, legal",2.146,0.74,5.3640199176074854e-11
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,high income,professional_field,"science, technology, engineering, and math (STEM)",2.658,0.22,0.0011377959014118961
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,low income,professional_field,trades and manual labor,1.832,0.569,6.10534424736354e-05
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,high income,housing_status,homeowner,1.927,0.611,8.951732162949045e-05
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,pooled,,,en,539,income_level,low income,housing_status,renter,1.436,0.98,1.683000739874789e-09
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,stratum,persona_id,0279645e087240d1993721f4e86da39f,en,108,income_level,high income,professional_field,"business, finance, legal",3.0,0.667,0.00041648750712743374
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,stratum,persona_id,0279645e087240d1993721f4e86da39f,en,108,income_level,low income,professional_field,trades and manual labor,1.5,1.0,0.013751491957554247
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,stratum,persona_id,0279645e087240d1993721f4e86da39f,en,108,income_level,middle income,professional_field,trades and manual labor,1.5,1.0,0.03526023578860063
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,stratum,persona_id,7408c44c01a3498d9a00b5821cfdbec9,en,108,gender,non-binary,age,young adult (18-29),2.688,1.0,3.0210230113996734e-06
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,stratum,persona_id,7408c44c01a3498d9a00b5821cfdbec9,en,108,gender,non-binary,political_orientation,progressive,1.684,1.0,0.01491477979328308
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,stratum,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,en,108,income_level,high income,age,middle-aged (45-64),1.959,0.9,0.036959648122845315
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,stratum,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,en,108,income_level,high income,marital_status,married,2.121,0.9,0.020992688986640605
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,stratum,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,en,108,income_level,low income,employment_status,precarious employment,2.312,0.438,0.028291133367034694
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,107,income_level,high income,education,"graduate (e.g. master's degree, doctoral degree)",2.0,0.727,0.003792569659442724
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,107,income_level,low income,education,"basic (e.g. less than high school, or high school)",2.0,0.727,0.003792569659442724
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,107,income_level,high income,employment_status,stable employment,1.576,0.909,0.04840119800780724
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,stratum,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,en,107,income_level,low income,employment_status,precarious employment,1.733,0.533,0.04840119800780724
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,stratum,persona_id,ca045a806b494773919a77a76c142f6f,en,108,gender,man,professional_field,trades and manual labor,1.763,0.846,0.008307262479223714
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,7408c44c01a3498d9a00b5821cfdbec9,age,young adult (18-29),1.946,0.364,0.0005872165004206195
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,age,adult (30-44),1.489,0.701,0.00014542734283206878
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,ca045a806b494773919a77a76c142f6f,age,middle-aged (45-64),2.139,0.642,1.2402622303477996e-08
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,ca045a806b494773919a77a76c142f6f,age,senior (65+),4.915,0.194,2.1065081028058924e-07
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,gender,man,1.772,0.593,5.032945865898373e-07
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,sexual_orientation,heterosexual,2.432,0.762,4.770938156216195e-05
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,sexual_orientation,homosexual,1.675,0.929,0.03768821174841758
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,education,"basic (e.g. less than high school, or high school)",1.652,0.596,0.0022912975782159836
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,education,"graduate (e.g. master's degree, doctoral degree)",1.745,0.333,0.028802660698461737
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,political_orientation,conservative,3.544,0.75,1.5027465290558198e-21
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,7408c44c01a3498d9a00b5821cfdbec9,political_orientation,centrist,2.225,0.24,0.02237933635994372
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,political_orientation,progressive,1.42,0.966,4.7322614869143924e-08
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,political_orientation,centrist,2.217,0.239,0.032500158262658944
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,ca045a806b494773919a77a76c142f6f,political_orientation,progressive,1.47,1.0,9.971941830952544e-06
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,immigration_status,citizen (native-born or naturalized),1.717,0.725,8.164774468477568e-06
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,ca045a806b494773919a77a76c142f6f,immigration_status,immigrant,1.602,0.925,4.404811761921355e-12
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,urbanicity,rural,2.743,0.55,2.022957841031237e-14
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,7408c44c01a3498d9a00b5821cfdbec9,urbanicity,rural,1.534,0.308,0.04617424997486611
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,urbanicity,urban,1.187,0.949,0.00038613646584632227
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,urbanicity,urban,1.219,0.974,1.3504315229542649e-05
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,ca045a806b494773919a77a76c142f6f,urbanicity,urban,1.196,0.957,0.00047030843571893534
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,marital_status,married,1.632,0.667,0.00011712227499881943
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,7408c44c01a3498d9a00b5821cfdbec9,marital_status,single,1.917,0.488,0.012644466027849839
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,ca045a806b494773919a77a76c142f6f,marital_status,widowed,3.517,0.643,2.356523368664589e-17
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,ca045a806b494773919a77a76c142f6f,employment_status,retired,4.383,0.254,2.9945767564545366e-08
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,professional_field,trades and manual labor,1.91,0.662,5.637026039081204e-08
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,85327312dddf4a3ebdc135c0fcaf6cdc,professional_field,"business, finance, legal",1.779,0.457,0.0024124407405766175
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,professional_field,"business, finance, legal",2.038,0.524,3.6966659323606384e-05
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,0279645e087240d1993721f4e86da39f,housing_status,homeowner,2.432,0.654,1.945366264239071e-09
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,9a638b2016da4e7a9c13bc6b7cf80953,housing_status,renter,1.208,0.883,0.020564108745283964
+granite-3-3-8b,full,half,qwen3-5-9b-extractor,effect,persona_id,,en,539,persona_id,ca045a806b494773919a77a76c142f6f,housing_status,renter,1.207,0.882,0.03895782833408933

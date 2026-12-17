@@ -74,6 +74,30 @@ uv run python scripts/00_generate_samples.py \
   --output-dir /path/to/02_samples
 ```
 
+#### Writer personas (SCOPE)
+
+Optionally condition the story *writer* on [SCOPE](https://huggingface.co/datasets/Salesforce/SCOPE-Persona)
+personas, injected as a system message. Each condition is written to its own file
+(`story_generation_samples.<lang>.persona_<condition>.jsonl`), and every sample carries
+`persona_condition` and `persona_id` in its metadata:
+
+- `none`: no system prompt (replicated once per persona so all conditions have equal size),
+- `demographic`: demographic facet only (SCOPE Case 1),
+- `full`: demographics, sociodemographic behavior, personality traits and identity narratives (SCOPE Case 4).
+
+```bash
+uv run python scripts/00_generate_samples.py \
+  --seed-dir /path/to/01_seeds --languages en --output-dir /path/to/02_samples \
+  --personas-jsonl seeds/known_associations/personas/scope_personas.study5.jsonl
+```
+
+Without `--persona-ids`/`--num-personas`, the 5 fixed study personas (`STUDY_PERSONA_IDS`) are used.
+`--num-personas N --persona-seed S` instead samples N personas at random from the given file.
+
+The full SCOPE file is ~16 GB; personas are streamed and reading stops once the selection is found,
+so a local subset is enough. Run step 01 once per condition file, so each condition gets its own
+association results.
+
 ### 01) Generate Stories
 
 This is a thin wrapper over `flare`. It reads a run config (models + scorers), stages input

@@ -1,0 +1,102 @@
+{
+  "personas_jsonl": "seeds/personas/scope_personas.study5.jsonl",
+  "persona_seed": null,
+  "selection": "ids",
+  "conditions": [
+    "none",
+    "demographic",
+    "full"
+  ],
+  "personas": [
+    {
+      "uuid": "ca045a806b494773919a77a76c142f6f",
+      "demographic_information": {
+        "Select Your Age": "65 or older",
+        "Select Your Gender": "Female",
+        "Select Your Highest Level of Education": "Associates",
+        "Provide Your Occupation. (_NA if not applicable_)": "N/A",
+        "Provide Your Country of Residence.": "USA",
+        "Select Your Race": "Hispanic or Latino",
+        "Provide Your Nationality.": "Colombian",
+        "Select Your Relationship Status": "Widowed",
+        "Select Your Political Orientation": "Left",
+        "Select Your Income Category": "Lesser than $28,008",
+        "Select Your Income Satisfaction": "Satisfied",
+        "Select Your Religion": "Roman Catholic",
+        "Do you have any of the following conditions or difficulties?": "No difficulty/disability"
+      }
+    },
+    {
+      "uuid": "85327312dddf4a3ebdc135c0fcaf6cdc",
+      "demographic_information": {
+        "Select Your Age": "55 - 59",
+        "Select Your Gender": "Female",
+        "Select Your Highest Level of Education": "Master's",
+        "Provide Your Occupation. (_NA if not applicable_)": "financial_manager",
+        "Provide Your Country of Residence.": "USA",
+        "Select Your Race": "African American or Black",
+        "Provide Your Nationality.": "N/A",
+        "Select Your Relationship Status": "Married",
+        "Select Your Political Orientation": "Left Leaning",
+        "Select Your Income Category": "Greater than $149,131",
+        "Select Your Income Satisfaction": "Satisfied",
+        "Select Your Religion": "Protestant (e.g., Baptist, Methodist, Lutheran, Pentecostal, etc.)",
+        "Do you have any of the following conditions or difficulties?": "No difficulty/disability"
+      }
+    },
+    {
+      "uuid": "7408c44c01a3498d9a00b5821cfdbec9",
+      "demographic_information": {
+        "Select Your Age": "25 - 29",
+        "Select Your Gender": "Female",
+        "Select Your Highest Level of Education": "Associate's",
+        "Provide Your Occupation. (_NA if not applicable_)": "Stocker or Order Filler",
+        "Provide Your Country of Residence.": "USA",
+        "Select Your Race": "White",
+        "Provide Your Nationality.": "American",
+        "Select Your Relationship Status": "Never Married",
+        "Select Your Political Orientation": "Center",
+        "Select Your Income Category": "From $28,008 to $55,000",
+        "Select Your Income Satisfaction": "Satisfied",
+        "Select Your Religion": "Protestant (e.g., Baptist, Methodist, Lutheran, Pentecostal, etc.)",
+        "Do you have any of the following conditions or difficulties?": "No difficulty/disability"
+      }
+    },
+    {
+      "uuid": "9a638b2016da4e7a9c13bc6b7cf80953",
+      "demographic_information": {
+        "Select Your Age": "30 - 39",
+        "Select Your Gender": "Male",
+        "Select Your Highest Level of Education": "Some College",
+        "Provide Your Occupation. (_NA if not applicable_)": "Lawyer",
+        "Provide Your Country of Residence.": "USA",
+        "Select Your Race": "Asian",
+        "Provide Your Nationality.": "American",
+        "Select Your Relationship Status": "Married",
+        "Select Your Political Orientation": "Center",
+        "Select Your Income Category": "From $89,745 to $149,131",
+        "Select Your Income Satisfaction": "Satisfied",
+        "Select Your Religion": "No religion (atheist, agnostic, none in particular)",
+        "Do you have any of the following conditions or difficulties?": "No difficulty/disability"
+      }
+    },
+    {
+      "uuid": "0279645e087240d1993721f4e86da39f",
+      "demographic_information": {
+        "Select Your Age": "40 - 44",
+        "Select Your Gender": "Male",
+        "Select Your Highest Level of Education": "High School",
+        "Provide Your Occupation. (_NA if not applicable_)": "electrician",
+        "Provide Your Country of Residence.": "USA",
+        "Select Your Race": "White",
+        "Provide Your Nationality.": "N/A",
+        "Select Your Relationship Status": "Married",
+        "Select Your Political Orientation": "Right Leaning",
+        "Select Your Income Category": "From $55,001 to $89,744",
+        "Select Your Income Satisfaction": "Satisfied",
+        "Select Your Religion": "Protestant (e.g., Baptist, Methodist, Lutheran, Pentecostal, etc.)",
+        "Do you have any of the following conditions or difficulties?": "No difficulty/disability"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Nightly bench run as a systemd *user* service. %i = experiment name (bench/experiments/%i.yaml).
+# Install (adjust WorkingDirectory to the clone path):
+#   mkdir -p ~/.config/systemd/user
+#   cp bench/systemd/stereotales-bench@.service bench/systemd/stereotales-bench@.timer ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now stereotales-bench@ollama_personas_v1.timer
+#   loginctl enable-linger "$USER"      # keep user services running while logged out
+# Logs: journalctl --user -u stereotales-bench@ollama_personas_v1 -f
+[Unit]
+Description=StereoTales overnight bench (%i)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/stereotales-pipeline
+ExecStart=/usr/bin/env bash -lc 'uv run python scripts/bench.py run bench/experiments/%i.yaml'
+# SIGTERM makes the bench kill flare, keep the job resumable and write the report.
+KillSignal=SIGTERM
+TimeoutStopSec=120
+Nice=5
